@@ -1,8 +1,10 @@
 package src;
 import java.util.Scanner;
 
-// TODO: Melhorar alternativa ao comando não reconhecido
-// TODO: Deixar tudo da mesma largura no terminal
+/* === TODO LIST ===
+TODO: Melhorar alternativa ao comando não reconhecido
+TODO: Deixar tudo da mesma largura no terminal */
+
 public class App {
   public static void main(String[] args){
     Scanner scanner = new Scanner(System.in);
@@ -12,7 +14,7 @@ public class App {
 
 
     System.out.println("======= PRESS ENTER TO PLAY =======");
-    String play = scanner.nextLine();
+    scanner.nextLine();
 
     System.out.println("======= Bem-vindo ao POKÉMON Showdown =======");
 
@@ -72,5 +74,9 @@ public class App {
     System.out.println("======= Batalha encontrada! =======");
     System.out.println("======= " + myPokemon.name + " vs " + enemy.name + " =======");
 
+    // Turnos
+
+
+    scanner.close();
   }
 }

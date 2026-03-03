@@ -14,8 +14,11 @@ public class Hero {
 
     }
 
-    public static void isAlive(String[] args) {
-        
+    public boolean isAlive(String[] args) {
+        if (life > 0) 
+        {
+            return true;
+        }
+        return false;
     }
-
 }
