@@ -5,20 +5,22 @@ public class Hero {
     public String name;
     public int life;
     public int shield;
-
     public int energy;
+    public int maxEnergy;
     
-    public DamageCard dmg_card;
-    public ShieldCard shield_card;
+    public DamageCard damageCard;
+    public ShieldCard shieldCard;
 
     public Hero(){
+        damageCard = new DamageCard();
+        shieldCard = new ShieldCard();
 
-        dmg_card = new DamageCard();
-        shield_card = new ShieldCard();
+        damageCard.cost = 2;
+        shieldCard.cost = 1;
     }
 
+    // Processa o dano recebido
     public  void takeDamage(int damage) {
-        // Processa o dano recebido
         if (damage > shield){
             shield = 0;
             damage -= shield;
@@ -28,20 +30,21 @@ public class Hero {
         }
     }
 
-    public void init_turn(){
-        // Inicia o turno do herói
-        // Valores foram colocados só para exemplo
+    // Inicia o turno do herói
+    // Valores foram colocados só para exemplo
+    public void resetTurn(){
         shield = 0;
-        energy = 100;
+        energy = maxEnergy;
     }
+
     public  void getShield() {
-        if (energy > shield_card.cost){
-            shield += shield_card.shield_bonus;
-            energy -= shield_card.cost;
+        if (energy > shieldCard.cost){
+            shield += shieldCard.shield_bonus;
+            energy -= shieldCard.cost;
         }
     }
 
-    public boolean isAlive(String[] args) {
+    public boolean isAlive() {
         if (life > 0) 
         {
             return true;

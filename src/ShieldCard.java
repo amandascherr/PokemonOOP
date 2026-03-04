@@ -6,7 +6,7 @@ public class ShieldCard {
     public int cost;
     public int shield_bonus;
 
-    public static void use(String[] args) {
+    public void use() {
         
     }
 }
