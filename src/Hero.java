@@ -1,5 +1,7 @@
 package src;
 
+import java.util.Random;
+
 public class Hero {
 
     public String name;
@@ -10,13 +12,12 @@ public class Hero {
     
     public DamageCard damageCard;
     public ShieldCard shieldCard;
+    public Random random;
 
     public Hero(){
+        random = new Random();
         damageCard = new DamageCard();
         shieldCard = new ShieldCard();
-
-        damageCard.cost = 2;
-        shieldCard.cost = 1;
     }
 
     // Processa o dano recebido

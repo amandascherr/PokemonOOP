@@ -42,10 +42,10 @@ public class Enemy {
     //     }
     // }
 
-    public void attack(Enemy self, Hero opponent) {
+    public void attack(Hero opponent) {
         int damage = random.nextInt(10);
         opponent.takeDamage(damage);
-        System.out.println("---> " + self.name + " atacou e deu " + damage + "de dano!");
+        System.out.println("---> " + name + " atacou e deu " + damage + "de dano!");
     }
 
     public boolean isAlive() {

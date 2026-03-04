@@ -25,7 +25,7 @@ public class App {
     System.out.println("---> Como gostaria de jogar?\n 1 - Partida clássica\n 2 - Partida personalizada");
     input = scanner.nextLine().charAt(0);
     if (input == '1') {
-      battleBuilder.setStandardDetails();
+      battleBuilder.setStandardDetails(myPokemon, enemy);
     } else if (input == '2') {
       battleBuilder.getBattleDetails(myPokemon, enemy, scanner, input);
     }

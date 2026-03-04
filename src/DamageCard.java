@@ -5,10 +5,12 @@ public class DamageCard {
     public int cost;
 
     public DamageCard(){
-        
+
     }
 
-    public void use() {
-        
+    public void use(Hero myPokemon, Enemy enemy) {
+        if (myPokemon.energy >= cost) {
+            enemy.takeDamage(myPokemon.random.nextInt(10));
+        }
     }
 }
