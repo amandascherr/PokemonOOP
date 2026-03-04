@@ -19,9 +19,7 @@ public class ShiftHandler {
 
       int choice = random.nextInt(3);
       if (choice == 1) {
-        int damage = random.nextInt(10);
-        myPokemon.takeDamage(damage);
-        System.out.println("---> " + enemy.name + " atacou e deu " + damage + "de dano!");
+        enemy.attack(enemy, myPokemon);
       } else if (choice == 2) {
         
       }

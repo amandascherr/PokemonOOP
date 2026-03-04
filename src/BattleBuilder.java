@@ -1,7 +1,11 @@
 package src;
 import java.util.Scanner;
 
-public class InputHandler {
+public class BattleBuilder {
+
+    public void setStandardDetails(Hero myPokemon, Enemy enemy) {
+      myPokemon.name = "Pikachu";
+    }
 
     public void getBattleDetails(Hero myPokemon, Enemy enemy, Scanner scanner, char input) {
     // Obtém os dados do Pokémon

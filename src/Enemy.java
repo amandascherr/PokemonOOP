@@ -1,4 +1,5 @@
 package src;
+import java.util.Random;
 
 public class Enemy {
 
@@ -8,13 +9,12 @@ public class Enemy {
     public int energy;
     public int maxEnergy;
     
-    public DamageCard damageCard;
-    public ShieldCard shieldCard;
+    public Random random;
     
     public Enemy() {
-
-        damageCard = new DamageCard();
-        shieldCard = new ShieldCard();
+        
+        random = new Random();
+        
     }
 
     // Processa o dano recebido
@@ -35,11 +35,17 @@ public class Enemy {
         energy = maxEnergy;
     }
 
-    public void getShield() {
-        if (energy > shieldCard.cost){
-            shield += shieldCard.shield_bonus;
-            energy -= shieldCard.cost;
-        }
+    // public void getShield() {
+    //     if (energy > shieldCard.cost){
+    //         shield += shieldCard.shield_bonus;
+    //         energy -= shieldCard.cost;
+    //     }
+    // }
+
+    public void attack(Enemy self, Hero opponent) {
+        int damage = random.nextInt(10);
+        opponent.takeDamage(damage);
+        System.out.println("---> " + self.name + " atacou e deu " + damage + "de dano!");
     }
 
     public boolean isAlive() {

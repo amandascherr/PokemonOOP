@@ -13,7 +13,7 @@ TODO: Custo pras ações do inimigo */
 public class App {
   public static void main(String[] args){
     Scanner scanner = new Scanner(System.in);
-    InputHandler inputHandler = new InputHandler();
+    BattleBuilder battleBuilder = new BattleBuilder();
     ShiftHandler shiftHandler = new ShiftHandler();
     Hero myPokemon = new Hero();
     Enemy enemy = new Enemy();
@@ -22,8 +22,13 @@ public class App {
     System.out.println("======= PRESS ENTER TO PLAY =======");
     scanner.nextLine();
     System.out.println("======= Bem-vindo ao POKÉMON Showdown =======");
-    
-    inputHandler.getBattleDetails(myPokemon, enemy, scanner, input);
+    System.out.println("---> Como gostaria de jogar?\n 1 - Partida clássica\n 2 - Partida personalizada");
+    input = scanner.nextLine().charAt(0);
+    if (input == '1') {
+      battleBuilder.setStandardDetails();
+    } else if (input == '2') {
+      battleBuilder.getBattleDetails(myPokemon, enemy, scanner, input);
+    }
 
     System.out.println("\n======= Batalha encontrada! =======");
     System.out.println("======= " + myPokemon.name + " vs " + enemy.name + " =======");
