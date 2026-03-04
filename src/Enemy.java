@@ -30,12 +30,12 @@ public class Enemy {
 
     // Inicia o turno do herói
     // Valores foram colocados só para exemplo
-    public void resetTurn(){
+    public void resetShift(){
         shield = 0;
         energy = maxEnergy;
     }
 
-    public  void getShield() {
+    public void getShield() {
         if (energy > shieldCard.cost){
             shield += shieldCard.shield_bonus;
             energy -= shieldCard.cost;
