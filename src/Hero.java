@@ -39,10 +39,8 @@ public class Hero {
 
     // Dá um escudo ao pokemon
     public void getShield() {
-        if (energy > shieldCard.cost){
-            shield += shieldCard.shield_bonus;
-            energy -= shieldCard.cost;
-        }
+        shield += shieldCard.shieldBonus;
+        energy -= shieldCard.cost;
     }
 
     // Verifica se o pokemon está vivo
@@ -51,7 +49,6 @@ public class Hero {
         {
             return true;
         }
-        System.out.println("======= " + name + " desmaiou! " + enemy.name + " venceu a batalha! =======");
         return false;
     }
 }

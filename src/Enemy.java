@@ -38,6 +38,7 @@ public class Enemy {
     public void getShield() {
         shield += 10;
         energy -= 4;
+        System.out.println("\n---> " + name + " ativou o escudo!");
     }
 
     // Ataca o oponente
@@ -57,7 +58,6 @@ public class Enemy {
         {
             return true;
         }
-        System.out.println("======= " + name + " desmaiou! " + opponent.name + " venceu a batalha! =======");
         return false;
     }
 }

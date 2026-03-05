@@ -5,17 +5,20 @@ public class BattleBuilder {
 
     public void setStandardDetails(Hero myPokemon, Enemy enemy) {
       myPokemon.name = "Pikachu";
-      myPokemon.life = 20;
-      myPokemon.maxEnergy = 50;
+      myPokemon.life = 70;
+      myPokemon.maxEnergy = 20;
+      myPokemon.energy = 15;
 
       enemy.name = "Mewtwo";
-      enemy.life = 30;
-      enemy.maxEnergy = 40;
+      enemy.life = 100;
+      enemy.maxEnergy = 16;
+      enemy.energy = 9;
 
       myPokemon.damageCard.cost = 5;
       myPokemon.damageCard.name = "Choque do Trovão";
       myPokemon.shieldCard.name = "Proteger";
       myPokemon.shieldCard.cost = 4;
+      myPokemon.shieldCard.shieldBonus = 8;
     }
 
     public void getBattleDetails(Hero myPokemon, Enemy enemy, Scanner scanner, char input) {
