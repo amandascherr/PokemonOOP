@@ -28,31 +28,36 @@ public class Enemy {
         }
     }
 
-    // Inicia o turno do herói
-    // Valores foram colocados só para exemplo
+    // Atualiza os status para um novo turno
     public void resetShift(){
         shield = 0;
         energy = maxEnergy;
     }
 
-    // public void getShield() {
-    //     if (energy > shieldCard.cost){
-    //         shield += shieldCard.shield_bonus;
-    //         energy -= shieldCard.cost;
-    //     }
-    // }
-
-    public void attack(Hero opponent) {
-        int damage = random.nextInt(10);
-        opponent.takeDamage(damage);
-        System.out.println("---> " + name + " atacou e deu " + damage + "de dano!");
+    // Dá um escudo ao inimigo
+    public void getShield() {
+        shield += 10;
+        energy -= 4;
     }
 
-    public boolean isAlive() {
+    // Ataca o oponente
+    public void attack(Hero opponent) {
+        int damage = 5 + random.nextInt(6);
+        energy -= 5;
+        opponent.takeDamage(damage);
+        System.out.println("\n---> " + name + " atacou e deu " + damage + " de dano!");
+        if (damage == 10) {
+            System.out.println("---> Dano crítico!");
+        }
+    }
+
+    // Verifica se o inimigo ainda está vivo
+    public boolean isAlive(Hero opponent) {
         if (life > 0) 
         {
             return true;
         }
+        System.out.println("======= " + name + " desmaiou! " + opponent.name + " venceu a batalha! =======");
         return false;
     }
 }

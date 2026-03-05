@@ -31,13 +31,13 @@ public class Hero {
         }
     }
 
-    // Inicia o turno do herói
-    // Valores foram colocados só para exemplo
+    // Atualiza os status para um novo turno
     public void resetShift(){
         shield = 0;
         energy = maxEnergy;
     }
 
+    // Dá um escudo ao pokemon
     public void getShield() {
         if (energy > shieldCard.cost){
             shield += shieldCard.shield_bonus;
@@ -45,11 +45,13 @@ public class Hero {
         }
     }
 
-    public boolean isAlive() {
+    // Verifica se o pokemon está vivo
+    public boolean isAlive(Enemy enemy) {
         if (life > 0) 
         {
             return true;
         }
+        System.out.println("======= " + name + " desmaiou! " + enemy.name + " venceu a batalha! =======");
         return false;
     }
 }
