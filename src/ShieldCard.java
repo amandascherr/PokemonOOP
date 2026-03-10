@@ -7,7 +7,7 @@ public class ShieldCard {
     public String name;
     private int cost;
     private int shieldBonus;
-    public Random random;
+    private Random random;
     private Printer printer;
 
     // Construtor da carta de escudo
@@ -24,7 +24,7 @@ public class ShieldCard {
         if (myPokemon.getEnergy() >= cost) {
             shieldBonus = random.nextInt(8);
             myPokemon.addShield();
-            printer.typingEffect("\n---> " + myPokemon.name + " ativou " + name + " e ganhou " + shieldBonus + " pontos de escudo!");
+            printer.typingEffect("\n---> " + myPokemon.getName() + " ativou " + name + " e ganhou " + shieldBonus + " pontos de escudo!");
         } else {
             printer.typingEffect("\n---> Não há energia o suficiente para utilizar o escudo! Perdeu a vez");
         }

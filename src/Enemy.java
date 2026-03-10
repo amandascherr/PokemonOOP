@@ -3,13 +3,13 @@ import java.util.Random;
 
 public class Enemy {
 
-    public String name;
+    private String name;
     private int life;
     private int shield;
     private int energy;
-    public int maxEnergy;
+    private int maxEnergy;
     
-    public Random random;
+    private Random random;
     private Printer printer;
     
     public Enemy() {
@@ -63,6 +63,10 @@ public class Enemy {
     }
 
     // Getters
+    public String getName() {
+        return name;
+    }
+
     public int getLife(){
         return life;
     }
@@ -71,20 +75,28 @@ public class Enemy {
         return shield;
     }
 
-    
+    public int getMaxEnergy(){
+        return maxEnergy;
+    }
+
     public int getEnergy(){
         return energy;
     }
     
     // Setters
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public void setLife(int life){
-        if(life <= 0) this.life = 0;
         this.life = life;
     }
 
-    public void setEnergy(int energy){
-        if (energy >= maxEnergy) this.energy = maxEnergy;
-        this.energy = energy;
+    public void setMaxEnergy(int maxEnergy){
+        this.maxEnergy = maxEnergy;
     }
 
+    public void setEnergy(int energy){
+        this.energy = energy;
+    }
 }

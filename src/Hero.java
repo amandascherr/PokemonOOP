@@ -2,11 +2,11 @@
 
 public class Hero {
 
-    public String name;
+    private String name;
     private int life;
     private int shield;
     private int energy;
-    public int maxEnergy;
+    private int maxEnergy;
     
     public DamageCard damageCard;
     public ShieldCard shieldCard;
@@ -48,6 +48,11 @@ public class Hero {
         return false;
     }
 
+    // Getters
+    public String getName() {
+        return name;
+    }
+
     public int getLife(){
         return life;
     }
@@ -56,19 +61,28 @@ public class Hero {
         return shield;
     }
 
-    public void setLife(int life){
-        if(life <= 0) this.life = 0;
-        this.life = life;
+    public int getMaxEnergy(){
+        return maxEnergy;
     }
 
     public int getEnergy(){
         return energy;
     }
 
-    public void setEnergy(int energy){
-        if (energy >= maxEnergy) this.energy = maxEnergy;
-        this.energy = energy;
+    // Setters
+    public void setName(String name) {
+        this.name = name;
     }
 
+    public void setLife(int life){
+        this.life = life;
+    }
 
+    public void setMaxEnergy(int maxEnergy){
+        this.maxEnergy = maxEnergy;
+    }
+
+    public void setEnergy(int energy){
+        this.energy = energy;
+    }
 }

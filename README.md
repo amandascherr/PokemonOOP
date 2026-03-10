@@ -7,6 +7,7 @@ O projeto consiste em um sistema que simula uma partida de RPG de turnos baseado
 ### Principais funcionalidades
 
     Possibilidade de personalização da partida, alterando atributos à vontade.
+    NOTA: É recomendado jogar, inicialmente, uma partida clássica, a fim de compreender a dinâmica do jogo.
 
     Sistema de batalha baseado em turnos alternados, nos quais o jogador, na sua vez, pode utilizar cartas até que sua energia do turno acabe.
 

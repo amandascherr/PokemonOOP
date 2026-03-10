@@ -15,17 +15,17 @@ public class Printer {
 
     // Loga os status dos combatentes
     public void showStatus(Hero myPokemon, Enemy enemy) {
-      System.out.print("\n---> Vida de " + enemy.name + " : " + enemy.getLife());
+      System.out.print("\n---> Vida de " + enemy.getName() + " : " + enemy.getLife());
       if (enemy.getShield() != 0) {
         System.out.print(" + " + enemy.getShield() + " de escudo!");
       }
       System.out.println();
       
-      System.out.print("\n---> Vida de " + myPokemon.name + " : " + myPokemon.getLife());
+      System.out.print("\n---> Vida de " + myPokemon.getName() + " : " + myPokemon.getLife());
       if (myPokemon.getShield() != 0) {
         System.out.print(" + " + myPokemon.getShield() + " de escudo!");
       }
       System.out.println();
-      System.out.println("---> Energia de " + myPokemon.name + " : " + myPokemon.getEnergy());
+      System.out.println("---> Energia de " + myPokemon.getName() + " : " + myPokemon.getEnergy());
     }
 }

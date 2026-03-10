@@ -27,7 +27,7 @@ public class ShiftHandler {
       } else if (enemy.getEnergy() == 4) {
         enemy.addShield();
       } else {
-        System.out.println("---> " + enemy.name + " não tem mais energia!");
+        System.out.println("---> " + enemy.getName() + " não tem mais energia!");
       }
       
     }

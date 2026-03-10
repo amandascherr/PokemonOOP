@@ -23,7 +23,7 @@ public class DamageCard {
             myPokemon.setEnergy(myPokemon.getEnergy() - cost);
             int damage = 5 + random.nextInt(6);
             enemy.takeDamage(damage);
-            printer.typingEffect("\n---> " + myPokemon.name + " usou " + name + " e deu " + damage + " de dano!\n");
+            printer.typingEffect("\n---> " + myPokemon.getName() + " usou " + name + " e deu " + damage + " de dano!\n");
             if (damage == 10) {
                 printer.typingEffect("---> Dano crítico!\n");
             }
