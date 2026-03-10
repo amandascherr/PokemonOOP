@@ -1,7 +1,8 @@
 package src;
 import java.util.Scanner;
 
-/* === TODO LIST ===
+/* 
+=== TODO LIST ===
 TODO: Melhorar alternativa ao comando não reconhecido
 TODO: Deixar tudo da mesma largura no terminal
 TODO: Lucky Card
@@ -44,7 +45,7 @@ public class App {
       
       printer.typingEffect("\n======= Vez de " + myPokemon.name + " =======\n");
       myPokemon.resetShift();
-      while (myPokemon.energy > 0){
+      while (myPokemon.getEnergy() > 0){
         printer.showStatus(myPokemon, enemy);
 
         input = shiftHandler.myShift(myPokemon, enemy, scanner, input);
@@ -61,7 +62,7 @@ public class App {
     
       printer.typingEffect("\n======= Vez de " + enemy.name + " =======\n");
       enemy.resetShift();
-      while (enemy.energy >= 4) {
+      while (enemy.getEnergy() >= 4) {
         shiftHandler.enemyShift(myPokemon, enemy);
         if (!myPokemon.isAlive(enemy)) {
           System.out.println("======= " + myPokemon.name + " desmaiou! " + enemy.name + " venceu a batalha! =======");

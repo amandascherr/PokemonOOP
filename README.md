@@ -10,6 +10,7 @@ O projeto consiste em um sistema que simula uma partida de RPG de turnos baseado
 
     Sistema de batalha baseado em turnos alternados, nos quais o jogador, na sua vez, pode utilizar cartas até que sua energia do turno acabe.
 
+    Atacar com dano, ou utilizar carta de escudo.
 
 ### Interface
 

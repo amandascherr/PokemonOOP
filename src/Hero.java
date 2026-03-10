@@ -3,17 +3,17 @@ package src;
 public class Hero {
 
     public String name;
-    public int life;
-    public int shield;
-    public int energy;
+    private int life;
+    private int shield;
+    private int energy;
     public int maxEnergy;
     
     public DamageCard damageCard;
     public ShieldCard shieldCard;
 
     public Hero(){
-        damageCard = new DamageCard();
-        shieldCard = new ShieldCard();
+        damageCard = new DamageCard(5);
+        shieldCard = new ShieldCard(4, 3);
     }
 
     // Processa o dano recebido
@@ -34,9 +34,9 @@ public class Hero {
     }
 
     // Dá um escudo ao pokemon
-    public void getShield() {
-        shield += shieldCard.shieldBonus;
-        energy -= shieldCard.cost;
+    public void addShield() {
+        shield += shieldCard.getShieldBonus();
+        energy -= shieldCard.getCost();
     }
 
     // Verifica se o pokemon está vivo
@@ -47,4 +47,28 @@ public class Hero {
         }
         return false;
     }
+
+    public int getLife(){
+        return life;
+    }
+
+    public int getShield(){
+        return shield;
+    }
+
+    public void setLife(int life){
+        if(life <= 0) this.life = 0;
+        this.life = life;
+    }
+
+    public int getEnergy(){
+        return energy;
+    }
+
+    public void setEnergy(int energy){
+        if (energy >= maxEnergy) this.energy = maxEnergy;
+        this.energy = energy;
+    }
+
+
 }

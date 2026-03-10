@@ -6,19 +6,18 @@ public class BattleBuilder {
     // Define os stats da partida padrão
     public void setStandardDetails(Hero myPokemon, Enemy enemy) {
       myPokemon.name = "Pikachu";
-      myPokemon.life = 70;
+      myPokemon.setLife(70);
       myPokemon.maxEnergy = 20;
-      myPokemon.energy = 15;
+      myPokemon.setEnergy(15);
 
       enemy.name = "Mewtwo";
-      enemy.life = 100;
+      enemy.setLife(100);
       enemy.maxEnergy = 16;
-      enemy.energy = 9;
+      enemy.setEnergy(9);
 
-      myPokemon.damageCard.cost = 5;
+    
       myPokemon.damageCard.name = "Choque do Trovão";
 
-      myPokemon.shieldCard.cost = 4;
       myPokemon.shieldCard.name = "Proteger";
     }
 
@@ -29,7 +28,7 @@ public class BattleBuilder {
       System.out.print("---> Insira o nome do seu Pokémon: ");
       myPokemon.name = scanner.nextLine();
       System.out.print("---> Insira os pontos de vida do seu Pokémon: ");
-      myPokemon.life = scanner.nextInt();
+      myPokemon.setLife(scanner.nextInt());
       scanner.nextLine();
       System.out.print("---> Insira os pontos de energia do seu Pokémon: ");
       myPokemon.maxEnergy = scanner.nextInt();
@@ -37,7 +36,7 @@ public class BattleBuilder {
   
       System.out.println("\n======= Os status do seu Pokémon estão corretos? (s/n)  =======");
       System.out.println("---> Nome: " + myPokemon.name);
-      System.out.println("---> Vida: " + myPokemon.life);
+      System.out.println("---> Vida: " + myPokemon.getLife());
       System.out.println("---> Energia: " + myPokemon.maxEnergy);
   
       input = scanner.nextLine().charAt(0);
@@ -56,7 +55,7 @@ public class BattleBuilder {
       System.out.print("---> Insira o nome do Pokémon adversário: ");
       enemy.name = scanner.nextLine();
       System.out.print("---> Insira os pontos de vida do Pokémon adversário: ");
-      enemy.life = scanner.nextInt();
+      enemy.setLife(scanner.nextInt());
       scanner.nextLine();
       System.out.print("---> Insira os pontos de energia do Pokémon adversário: ");
       enemy.maxEnergy = scanner.nextInt();
@@ -64,7 +63,7 @@ public class BattleBuilder {
   
       System.out.println("\n======= Os status do Pokémon adversário estão corretos? (s/n)  =======");
       System.out.println("---> Nome: " + enemy.name);
-      System.out.println("---> Vida: " + enemy.life);
+      System.out.println("---> Vida: " + enemy.getLife());
       System.out.println("---> Energia: " + enemy.maxEnergy);
   
       input = scanner.nextLine().charAt(0);

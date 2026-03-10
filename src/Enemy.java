@@ -4,9 +4,9 @@ import java.util.Random;
 public class Enemy {
 
     public String name;
-    public int life;
-    public int shield;
-    public int energy;
+    private int life;
+    private int shield;
+    private int energy;
     public int maxEnergy;
     
     public Random random;
@@ -35,7 +35,7 @@ public class Enemy {
     }
 
     // Dá um escudo ao inimigo
-    public void getShield() {
+    public void addShield() {
         shield += 10;
         energy -= 4;
         printer.typingEffect("\n---> " + name + " ativou o escudo!\n");
@@ -61,4 +61,27 @@ public class Enemy {
         }
         return false;
     }
+
+    public int getLife(){
+        return life;
+    }
+
+    public int getShield(){
+        return shield;
+    }
+
+    public void setLife(int life){
+        if(life <= 0) this.life = 0;
+        this.life = life;
+    }
+
+    public int getEnergy(){
+        return energy;
+    }
+
+    public void setEnergy(int energy){
+        if (energy >= maxEnergy) this.energy = maxEnergy;
+        this.energy = energy;
+    }
+
 }
