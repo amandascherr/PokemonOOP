@@ -4,7 +4,7 @@ import java.util.Random;
 
 public class ShieldCard {
 
-    public String name;
+    private String name;
     private int cost;
     private int shieldBonus;
     private Random random;
@@ -27,6 +27,7 @@ public class ShieldCard {
             printer.typingEffect("\n---> " + myPokemon.getName() + " ativou " + name + " e ganhou " + shieldBonus + " pontos de escudo!");
         } else {
             printer.typingEffect("\n---> Não há energia o suficiente para utilizar o escudo! Perdeu a vez");
+            myPokemon.setEnergy(0);
         }
     }
 
@@ -36,5 +37,9 @@ public class ShieldCard {
 
     public int getShieldBonus(){
         return shieldBonus;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 }

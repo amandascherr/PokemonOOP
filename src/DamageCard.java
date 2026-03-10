@@ -4,7 +4,7 @@ import java.util.Random;
 
 public class DamageCard {
 
-    public String name;
+    private String name;
     private int cost;
     private Random random;
     private Printer printer;
@@ -29,10 +29,15 @@ public class DamageCard {
             }
         } else {
             printer.typingEffect("\n---> Não há energia o suficiente para utilizar este golpe! Perdeu a vez\n");
+            myPokemon.setEnergy(0);
         }
     }
 
     public int getCost(){
         return cost;
+    }
+
+    public void setName(String name) {
+        this.name = name;
     }
 }
