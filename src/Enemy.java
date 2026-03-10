@@ -38,7 +38,7 @@ public class Enemy {
     public void addShield() {
         shield += 10;
         energy -= 4;
-        printer.typingEffect("\n---> " + name + " ativou o escudo!\n");
+        printer.typingEffect("\n---> " + name + " ativou Proteger e ganhou " + shield + " pontos de escudo!\n");
     }
 
     // Ataca o oponente
@@ -62,6 +62,7 @@ public class Enemy {
         return false;
     }
 
+    // Getters
     public int getLife(){
         return life;
     }
@@ -70,13 +71,15 @@ public class Enemy {
         return shield;
     }
 
+    
+    public int getEnergy(){
+        return energy;
+    }
+    
+    // Setters
     public void setLife(int life){
         if(life <= 0) this.life = 0;
         this.life = life;
-    }
-
-    public int getEnergy(){
-        return energy;
     }
 
     public void setEnergy(int energy){

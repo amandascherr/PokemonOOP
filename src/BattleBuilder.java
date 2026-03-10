@@ -8,16 +8,12 @@ public class BattleBuilder {
       myPokemon.name = "Pikachu";
       myPokemon.setLife(70);
       myPokemon.maxEnergy = 20;
-      myPokemon.setEnergy(15);
 
       enemy.name = "Mewtwo";
       enemy.setLife(100);
-      enemy.maxEnergy = 16;
-      enemy.setEnergy(9);
+      enemy.maxEnergy = 14;
 
-    
       myPokemon.damageCard.name = "Choque do Trovão";
-
       myPokemon.shieldCard.name = "Proteger";
     }
 

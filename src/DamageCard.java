@@ -29,7 +29,6 @@ public class DamageCard {
             }
         } else {
             printer.typingEffect("\n---> Não há energia o suficiente para utilizar este golpe! Perdeu a vez\n");
-
         }
     }
 

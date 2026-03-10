@@ -6,7 +6,6 @@ import java.util.Scanner;
 TODO: Melhorar alternativa ao comando não reconhecido
 TODO: Deixar tudo da mesma largura no terminal
 TODO: Lucky Card
-TODO: Deseja configurar o jogo ou utilizar os valores padrão
 TODO: Quando puder usar herança, unificar o método de getDetails e criar um método isThisCorrect
 TODO: Quando puder usar herança, fazer o use das cartas com target e user
 ADD: Speed feature
@@ -47,19 +46,19 @@ public class App {
       myPokemon.resetShift();
       while (myPokemon.getEnergy() > 0){
         printer.showStatus(myPokemon, enemy);
-
+        
         input = shiftHandler.myShift(myPokemon, enemy, scanner, input);
         if (!enemy.isAlive(myPokemon)) {
           System.out.println("======= " + enemy.name + " desmaiou! " + myPokemon.name + " venceu a batalha! =======");
           printer.typingEffect("======= VITÓRIA =======\n");
           System.exit(0);
         }
-
+        
         if (input == '3') {
           break;
         }
       }
-    
+      
       printer.typingEffect("\n======= Vez de " + enemy.name + " =======\n");
       enemy.resetShift();
       while (enemy.getEnergy() >= 4) {
