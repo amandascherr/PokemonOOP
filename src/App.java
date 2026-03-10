@@ -9,6 +9,7 @@ TODO: Lucky Card
 TODO: Quando puder usar herança, unificar o método de getDetails e criar um método isThisCorrect
 TODO: Quando puder usar herança, fazer o use das cartas com target e user
 ADD: Speed feature
+ADD: Batalha em dupla
  */
 
 public class App {
