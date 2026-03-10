@@ -1,1 +1,39 @@
-# ME LE
+# Pokémon Showdown!
+
+Este repositório contém a implementação do projeto "Pokémon Showdown!", desenvolvido para a disciplina MC322: Programação Orientada a Objetos.
+
+O projeto consiste em um sistema que simula uma partida de RPG de turnos baseado em cartas, com a temática de Pokémon
+
+### Principais funcionalidades
+
+    Possibilidade de personalização da partida, alterando atributos à vontade.
+
+    Sistema de batalha baseado em turnos alternados, nos quais o jogador, na sua vez, pode utilizar cartas até que sua energia do turno acabe.
+
+
+### Interface
+
+O programa interage com o usuário via Terminal.
+
+### Instruções para a Compilação
+
+Para compilar este projeto, você precisará de um compilador de java 25 instalado.
+
+    Abra o terminal na pasta raiz do projeto.
+
+    Execute o comando de compilação:
+
+    ?????
+
+### Instruções para a Execução
+
+Após a compilação, para rodar o programa, utilize o seguinte comando:
+
+????
+
+Siga as instruções que aparecerão no terminal para interagir com a aplicação.
+Requisitos Mínimos
+
+    JDK 25
+
+    Sistema Operacional: Linux.
