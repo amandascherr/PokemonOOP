@@ -20,7 +20,7 @@ public class Printer {
         System.out.print(" + " + enemy.getShield() + " de escudo!");
       }
       System.out.println();
-      System.out.println("---> Energia de " + enemy.name + " : " + enemy.getEnergy());
+      
       System.out.print("\n---> Vida de " + myPokemon.name + " : " + myPokemon.getLife());
       if (myPokemon.getShield() != 0) {
         System.out.print(" + " + myPokemon.getShield() + " de escudo!");
