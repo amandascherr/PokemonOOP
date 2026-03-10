@@ -1,4 +1,4 @@
-package src;
+// package src;
 
 import java.util.Random;
 
@@ -16,7 +16,7 @@ public class ShieldCard {
         printer = new Printer();
         this.cost = cost;
         this.shieldBonus = shieldBonus;
-        this.name = "Defense";
+        this.name = "Escudo";
     }
 
     // Dá um escudo ao herói

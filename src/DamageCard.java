@@ -1,4 +1,4 @@
-package src;
+// package src;
 
 import java.util.Random;
 
@@ -14,7 +14,7 @@ public class DamageCard {
         random = new Random();
         printer = new Printer();
         this.cost = cost;
-        this.name = "Attack";
+        this.name = "Atacar";
     }
 
     // Dá dano ao adversário

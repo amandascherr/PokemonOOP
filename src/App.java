@@ -1,4 +1,4 @@
-package src;
+// package src;
 import java.util.Scanner;
 
 /* 
@@ -36,12 +36,13 @@ public class App {
     System.out.println("\n======= Batalha encontrada! =======");
     printer.typingEffect("======= " + myPokemon.name + " vs " + enemy.name + " =======\n");
 
-    // Turnos
+    // Loop de turnos
     int shiftCount = 0;
     while (myPokemon.isAlive(enemy) && enemy.isAlive(myPokemon)) {
       shiftCount ++;
       printer.typingEffect("\n======= Turno #" + shiftCount + " =======\n");
       
+      // Turno do jogador
       printer.typingEffect("\n======= Vez de " + myPokemon.name + " =======\n");
       myPokemon.resetShift();
       while (myPokemon.getEnergy() > 0){
@@ -53,12 +54,12 @@ public class App {
           printer.typingEffect("======= VITÓRIA =======\n");
           System.exit(0);
         }
-        
         if (input == '3') {
           break;
         }
       }
       
+      // Turno do inimigo
       printer.typingEffect("\n======= Vez de " + enemy.name + " =======\n");
       enemy.resetShift();
       while (enemy.getEnergy() >= 4) {

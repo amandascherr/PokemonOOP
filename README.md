@@ -24,13 +24,13 @@ Para compilar este projeto, você precisará de um compilador de java 25 instala
 
     Execute o comando de compilação:
 
-    ?????
+    javac -d bin $(find src -name "*.java")
 
 ### Instruções para a Execução
 
-Após a compilação, para rodar o programa, utilize o seguinte comando:
+Após a compilação, para rodar o programa, utilize o seguinte comando via terminal, ainda na pasta root do projeto:
 
-    ????
+    java -cp bin App
 
 Siga as instruções que aparecerão no terminal para interagir com a aplicação.
 
