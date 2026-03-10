@@ -29,11 +29,14 @@ Para compilar este projeto, você precisará de um compilador de java 25 instala
 
 Após a compilação, para rodar o programa, utilize o seguinte comando:
 
-????
+    ????
 
 Siga as instruções que aparecerão no terminal para interagir com a aplicação.
-Requisitos Mínimos
+
+### Requisitos Mínimos
 
     JDK 25
 
-    Sistema Operacional: Linux.
+### Sistema Operacional
+
+    Linux
