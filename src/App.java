@@ -45,7 +45,7 @@ public class App {
       printer.typingEffect("\n======= Vez de " + myPokemon.name + " =======\n");
       myPokemon.resetShift();
       while (myPokemon.energy > 0){
-        shiftHandler.showStatus(myPokemon, enemy);
+        printer.showStatus(myPokemon, enemy);
 
         input = shiftHandler.myShift(myPokemon, enemy, scanner, input);
         if (!enemy.isAlive(myPokemon)) {

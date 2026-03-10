@@ -3,6 +3,7 @@ import java.util.Scanner;
 
 public class BattleBuilder {
 
+    // Define os stats da partida padrão
     public void setStandardDetails(Hero myPokemon, Enemy enemy) {
       myPokemon.name = "Pikachu";
       myPokemon.life = 70;
@@ -16,11 +17,12 @@ public class BattleBuilder {
 
       myPokemon.damageCard.cost = 5;
       myPokemon.damageCard.name = "Choque do Trovão";
-      myPokemon.shieldCard.name = "Proteger";
+
       myPokemon.shieldCard.cost = 4;
-      myPokemon.shieldCard.shieldBonus = 8;
+      myPokemon.shieldCard.name = "Proteger";
     }
 
+    // Define os stats da partida personalizada
     public void getBattleDetails(Hero myPokemon, Enemy enemy, Scanner scanner, char input) {
     // Obtém os dados do Pokémon
     do {

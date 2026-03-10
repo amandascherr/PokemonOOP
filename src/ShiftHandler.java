@@ -30,20 +30,4 @@ public class ShiftHandler {
       }
       
     }
-
-    // Loga os status dos combatentes
-    public void showStatus(Hero myPokemon, Enemy enemy) {
-      System.out.print("\n---> Vida de " + enemy.name + " : " + enemy.life);
-      if (enemy.shield != 0) {
-        System.out.print(" + " + enemy.shield + " de escudo!");
-      }
-      System.out.println();
-      System.out.println("---> Energia de " + enemy.name + " : " + enemy.energy);
-      System.out.print("\n---> Vida de " + myPokemon.name + " : " + myPokemon.life);
-      if (myPokemon.shield != 0) {
-        System.out.print(" + " + myPokemon.shield + " de escudo!");
-      }
-      System.out.println();
-      System.out.println("---> Energia de " + myPokemon.name + " : " + myPokemon.energy);
-    }
 }

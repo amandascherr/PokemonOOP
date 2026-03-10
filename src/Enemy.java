@@ -10,11 +10,11 @@ public class Enemy {
     public int maxEnergy;
     
     public Random random;
+    private Printer printer;
     
     public Enemy() {
-        
         random = new Random();
-        
+        printer = new Printer();
     }
 
     // Processa o dano recebido
@@ -38,7 +38,7 @@ public class Enemy {
     public void getShield() {
         shield += 10;
         energy -= 4;
-        System.out.println("\n---> " + name + " ativou o escudo!");
+        printer.typingEffect("\n---> " + name + " ativou o escudo!\n");
     }
 
     // Ataca o oponente
@@ -46,10 +46,11 @@ public class Enemy {
         int damage = 5 + random.nextInt(6);
         energy -= 5;
         opponent.takeDamage(damage);
-        System.out.println("\n---> " + name + " atacou e deu " + damage + " de dano!");
+        printer.typingEffect("\n---> " + name + " atacou e deu " + damage + " de dano!\n");
         if (damage == 10) {
-            System.out.println("---> Dano crítico!");
+            printer.typingEffect("---> Dano crítico!\n");
         }
+        System.out.println();
     }
 
     // Verifica se o inimigo ainda está vivo
