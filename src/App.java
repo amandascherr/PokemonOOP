@@ -64,8 +64,9 @@ public class App {
           printer.typingEffect("======= VITÓRIA =======\n");
           System.exit(0);
         }
-        if (input == '3') {
+        if (input == '0') {
           break;
+          
         }
       }
       

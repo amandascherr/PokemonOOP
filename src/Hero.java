@@ -34,8 +34,8 @@ public class Hero extends Entity {
     }
 
     public void printCurCards(){
-        for(int i = 0; i < deck.size(); i++){
-            System.out.println("{" + (i + 1) + "} - " + deck.get(i).getName());
+        for(int i = 0; i < curCards.size(); i++){
+            System.out.println("{" + (i + 1) + "} - " + curCards.get(i).getName());
         }
     }
 
