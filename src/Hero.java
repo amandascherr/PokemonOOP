@@ -15,7 +15,6 @@ public class Hero extends Entity {
         shieldCard = new ShieldCard(4, 3);
         deck.add(damageCard);
         deck.add(shieldCard);
-
     }
 
     public void useCard(int indexCardPosition, Entity enemy){
@@ -29,17 +28,14 @@ public class Hero extends Entity {
 
     public void printDeck(){
         for(int i = 0; i < deck.size(); i++){
-            System.out.println("{" + (i + 1) + "} - " + deck.get(i).getName());
+            System.out.println("[" + (i + 1) + "] - " + deck.get(i).getName());
         }
     }
 
     public void printCurCards(){
         for(int i = 0; i < curCards.size(); i++){
-            System.out.println("{" + (i + 1) + "} - " + curCards.get(i).getName());
+            System.out.println("[" + (i + 1) + "] - " + curCards.get(i).getName());
         }
     }
-
-
-
 
 }

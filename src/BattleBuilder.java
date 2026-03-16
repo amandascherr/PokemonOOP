@@ -18,8 +18,9 @@ public class BattleBuilder {
     }
 
     // Define os stats da partida personalizada
-    public void getBattleDetails(Hero myPokemon, Enemy enemy, Scanner scanner, char input) {
+    public void getBattleDetails(Hero myPokemon, Enemy enemy, Scanner scanner) {
     // Obtém os dados do Pokémon
+    char input;
     do {
       System.out.print("---> Insira o nome do seu Pokémon: ");
       myPokemon.setName(scanner.nextLine());

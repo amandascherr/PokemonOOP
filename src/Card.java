@@ -14,7 +14,7 @@ public abstract class Card {
         printer = new Printer();
     }
 
-    public  void effect(Entity myPokemon, Entity enemy){
+    public void effect(Entity myPokemon, Entity enemy){
         printCardEffect();
     }
 

@@ -22,14 +22,4 @@ public class Enemy extends Entity{
         }
         System.out.println();
     }
-
-    // Verifica se o inimigo ainda está vivo
-    public boolean isAlive(Hero opponent) {
-        if (life > 0) 
-        {
-            return true;
-        }
-        return false;
-    }
-
 }

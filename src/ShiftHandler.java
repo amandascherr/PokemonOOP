@@ -5,12 +5,12 @@ import java.util.Scanner;
 public class ShiftHandler {
 
     // Gerencia o turno do pokemon
-    public char myShift(Hero myPokemon, Enemy enemy, Scanner scanner, char input) {
+    public char myShift(Hero myPokemon, Enemy enemy, Scanner scanner) {
 
         System.out.println("\n---> O que deseja fazer?");
         myPokemon.printCurCards();
 
-        input = scanner.nextLine().charAt(0);
+        char input = scanner.nextLine().charAt(0);
         int choice = input - '0';
         myPokemon.useCard(choice - 1, enemy);
        

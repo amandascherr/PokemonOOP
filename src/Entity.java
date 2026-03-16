@@ -35,8 +35,18 @@ public abstract class Entity {
         printer.typingEffect("\n---> " + name + " ativou Proteger e ganhou " + shield + " pontos de escudo!\n");
     }
 
-    // Verifica se o pokemon está vivo
-    public boolean isAlive(Enemy enemy) {
+    // Loga os status da entidade
+    public void showStatus() {
+        System.out.print("\n---> Vida de " + name + " : " + life);
+        if (shield != 0) {
+            System.out.print(" + " + shield + " de escudo!");
+        }
+        System.out.println();
+        System.out.println("---> Energia de " + name + " : " + energy);
+    }
+
+    // Verifica se a entidade está viva
+    public boolean isAlive() {
         if (life > 0) 
         {
             return true;
