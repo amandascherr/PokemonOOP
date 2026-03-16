@@ -1,44 +1,19 @@
 // package src;
 import java.util.Random;
 
-public class Enemy {
-
-    private String name;
-    private int life;
-    private int shield;
-    private int energy;
-    private int maxEnergy;
+public class Enemy extends Entity{
     
     private Random random;
     private Printer printer;
     
     public Enemy() {
         random = new Random();
-        printer = new Printer();
-    }
-
-    // Processa o dano recebido
-    public  void takeDamage(int damage) {
-        if (damage > shield){
-            shield = 0;
-            damage -= shield;
-            life -= damage;
-        } else {
-            shield -= damage;
-        }
-    }
-
-    // Atualiza os status para um novo turno
-    public void resetShift(){
-        shield = 0;
-        energy = maxEnergy;
     }
 
     // Dá um escudo ao inimigo
     public void addShield() {
         shield += 10;
         energy -= 4;
-        printer.typingEffect("\n---> " + name + " ativou Proteger e ganhou " + shield + " pontos de escudo!\n");
     }
 
     // Ataca o oponente
