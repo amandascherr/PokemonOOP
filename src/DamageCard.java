@@ -1,17 +1,20 @@
-// package src;
 
-import java.util.Random;
 
 public class DamageCard extends Card {
 
+    private int damage;
+
     // Construtor da carta de dano
-    public DamageCard(int cost){
+    public DamageCard(int cost, int damage){
         this.cost = cost;
         this.name = "Atacar";
+        this.damage = damage;
     }
 
     // Dá dano ao adversário
-    public void effect(int damage, Hero myPokemon, Enemy enemy) {
+    @Override
+    public void effect(Entity myPokemon, Entity enemy) {
+        super.effect(myPokemon, enemy);
         if (myPokemon.getEnergy() >= cost) {
             myPokemon.setEnergy(myPokemon.getEnergy() - cost);
             enemy.takeDamage(damage);
@@ -23,5 +26,10 @@ public class DamageCard extends Card {
             printer.typingEffect("\n---> Não há energia o suficiente para utilizar este golpe! Perdeu a vez\n");
             myPokemon.setEnergy(0);
         }
+    }
+
+    @Override
+    protected void printCardEffect() {
+        System.out.println("DAno dado");
     }
 }

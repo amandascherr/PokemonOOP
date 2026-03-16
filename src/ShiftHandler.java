@@ -7,15 +7,13 @@ public class ShiftHandler {
     // Gerencia o turno do pokemon
     public char myShift(Hero myPokemon, Enemy enemy, Scanner scanner, char input) {
 
-        System.out.println("\n---> O que deseja fazer?\n 1 - Usar carta de dano [" + myPokemon.damageCard.getCost() + " energias]");
-        System.out.println(" 2 - Usar carta de escudo [" + myPokemon.shieldCard.getCost() + " energias]\n 3 - Encerrar turno");
+        System.out.println("\n---> O que deseja fazer?");
+        myPokemon.printCurCards();
 
         input = scanner.nextLine().charAt(0);
-        if (input == '1') {
-          myPokemon.damageCard.use(myPokemon, enemy);
-        } else if (input == '2') {
-          myPokemon.shieldCard.use(myPokemon);
-        }
+        int choice = input - '0';
+        myPokemon.useCard(choice - 1, enemy);
+       
         return input;
     }
 
@@ -25,7 +23,8 @@ public class ShiftHandler {
       if (enemy.getEnergy() >= 5) {
         enemy.attack(myPokemon);
       } else if (enemy.getEnergy() == 4) {
-        enemy.addShield();
+        //valores escolhidos aqui sao 100% abstratos
+        enemy.addShield(5, 5);
       } else {
         System.out.println("---> " + enemy.getName() + " não tem mais energia!");
       }

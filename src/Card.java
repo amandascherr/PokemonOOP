@@ -5,7 +5,6 @@ public abstract class Card {
     protected String name;
     protected String description;
     protected int cost;
-    protected int shieldBonus;
 
     private Random random;
     protected Printer printer;
@@ -15,23 +14,21 @@ public abstract class Card {
         printer = new Printer();
     }
 
-    public abstract void effect(int value);
-
-    public void use(Entity user) {
-        int value = 5 + random.nextInt(6);
-        printer.typingEffect(user.name + " used " + name);
-        effect(value);
+    public  void effect(Entity myPokemon, Entity enemy){
+        printCardEffect();
     }
+
+    protected abstract void printCardEffect();
 
     // Getters
     public int getCost(){
         return cost;
     }
 
-    public int getShieldBonus(){
-        return shieldBonus;
-    }
 
+    public String getName(){
+        return name;
+    }
     // Setters
     public void setName(String name) {
         this.name = name;

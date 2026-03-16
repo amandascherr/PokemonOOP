@@ -40,6 +40,14 @@ public class App {
 
     // Loop de turnos
     int shiftCount = 0;
+    myPokemon.printDeck();
+    String inputs;
+    inputs = scanner.nextLine();
+    myPokemon.buyCurCard(Integer.parseInt(inputs) - 1);
+    inputs = scanner.nextLine();
+    myPokemon.buyCurCard(Integer.parseInt(inputs) - 1);
+
+
     while (myPokemon.isAlive(enemy) && enemy.isAlive(myPokemon)) {
       shiftCount ++;
       printer.typingEffect("\n======= Turno #" + shiftCount + " =======\n");

@@ -3,7 +3,7 @@ public abstract class Entity {
     protected String name;
     protected int life;
     protected int shield;
-    protected int energy;
+    protected  int energy;
     protected int maxEnergy;
     private Printer printer;
 
