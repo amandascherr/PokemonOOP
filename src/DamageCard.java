@@ -18,7 +18,6 @@ public class DamageCard extends Card {
         if (myPokemon.getEnergy() >= cost) {
             myPokemon.setEnergy(myPokemon.getEnergy() - cost);
             enemy.takeDamage(damage);
-            printer.typingEffect("\n---> " + myPokemon.getName() + " usou " + name + " e deu " + damage + " de dano!\n");
             if (damage == 10) {
                 printer.typingEffect("---> Dano crítico!\n");
             }
@@ -29,7 +28,7 @@ public class DamageCard extends Card {
     }
 
     @Override
-    protected void printCardEffect() {
-        System.out.println("DAno dado");
+    protected void printCardEffect(Entity myPokemon) {
+        printer.typingEffect("\n---> " + myPokemon.getName() + " usou " + name + " e deu " + damage + " de dano!\n");
     }
 }

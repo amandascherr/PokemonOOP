@@ -32,7 +32,6 @@ public abstract class Entity {
     public void addShield(int shieldBonus, int cost) {
         shield += shieldBonus;
         energy -= cost;
-        printer.typingEffect("\n---> " + name + " ativou Proteger e ganhou " + shield + " pontos de escudo!\n");
     }
 
     // Loga os status da entidade

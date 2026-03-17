@@ -15,10 +15,10 @@ public abstract class Card {
     }
 
     public void effect(Entity myPokemon, Entity enemy){
-        printCardEffect();
+        printCardEffect(myPokemon);
     }
 
-    protected abstract void printCardEffect();
+    protected abstract void printCardEffect(Entity myPokemon);
 
     // Getters
     public int getCost(){
