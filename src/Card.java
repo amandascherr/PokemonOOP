@@ -7,27 +7,28 @@ public abstract class Card {
     protected int cost;
 
     private Random random;
-    protected Printer printer;
 
     public Card(String name) {
         this.name = name;
         random = new Random();
-        printer = new Printer();
     }
 
-    public void effect(Entity myPokemon, Entity enemy){
+    public void use(Entity myPokemon, Entity enemy){
         printCardEffect(myPokemon);
     }
 
     protected abstract void printCardEffect(Entity myPokemon);
 
     // Getters
-    public int getCost(){
+    public int getCost() {
         return cost;
     }
 
+    public String getDescription() {
+        return description;
+    }
 
-    public String getName(){
+    public String getName() {
         return name;
     }
     // Setters

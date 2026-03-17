@@ -6,6 +6,8 @@ O projeto consiste em um sistema que simula uma partida de RPG de turnos baseado
 
 ### Principais funcionalidades
 
+    Este jogo com efeitos sonoros. Aumente o volume para uma melhor experiência
+    
     Possibilidade de personalização da partida, alterando atributos à vontade.
     NOTA: É recomendado jogar, inicialmente, uma partida clássica, a fim de compreender a dinâmica do jogo.
 

@@ -26,7 +26,7 @@ public class Hero extends Entity {
 
     // Uso da carta com base no input do index.
     public void useCard(int indexCardPosition, Entity enemy){
-        curCards.get(indexCardPosition).effect(this, enemy);
+        curCards.get(indexCardPosition).use(this, enemy);
         discard.add(curCards.get(indexCardPosition));
         curCards.remove(indexCardPosition);
     }
@@ -40,11 +40,12 @@ public class Hero extends Entity {
             discardToDeck();
     }
 
-    // Mostra o Deck como está do jogador.
-    public void printDeck(){
-        System.out.println("Compre sua carta: ");
+    // Mostra as cartas disponíveis para a compra
+    public void printBuyList(int cardsLeft){
+        System.out.printf("Escolha uma carta para a compra (%d restantes)\n", cardsLeft);
         for(int i = 0; i < deck.size(); i++){
-            Printer.typingEffect(" " + (i+1) + " - " + deck.get(i).getName() + "\n", 15);
+            String model = "[%d] %-16s | %-55s | Custo: %d de energia\n";
+            System.out.printf(model, i+ 1, deck.get(i).getName(), deck.get(i).getDescription(), deck.get(i).getCost());
         }
     }
     // Mostra a mão do jogador.

@@ -7,30 +7,32 @@ public class ShiftHandler {
     // Gerencia o turno do pokemon
     public char myShift(Hero myPokemon, Enemy enemy, Scanner scanner) {
 
-        System.out.println("\n---> O que deseja fazer?");
-        System.out.println("[" + 0 + "] - Encerrar Turno");
+        Printer.typingEffect("\n---> O que deseja fazer?\n", 20);
+        System.out.println("[0] - Encerrar Turno");
 
         myPokemon.printCurCards();
 
         char input = scanner.nextLine().charAt(0);
+        Printer.clearTerminal();
         int choice = input - '0';
         if (choice != 0)
           myPokemon.useCard(choice - 1, enemy);
           
-       
         return input;
     }
 
+    // Gerencia a compra de cartas no início de um turno
     public void buyCards(Hero myPokemon, Scanner scanner){
-
       int input;
+      int cardsLeft = 4;
+
       while (!myPokemon.isCurFull()){
-        myPokemon.printDeck();
+        myPokemon.printBuyList(cardsLeft);
         input = scanner.nextInt();
         scanner.nextLine();
         myPokemon.buyCurCard(input - 1);
+        cardsLeft--;
       }
-
     }
 
     // Gerencia o turno do inimigo
