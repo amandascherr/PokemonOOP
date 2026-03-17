@@ -42,7 +42,7 @@ public class App {
     SoundEffect.stopSound();
     SoundEffect.playSound("sounds/battle_trainer.wav");
     System.out.println("\n======= Batalha encontrada! =======");
-    Printer.typingEffect("======= " + myPokemon.getName() + " vs " + enemy.getName() + " =======\n", 30);
+    Printer.typingEffect("======= " + myPokemon.getName() + " vs " + enemy.getName() + " =======\n", 50);
 
     // Loop de turnos
     int shiftCount = 0;

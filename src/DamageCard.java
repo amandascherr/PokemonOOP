@@ -8,11 +8,12 @@ public class DamageCard extends Card {
     private int finalDamage;
 
     // Construtor da carta de dano
-    public DamageCard(String name, int cost, int baseDamage){
+    public DamageCard(String name, int cost, int baseDamage, int amount){
         super(name);
         this.cost = cost;
         this.baseDamage = baseDamage;
-        this.description = "Causa " + baseDamage + " + um adicional aleatório de dano ao inimigo";
+        this.amount = amount;
+        this.description = "Causa " + baseDamage + " + um adicional de 0 a 5 de dano ao inimigo";
         random = new Random();
     }
 
@@ -21,11 +22,12 @@ public class DamageCard extends Card {
     public void use(Entity myPokemon, Entity enemy) {
         if (myPokemon.getEnergy() >= cost) {
             myPokemon.setEnergy(myPokemon.getEnergy() - cost);
-            finalDamage = baseDamage + random.nextInt(6);
+            int bonus = random.nextInt(6);
+            finalDamage = baseDamage + bonus;
             enemy.takeDamage(finalDamage);
             super.use(myPokemon, enemy);
 
-            if (finalDamage == 10) {
+            if (bonus == 5) {
                 Printer.typingEffect("---> Dano crítico!\n", 30);
             }
 

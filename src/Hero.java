@@ -5,23 +5,29 @@ import java.util.ArrayList;
 public class Hero extends Entity {
     
     private DamageCard thunderbolt;
+    private DamageCard electroBall;
+    private DamageCard quickAttack;
     private ShieldCard protect;
-    private DamageCard thunder;
 
 
     ArrayList<Card> deck = new ArrayList<Card>();
     ArrayList<Card> curCards = new ArrayList<Card>();
     ArrayList<Card> discard = new ArrayList<Card>();
 
-    public Hero(){
-        thunderbolt = new DamageCard("Choque do Trovão", 5, 6);
-        protect = new ShieldCard("Proteger", 4, 3);
-        thunder = new DamageCard("Trovoada!", 6, 7);
-        deck.add(thunderbolt);
-        deck.add(protect);
-        deck.add(thunderbolt);
-        deck.add(protect);
-        deck.add(thunder);
+    public Hero() {
+        thunderbolt = new DamageCard("Choque do Trovão", 5, 6, 3);
+        electroBall = new DamageCard("Esfera Elétrica", 6, 7, 1);
+        quickAttack = new DamageCard("Ataque Rápido", 2, 3, 2);
+        protect = new ShieldCard("Proteger", 4, 3, 3);
+
+        for (int i = 0; i < thunderbolt.amount; i++)
+            deck.add(thunderbolt);
+        for (int i = 0; i < electroBall.amount; i++)
+            deck.add(electroBall);
+        for (int i = 0; i < quickAttack.amount; i++)
+            deck.add(quickAttack);
+        for (int i = 0; i < protect.amount; i++)
+            deck.add(protect);
     }
 
     // Uso da carta com base no input do index.

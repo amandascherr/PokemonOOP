@@ -5,6 +5,7 @@ public abstract class Card {
     protected String name;
     protected String description;
     protected int cost;
+    protected int amount;
 
     private Random random;
 

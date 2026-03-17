@@ -10,7 +10,7 @@ public abstract class Entity {
     }
 
     // Processa o dano recebido
-    public  void takeDamage(int damage) {
+    public void takeDamage(int damage) {
         if (damage > shield){
             shield = 0;
             damage -= shield;
@@ -50,7 +50,6 @@ public abstract class Entity {
         }
         return false;
     }
-
     
     // Getters
     public String getName() {
