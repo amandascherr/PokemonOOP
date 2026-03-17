@@ -68,6 +68,11 @@ public class App {
           SoundEffect.stopSound();
           SoundEffect.playSound("sounds/victory_trainer.wav");
           Printer.typingEffect("======= VITÓRIA =======\n", 30);
+          try {
+            Thread.sleep(3000);
+          } catch (InterruptedException e) {
+            e.printStackTrace();
+          }
           System.exit(0);
         }
         if (input == '0') {

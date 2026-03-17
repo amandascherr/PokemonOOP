@@ -20,13 +20,13 @@ public class Hero extends Entity {
         quickAttack = new DamageCard("Ataque Rápido", 2, 3, 2);
         protect = new ShieldCard("Proteger", 4, 3, 3);
 
-        for (int i = 0; i < thunderbolt.amount; i++)
+        for (int i = 0; i < thunderbolt.getAmount(); i++)
             deck.add(thunderbolt);
-        for (int i = 0; i < electroBall.amount; i++)
+        for (int i = 0; i < electroBall.getAmount(); i++)
             deck.add(electroBall);
-        for (int i = 0; i < quickAttack.amount; i++)
+        for (int i = 0; i < quickAttack.getAmount(); i++)
             deck.add(quickAttack);
-        for (int i = 0; i < protect.amount; i++)
+        for (int i = 0; i < protect.getAmount(); i++)
             deck.add(protect);
     }
 

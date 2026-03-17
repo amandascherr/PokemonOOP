@@ -9,10 +9,9 @@ public class DamageCard extends Card {
 
     // Construtor da carta de dano
     public DamageCard(String name, int cost, int baseDamage, int amount){
-        super(name);
+        super(name, amount);
         this.cost = cost;
         this.baseDamage = baseDamage;
-        this.amount = amount;
         this.description = "Causa " + baseDamage + " + um adicional de 0 a 5 de dano ao inimigo";
         random = new Random();
     }
