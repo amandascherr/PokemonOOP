@@ -9,7 +9,8 @@ public class Printer {
                 System.out.print(string.charAt(i));
                 Thread.sleep(30);
             }
-        } catch (Exception e) {
+        } catch (InterruptedException e) {
+            
         }
     }
 
@@ -19,7 +20,7 @@ public class Printer {
                 System.out.print(string.charAt(i));
                 Thread.sleep(time);
             }
-        } catch (Exception e) {
+        } catch (InterruptedException e) {
         }
     }
 }

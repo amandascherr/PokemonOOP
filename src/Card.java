@@ -9,7 +9,8 @@ public abstract class Card {
     private Random random;
     protected Printer printer;
 
-    public Card() {
+    public Card(String name) {
+        this.name = name;
         random = new Random();
         printer = new Printer();
     }

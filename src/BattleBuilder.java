@@ -13,8 +13,7 @@ public class BattleBuilder {
       enemy.setLife(70);
       enemy.setMaxEnergy(14);
 
-      myPokemon.damageCard.setName("Choque do Trovão");
-      myPokemon.shieldCard.setName("Proteger");
+  
     }
 
     // Define os stats da partida personalizada

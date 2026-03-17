@@ -1,14 +1,17 @@
-
+import java.util.Random;
 
 public class DamageCard extends Card {
 
-    private int damage;
+    private int baseDamage;
+    Random random;
 
     // Construtor da carta de dano
-    public DamageCard(int cost, int damage){
+    public DamageCard(String name, int cost, int baseDamage){
+        super(name);
         this.cost = cost;
-        this.name = "Atacar";
-        this.damage = damage;
+        this.baseDamage = baseDamage;
+        this.description = "Causa " + baseDamage + " de dano ao inimigo.s";
+        random = new Random();
     }
 
     // Dá dano ao adversário
@@ -17,18 +20,19 @@ public class DamageCard extends Card {
         super.effect(myPokemon, enemy);
         if (myPokemon.getEnergy() >= cost) {
             myPokemon.setEnergy(myPokemon.getEnergy() - cost);
+            int damage = baseDamage + random.nextInt(6);
             enemy.takeDamage(damage);
             if (damage == 10) {
-                printer.typingEffect("---> Dano crítico!\n");
+                Printer.typingEffect("---> Dano crítico!\n");
             }
         } else {
-            printer.typingEffect("\n---> Não há energia o suficiente para utilizar este golpe! Perdeu a vez\n");
+            Printer.typingEffect("\n---> Não há energia o suficiente para utilizar este golpe! Perdeu a vez\n");
             myPokemon.setEnergy(0);
         }
     }
 
     @Override
     protected void printCardEffect(Entity myPokemon) {
-        printer.typingEffect("\n---> " + myPokemon.getName() + " usou " + name + " e deu " + damage + " de dano!\n");
+        Printer.typingEffect("\n---> " + myPokemon.getName() + " usou " + name + " e deu " + baseDamage + " de dano!\n");
     }
 }

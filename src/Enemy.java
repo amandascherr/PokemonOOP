@@ -4,7 +4,6 @@ import java.util.Random;
 public class Enemy extends Entity{
     
     private Random random;
-    private Printer printer;
     
     public Enemy() {
         random = new Random();
@@ -16,9 +15,9 @@ public class Enemy extends Entity{
         int damage = 5 + random.nextInt(6);
         energy -= 5;
         opponent.takeDamage(damage);
-        printer.typingEffect("\n---> " + name + " atacou e deu " + damage + " de dano!\n");
+        Printer.typingEffect("\n---> " + name + " atacou e deu " + damage + " de dano!\n");
         if (damage == 10) {
-            printer.typingEffect("---> Dano crítico!\n");
+            Printer.typingEffect("---> Dano crítico!\n");
         }
         System.out.println();
     }

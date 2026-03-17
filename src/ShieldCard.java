@@ -5,19 +5,22 @@ public class ShieldCard extends Card {
     private int shieldBonus;
 
     // Construtor da carta de escudo
-    public ShieldCard(int cost, int shieldBonus) {
+    public ShieldCard(String name, int cost, int shieldBonus) {
+        super(name);
         this.cost = cost;
         this.shieldBonus = shieldBonus;
-        this.name = "Escudo";
+        this.description = "Concebe " + shieldBonus + " ao herói";
     }
 
     // Dá um escudo ao herói
+    @Override
     public void effect(Entity myPokemon, Entity enemy) {
         if (myPokemon.getEnergy() >= cost) {
             myPokemon.addShield(shieldBonus, cost);
+            // Mantém o texto escrito para cada carta.
             super.effect(myPokemon, enemy);
         } else {
-            printer.typingEffect("\n---> Não há energia o suficiente para utilizar o escudo! Perdeu a vez");
+            Printer.typingEffect("\n---> Não há energia o suficiente para utilizar o escudo! Perdeu a vez");
             myPokemon.setEnergy(0);
         }
     }
@@ -29,7 +32,7 @@ public class ShieldCard extends Card {
     //MUDAR PRA DEIXAR BONITO
     @Override
     protected void printCardEffect(Entity myPokemon) {
-        printer.typingEffect("\n---> " + myPokemon.getName() + " ativou Proteger e ganhou " + shieldBonus + " pontos de escudo!\n");
+        Printer.typingEffect("\n---> " + myPokemon.getName() + " ativou Proteger e ganhou " + shieldBonus + " pontos de escudo!\n");
     }
 
 }

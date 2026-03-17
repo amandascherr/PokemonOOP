@@ -5,10 +5,8 @@ public abstract class Entity {
     protected int shield;
     protected  int energy;
     protected int maxEnergy;
-    private Printer printer;
 
     public Entity() {
-        printer = new Printer();
     }
 
     // Processa o dano recebido

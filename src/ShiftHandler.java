@@ -39,8 +39,7 @@ public class ShiftHandler {
       if (enemy.getEnergy() >= 5) {
         enemy.attack(myPokemon);
       } else if (enemy.getEnergy() == 4) {
-        //valores escolhidos aqui sao 100% abstratos
-        enemy.addShield(5, 5);
+        enemy.addShield(3, 4);
       } else {
         System.out.println("---> " + enemy.getName() + " não tem mais energia!");
       }
