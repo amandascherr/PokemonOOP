@@ -14,7 +14,7 @@ public class Enemy extends Entity{
         double multiplier = 1 + random.nextDouble(0.6);
         int finalDamage = (int) Math.round(damage * multiplier);
         opponent.takeDamage(finalDamage);
-        Printer.typingEffect("\n---> " + name + " atacou e deu " + finalDamage + " de dano!\n", 30);
+        Printer.typingEffect("\n---> " + name + " atacou e deu " + finalDamage + " de dano!\n", 40);
         if (multiplier == 1.5) {
             Printer.typingEffect("---> Dano crítico!\n", 30);
         }
@@ -24,7 +24,7 @@ public class Enemy extends Entity{
     public int decision() {
         int decision = random.nextInt(4);
         if (decision == 3) {
-            Printer.typingEffect("Inimigo pretende usar Proteger e ganhar 6 de escudo + Usar Ataque Rápido e causar 3 de dano + multiplicator de até 1.5x\n", 30);
+            Printer.typingEffect("Inimigo pretende usar Proteger e ganhar 6 de escudo + Usar Ataque Rápido e causar 3 de dano + multiplicador de até 1.5x\n", 30);
         } else {
             Printer.typingEffect("Inimigo pretende usar Psíquico e causar 8 de dano + multiplicador de até 1.5x\n", 30);
         }

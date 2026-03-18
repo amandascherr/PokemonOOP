@@ -15,10 +15,8 @@ public class Hero extends Entity {
     ArrayList<Card> curCards = new ArrayList<Card>();
     ArrayList<Card> discard = new ArrayList<Card>();
 
-    ArrayList<Card> aux;
-
     public Hero() {
-        thunderbolt = new DamageCard("Choque do Trovão", 3, 10, 2);
+        thunderbolt = new DamageCard("Choque do Trovão", 3, 10, 1);
         electroBall = new DamageCard("Esfera Elétrica", 2, 7, 3);
         quickAttack = new DamageCard("Ataque Rápido", 1, 3, 2);
         protect = new ShieldCard("Proteger", 2, 6, 3);
@@ -54,7 +52,7 @@ public class Hero extends Entity {
         System.out.printf("Escolha uma carta para a compra (%d restantes)\n", cardsLeft);
         for(int i = 0; i < deck.size(); i++){
             String model = "[%d] %-16s | %-55s | %d de energia\n";
-            System.out.printf(model, i, deck.get(i).getName(), deck.get(i).getDescription(), deck.get(i).getCost());
+            System.out.printf(model, i + 1, deck.get(i).getName(), deck.get(i).getDescription(), deck.get(i).getCost());
         }
     }
     // Mostra a mão do jogador.

@@ -48,5 +48,11 @@ public class ShiftHandler {
         enemy.attack(myPokemon, 8);
       }
       System.out.println("---> " + enemy.getName() + " não tem mais energia!"); 
+
+      try {
+        Thread.sleep(2000);
+      } catch (InterruptedException e) {
+          e.printStackTrace();
+      }
     }
 }
