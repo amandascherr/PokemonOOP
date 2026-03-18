@@ -1,6 +1,7 @@
 // package src;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Hero extends Entity {
     
@@ -14,11 +15,13 @@ public class Hero extends Entity {
     ArrayList<Card> curCards = new ArrayList<Card>();
     ArrayList<Card> discard = new ArrayList<Card>();
 
+    ArrayList<Card> aux;
+
     public Hero() {
-        thunderbolt = new DamageCard("Choque do Trovão", 5, 6, 3);
-        electroBall = new DamageCard("Esfera Elétrica", 6, 7, 1);
-        quickAttack = new DamageCard("Ataque Rápido", 2, 3, 2);
-        protect = new ShieldCard("Proteger", 4, 3, 3);
+        thunderbolt = new DamageCard("Choque do Trovão", 3, 10, 2);
+        electroBall = new DamageCard("Esfera Elétrica", 2, 7, 3);
+        quickAttack = new DamageCard("Ataque Rápido", 1, 3, 2);
+        protect = new ShieldCard("Proteger", 2, 6, 3);
 
         for (int i = 0; i < thunderbolt.getAmount(); i++)
             deck.add(thunderbolt);
@@ -50,14 +53,15 @@ public class Hero extends Entity {
     public void printBuyList(int cardsLeft){
         System.out.printf("Escolha uma carta para a compra (%d restantes)\n", cardsLeft);
         for(int i = 0; i < deck.size(); i++){
-            String model = "[%d] %-16s | %-55s | Custo: %d de energia\n";
-            System.out.printf(model, i+ 1, deck.get(i).getName(), deck.get(i).getDescription(), deck.get(i).getCost());
+            String model = "[%d] %-16s | %-55s | %d de energia\n";
+            System.out.printf(model, i, deck.get(i).getName(), deck.get(i).getDescription(), deck.get(i).getCost());
         }
     }
     // Mostra a mão do jogador.
     public void printCurCards(){
         for(int i = 0; i < curCards.size(); i++){
-            System.out.println("[" + (i + 1) + "] - " + curCards.get(i).getName());
+            String model = "[%d] %-16s | %d de energia\n";
+            System.out.printf(model, i+1, curCards.get(i).getName(), curCards.get(i).getCost());
         }
     }
 
@@ -67,13 +71,21 @@ public class Hero extends Entity {
             discard.remove(i);
         }
     }
+
     // Descarta cartas da mão do herói no final do turno
     private void discardCurCards(){
         for(int i = curCards.size() - 1; i >= 0; i--){
             discard.add(curCards.get(i));
             curCards.remove(i);
         }
+    }
 
+    public void shuffleDeck() {
+        Collections.shuffle(deck);
+        for (int i = 0; i < 4; i++) {
+            curCards.add(deck.get(i));
+            deck.remove(i);
+        }
     }
 
     @Override

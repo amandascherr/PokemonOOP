@@ -6,12 +6,12 @@ public class BattleBuilder {
     // Define os stats da partida padrão
     public void setStandardDetails(Hero myPokemon, Enemy enemy) {
       myPokemon.setName("Pikachu");
-      myPokemon.setLife(30);
-      myPokemon.setMaxEnergy(12);
+      myPokemon.setLife(50);
+      myPokemon.setMaxEnergy(3);
 
       enemy.setName("Mewtwo");
       enemy.setLife(50);
-      enemy.setMaxEnergy(8);
+      enemy.setMaxEnergy(3);
     }
 
     // Define os stats da partida personalizada

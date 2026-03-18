@@ -6,9 +6,12 @@ public class ShiftHandler {
 
     // Gerencia o turno do pokemon
     public char myShift(Hero myPokemon, Enemy enemy, Scanner scanner) {
+        Printer.typingEffect("\n======== Status ========", 30);
+        myPokemon.showStatus();
+        enemy.showStatus();
 
         Printer.typingEffect("\n---> O que deseja fazer?\n", 20);
-        System.out.println("[0] - Encerrar Turno");
+        System.out.println("[0] Encerrar Turno");
 
         myPokemon.printCurCards();
 
@@ -36,15 +39,14 @@ public class ShiftHandler {
     }
 
     // Gerencia o turno do inimigo
-    public void enemyShift(Hero myPokemon, Enemy enemy) {
+    public void enemyShift(Hero myPokemon, Enemy enemy, int decision) {
       
-      if (enemy.getEnergy() >= 5) {
-        enemy.attack(myPokemon);
-      } else if (enemy.getEnergy() == 4) {
-        enemy.addShield(3, 4);
+      if (decision == 3) {
+        enemy.addShield(6, 0);
+        enemy.attack(myPokemon, 3);
       } else {
-        System.out.println("---> " + enemy.getName() + " não tem mais energia!");
+        enemy.attack(myPokemon, 8);
       }
-      
+      System.out.println("---> " + enemy.getName() + " não tem mais energia!"); 
     }
 }

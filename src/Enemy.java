@@ -9,16 +9,25 @@ public class Enemy extends Entity{
         random = new Random();
     }
 
-
     // Ataca o oponente
-    public void attack(Hero opponent) {
-        int damage = 5 + random.nextInt(6);
-        energy -= 5;
-        opponent.takeDamage(damage);
-        Printer.typingEffect("\n---> " + name + " atacou e deu " + damage + " de dano!\n", 30);
-        if (damage == 10) {
+    public void attack(Hero opponent, int damage) {
+        double multiplier = 1 + random.nextDouble(0.6);
+        int finalDamage = (int) Math.round(damage * multiplier);
+        opponent.takeDamage(finalDamage);
+        Printer.typingEffect("\n---> " + name + " atacou e deu " + finalDamage + " de dano!\n", 30);
+        if (multiplier == 1.5) {
             Printer.typingEffect("---> Dano crítico!\n", 30);
         }
         System.out.println();
+    }
+
+    public int decision() {
+        int decision = random.nextInt(4);
+        if (decision == 3) {
+            Printer.typingEffect("Inimigo pretende usar Proteger e ganhar 6 de escudo + Usar Ataque Rápido e causar 3 de dano + multiplicator de até 1.5x\n", 30);
+        } else {
+            Printer.typingEffect("Inimigo pretende usar Psíquico e causar 8 de dano + multiplicador de até 1.5x\n", 30);
+        }
+        return decision;
     }
 }

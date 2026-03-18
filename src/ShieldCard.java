@@ -9,7 +9,7 @@ public class ShieldCard extends Card {
         super(name, amount);
         this.cost = cost;
         this.shieldBonus = shieldBonus;
-        this.description = "Concebe " + shieldBonus + " + um adicional aleatório ao herói";
+        this.description = "Concebe " + shieldBonus + " ao herói";
     }
 
     // Dá um escudo ao herói

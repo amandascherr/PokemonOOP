@@ -22,14 +22,10 @@ public class App {
     Enemy enemy = new Enemy();
     int input;
 
-    // Introdução e configuração do jogo
-    Printer.clearTerminal();
-    SoundEffect.playSound("sounds/opening_theme.wav");
-    Printer.typingEffect("======= PRESS ENTER TO PLAY =======\n", 30);
-    scanner.nextLine();
-    Printer.clearTerminal();
-    Printer.printAscii();
-    Printer.typingEffect("======= Bem-vindo ao POKÉMON Showdown =======\n", 30);
+    // Introdução
+    UIHandler.playIntro(scanner);
+
+    // Seleção de modo de jogo
     System.out.println("---> Como gostaria de jogar?\n 1 - Partida clássica\n 2 - Partida personalizada");
     input = scanner.nextInt();
     if (input == 1) {
@@ -37,43 +33,36 @@ public class App {
     } else if (input == 2) {
       battleBuilder.getBattleDetails(myPokemon, enemy, scanner);
     }
-    
-    Printer.clearTerminal();
-    SoundEffect.stopSound();
-    SoundEffect.playSound("sounds/battle_trainer.wav");
-    System.out.println("\n======= Batalha encontrada! =======");
-    Printer.typingEffect("======= " + myPokemon.getName() + " vs " + enemy.getName() + " =======\n", 50);
+
+    // Anúncio de batalha
+    UIHandler.announceBattle(myPokemon, enemy);
 
     // Loop de turnos
     int shiftCount = 0;
-
     while (myPokemon.isAlive() && enemy.isAlive()) {
       shiftCount ++;
       Printer.clearTerminal();
-      Printer.typingEffect("\n======= Turno #" + shiftCount + " =======", 30);
+      Printer.typingEffect("\n=========== Turno #" + shiftCount + " ===========", 30);
       
       // Turno do jogador
       Printer.typingEffect("\n======= Vez de " + myPokemon.getName() + " =======\n", 30);
       myPokemon.resetShift();
-      shiftHandler.buyCards(myPokemon, scanner);
-      Printer.clearTerminal();
+      
+      // Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, compra cartas
+      if (shiftCount != 1) {
+        shiftHandler.buyCards(myPokemon, scanner);
+        Printer.clearTerminal();
+      } else {
+        myPokemon.shuffleDeck();
+        scanner.nextLine();
+      }
+      
+      // Enquanto o jogador ainda tem energia, ele joga cartas
+      int enemyMove = enemy.decision();
       while (myPokemon.getEnergy() > 0){
-        Printer.typingEffect("\n====== Status ======", 30);
-        myPokemon.showStatus();
-        enemy.showStatus();
-        
         input = shiftHandler.myShift(myPokemon, enemy, scanner);
         if (!enemy.isAlive()) {
-          System.out.println("======= " + enemy.getName() + " desmaiou! " + myPokemon.getName() + " venceu a batalha! =======");
-          SoundEffect.stopSound();
-          SoundEffect.playSound("sounds/victory_trainer.wav");
-          Printer.typingEffect("======= VITÓRIA =======\n", 30);
-          try {
-            Thread.sleep(3000);
-          } catch (InterruptedException e) {
-            e.printStackTrace();
-          }
-          System.exit(0);
+          UIHandler.victory(myPokemon, enemy);
         }
         if (input == '0') {
           break;
@@ -83,13 +72,9 @@ public class App {
       // Turno do inimigo
       Printer.typingEffect("\n======= Vez de " + enemy.getName() + " =======\n", 30);
       enemy.resetShift();
-      while (enemy.getEnergy() >= 4) {
-        shiftHandler.enemyShift(myPokemon, enemy);
-        if (!myPokemon.isAlive()) {
-          System.out.println("======= " + myPokemon.getName() + " desmaiou! " + enemy.getName() + " venceu a batalha! =======");
-          Printer.typingEffect("======= DERROTA =======\n", 30);
-          System.exit(0);
-        }
+      shiftHandler.enemyShift(myPokemon, enemy, enemyMove);
+      if (!myPokemon.isAlive()) {
+        UIHandler.defeat(myPokemon, enemy);
       }
     }
 
