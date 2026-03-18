@@ -9,7 +9,7 @@ public class UIHandler {
         scanner.nextLine();
         Printer.clearTerminal();
         Printer.printAscii();
-        Printer.typingEffect("======= Bem-vindo ao POKÉMON Showdown =======\n", 30);
+        Printer.typingEffect("=========== Bem-vindo ao POKÉMON Showdown ===========\n", 30);
     }
     
     public static void announceBattle(Entity myPokemon, Entity enemy) {

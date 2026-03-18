@@ -6,18 +6,18 @@ O projeto consiste em um sistema que simula uma partida de RPG de turnos baseado
 
 ### Principais funcionalidades
 
-    Este jogo com efeitos sonoros. Aumente o volume para uma melhor experiência
-    
-    Possibilidade de personalização da partida, alterando atributos à vontade.
-    NOTA: É recomendado jogar, inicialmente, uma partida clássica, a fim de compreender a dinâmica do jogo.
+    Este jogo conta com efeitos sonoros. Aumente o volume para uma melhor experiência
 
     Sistema de batalha baseado em turnos alternados, nos quais o jogador, na sua vez, pode utilizar cartas até que sua energia do turno acabe.
 
-    Atacar com dano, ou utilizar carta de escudo.
+    Inimigo anuncia a sua intenção de movimento antes da jogada do jogador.
+
+    Possibilidade de personalização da partida, alterando atributos à vontade.
+    NOTA: É recomendado jogar, inicialmente, uma partida clássica, a fim de compreender a dinâmica do jogo.
 
 ### Interface
 
-O programa interage com o usuário via Terminal.
+O programa interage com o usuário via Terminal, contando também com efeitos sonoros.
 
 ### Instruções para a Compilação
 
