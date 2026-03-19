@@ -66,6 +66,7 @@ public class Hero extends Entity {
     }
 
     public void discardToDeck(){
+        Collections.shuffle(discard);
         for(int i = discard.size() - 1; deck.size() < deckMaxSize && i >=0 ; i--){
             deck.add(discard.get(i));
             discard.remove(i);

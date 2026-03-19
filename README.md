@@ -12,6 +12,10 @@ O projeto consiste em um sistema que simula uma partida de RPG de turnos baseado
 
     Inimigo anuncia a sua intenção de movimento antes da jogada do jogador.
 
+    Na mão do jogador podem ter até 4 cartas, o deck do jogador podem ter até 9 cartas. 
+    
+    No começo de todo turno, após o turno inicial, o jogador pode comprar cartas do deck até que sua mão tenha 4 cartas.
+
     Possibilidade de personalização da partida, alterando atributos à vontade.
     NOTA: É recomendado jogar, inicialmente, uma partida clássica, a fim de compreender a dinâmica do jogo.
 
