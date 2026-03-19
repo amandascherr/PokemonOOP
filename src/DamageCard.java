@@ -8,8 +8,8 @@ public class DamageCard extends Card {
     private int finalDamage;
 
     // Construtor da carta de dano
-    public DamageCard(String name, int cost, int baseDamage, int amount){
-        super(name, amount);
+    public DamageCard(String name, int cost, int baseDamage){
+        super(name);
         this.cost = cost;
         this.baseDamage = baseDamage;
         this.description = "Causa " + baseDamage + " + um multiplicador de até 1.5x ao inimigo";

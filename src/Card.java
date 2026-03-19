@@ -5,14 +5,12 @@ public abstract class Card {
     protected String name;
     protected String description;
     protected int cost;
-    protected int amount;
 
     private Random random;
 
-    public Card(String name, int amount) {
+    public Card(String name) {
         this.name = name;
         random = new Random();
-        this.amount = amount;
     }
 
     public void use(Entity myPokemon, Entity enemy){
@@ -36,9 +34,5 @@ public abstract class Card {
     // Setters
     public void setName(String name) {
         this.name = name;
-    }
-
-    public int getAmount(){
-        return amount;
     }
 }

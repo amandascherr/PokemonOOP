@@ -15,19 +15,21 @@ public class Hero extends Entity {
     ArrayList<Card> curCards = new ArrayList<Card>();
     ArrayList<Card> discard = new ArrayList<Card>();
 
-    public Hero() {
-        thunderbolt = new DamageCard("Choque do Trovão", 3, 10, 1);
-        electroBall = new DamageCard("Esfera Elétrica", 2, 7, 3);
-        quickAttack = new DamageCard("Ataque Rápido", 1, 3, 2);
-        protect = new ShieldCard("Proteger", 2, 6, 3);
+    private final int deckMaxSize = 9;
+    private final int handMaxSize = 4;
 
-        for (int i = 0; i < thunderbolt.getAmount(); i++)
+    public Hero() {
+        thunderbolt = new DamageCard("Choque do Trovão", 3, 10);
+        electroBall = new DamageCard("Esfera Elétrica", 2, 7);
+        quickAttack = new DamageCard("Ataque Rápido", 1, 3);
+        protect = new ShieldCard("Proteger", 2, 6);
+
             deck.add(thunderbolt);
-        for (int i = 0; i < electroBall.getAmount(); i++)
+        for (int i = 0; i < 3; i++)
             deck.add(electroBall);
-        for (int i = 0; i < quickAttack.getAmount(); i++)
+        for (int i = 0; i < 2; i++)
             deck.add(quickAttack);
-        for (int i = 0; i < protect.getAmount(); i++)
+        for (int i = 0; i < 3; i++)
             deck.add(protect);
     }
 
@@ -64,7 +66,7 @@ public class Hero extends Entity {
     }
 
     public void discardToDeck(){
-        for(int i = discard.size() - 1; deck.size() < 5 && i >=0 ; i--){
+        for(int i = discard.size() - 1; deck.size() < deckMaxSize && i >=0 ; i--){
             deck.add(discard.get(i));
             discard.remove(i);
         }
@@ -80,7 +82,7 @@ public class Hero extends Entity {
 
     public void shuffleDeck() {
         Collections.shuffle(deck);
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < handMaxSize; i++) {
             curCards.add(deck.get(i));
             deck.remove(i);
         }

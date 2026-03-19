@@ -5,8 +5,8 @@ public class ShieldCard extends Card {
     private int shieldBonus;
 
     // Construtor da carta de escudo
-    public ShieldCard(String name, int cost, int shieldBonus, int amount) {
-        super(name, amount);
+    public ShieldCard(String name, int cost, int shieldBonus) {
+        super(name);
         this.cost = cost;
         this.shieldBonus = shieldBonus;
         this.description = "Concebe " + shieldBonus + " de escudo ao herói";
