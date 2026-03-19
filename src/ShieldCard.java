@@ -25,11 +25,12 @@ public class ShieldCard extends Card {
         }
     }
 
+    // Getter
     public int getShieldBonus(){
         return shieldBonus;
     }
 
-    //MUDAR PRA DEIXAR BONITO
+    // Imprime o efeito da carta
     @Override
     protected void printCardEffect(Entity myPokemon) {
         Printer.typingEffect("\n---> " + myPokemon.getName() + " ativou Proteger e ganhou " + shieldBonus + " pontos de escudo!\n", 30);

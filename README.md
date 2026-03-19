@@ -8,15 +8,15 @@ O projeto consiste em um sistema que simula uma partida de RPG de turnos baseado
 
     Este jogo conta com efeitos sonoros. Aumente o volume para uma melhor experiência
 
-    Sistema de batalha baseado em turnos alternados, nos quais o jogador, na sua vez, pode utilizar cartas até que sua energia do turno acabe.
+    Sistema de batalha baseado em turnos alternados, nos quais o jogador, na sua vez, pode utilizar cartas até que a sua energia acabe.
 
     Inimigo anuncia a sua intenção de movimento antes da jogada do jogador.
 
-    Na mão do jogador podem ter até 4 cartas, o deck do jogador podem ter até 9 cartas. 
-    
-    No começo de todo turno, após o turno inicial, o jogador pode comprar cartas do deck até que sua mão tenha 4 cartas.
+    O deck de batalha tem 9 cartas, das quais o jogador deverá, no início de cada turno, comprar 4.
 
-    Possibilidade de personalização da partida, alterando atributos à vontade.
+    Cartas que passaram pela mão do jogador irão para a pilha de descarte. Quando a pilha de compra esgotar, todas as cartas do descarte retornarão à pilha de compra.
+    
+    Possibilidade de personalização da partida, alterando atributos das entidades
     NOTA: É recomendado jogar, inicialmente, uma partida clássica, a fim de compreender a dinâmica do jogo.
 
 ### Interface

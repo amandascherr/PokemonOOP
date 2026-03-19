@@ -6,6 +6,7 @@ public class SoundEffect {
 
     private static Clip clip;
 
+    // Toca um arquivo .wav
     public static void playSound(String path){
         try {
             File file = new File(path);
@@ -17,6 +18,7 @@ public class SoundEffect {
         }
     }
 
+    // Para um arquivo .wav
     public static void stopSound(){
         clip.stop();
     }

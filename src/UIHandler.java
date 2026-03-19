@@ -2,6 +2,7 @@ import java.util.Scanner;
 
 public class UIHandler {
     
+    // Roda a introdução do jogo
     public static void playIntro(Scanner scanner) {
         Printer.clearTerminal();
         SoundEffect.playSound("sounds/opening_theme.wav");
@@ -12,12 +13,13 @@ public class UIHandler {
         Printer.typingEffect("=========== Bem-vindo ao POKÉMON Showdown ===========\n", 30);
     }
     
+    // Anuncia uma batalha
     public static void announceBattle(Entity myPokemon, Entity enemy) {
         Printer.clearTerminal();
         SoundEffect.stopSound();
         SoundEffect.playSound("sounds/battle_trainer.wav");
         System.out.println("\n========= Batalha encontrada! =========");
-        Printer.typingEffect("======= " + myPokemon.getName() + " vs " + enemy.getName() + " =======\n", 30);
+        Printer.typingEffect("========== " + myPokemon.getName() + " vs " + enemy.getName() + " ==========\n", 30);
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
@@ -25,6 +27,7 @@ public class UIHandler {
         }
     }
 
+    // Roda a interface de vitória
     public static void victory(Entity myPokemon, Entity enemy) {
         System.out.println("======= " + enemy.getName() + " desmaiou! " + myPokemon.getName() + " venceu a batalha! =======");
         SoundEffect.stopSound();
@@ -38,11 +41,11 @@ public class UIHandler {
         System.exit(0);
     }
 
+    // Roda a interface de derrota
     public static void defeat(Entity myPokemon, Entity enemy) {
         SoundEffect.stopSound();
         System.out.println("======= " + myPokemon.getName() + " desmaiou! " + enemy.getName() + " venceu a batalha! =======");
         Printer.typingEffect("======= DERROTA =======\n", 30);
         System.exit(0);
     }
-
 }

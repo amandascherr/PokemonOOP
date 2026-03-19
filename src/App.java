@@ -28,6 +28,7 @@ public class App {
     // Seleção de modo de jogo
     System.out.println("---> Como gostaria de jogar?\n 1 - Partida clássica\n 2 - Partida personalizada");
     input = scanner.nextInt();
+    scanner.nextLine();
     if (input == 1) {
       battleBuilder.setStandardDetails(myPokemon, enemy);
     } else if (input == 2) {
@@ -45,7 +46,7 @@ public class App {
       Printer.typingEffect("\n=========== Turno #" + shiftCount + " ===========", 30);
       
       // Turno do jogador
-      Printer.typingEffect("\n======= Vez de " + myPokemon.getName() + " =======\n", 30);
+      Printer.typingEffect("\n========= Vez de " + myPokemon.getName() + " =========\n", 30);
       myPokemon.resetShift();
       
       // Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, compra cartas
@@ -54,7 +55,6 @@ public class App {
         Printer.clearTerminal();
       } else {
         myPokemon.shuffleDeck();
-        scanner.nextLine();
       }
       
       // Enquanto o jogador ainda tem energia, ele joga cartas
@@ -77,7 +77,6 @@ public class App {
         UIHandler.defeat(myPokemon, enemy);
       }
     }
-
     scanner.close();
   }
 }

@@ -8,11 +8,13 @@ public abstract class Card {
 
     private Random random;
 
+    // Construtor da carta
     public Card(String name) {
         this.name = name;
         random = new Random();
     }
 
+    // Usa o efeito da carta
     public void use(Entity myPokemon, Entity enemy){
         printCardEffect(myPokemon);
     }
@@ -23,7 +25,7 @@ public abstract class Card {
     public int getCost() {
         return cost;
     }
-
+    
     public String getDescription() {
         return description;
     }
@@ -31,6 +33,7 @@ public abstract class Card {
     public String getName() {
         return name;
     }
+
     // Setters
     public void setName(String name) {
         this.name = name;

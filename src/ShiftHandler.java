@@ -43,9 +43,10 @@ public class ShiftHandler {
       
       if (decision == 3) {
         enemy.addShield(6, 0);
-        enemy.attack(myPokemon, 3);
+        Printer.typingEffect("---> " + enemy.getName() + " usou Proteger e ganhou 6 de escudo!", 30); 
+        enemy.attack(myPokemon, "Ataque Rápido", 3);
       } else {
-        enemy.attack(myPokemon, 8);
+        enemy.attack(myPokemon, "Psíquico", 8);
       }
       System.out.println("---> " + enemy.getName() + " não tem mais energia!"); 
 

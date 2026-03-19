@@ -18,6 +18,7 @@ public class Hero extends Entity {
     private final int deckMaxSize = 9;
     private final int handMaxSize = 4;
 
+    // Construtor do herói
     public Hero() {
         thunderbolt = new DamageCard("Choque do Trovão", 3, 10);
         electroBall = new DamageCard("Esfera Elétrica", 2, 7);
@@ -65,6 +66,7 @@ public class Hero extends Entity {
         }
     }
 
+    // Remove da pilha de descarte e retorna ao deck
     public void discardToDeck(){
         Collections.shuffle(discard);
         for(int i = discard.size() - 1; deck.size() < deckMaxSize && i >=0 ; i--){
@@ -81,6 +83,7 @@ public class Hero extends Entity {
         }
     }
 
+    // Embaralha o deck, para obter a mão inicial
     public void shuffleDeck() {
         Collections.shuffle(deck);
         for (int i = 0; i < handMaxSize; i++) {
@@ -89,12 +92,14 @@ public class Hero extends Entity {
         }
     }
 
+    // Reinicia o turno 
     @Override
     public void resetShift(){
         super.resetShift();
         discardCurCards();
     }
 
+    // Verifica se a mão atual está cheia
     public Boolean isCurFull(){
        return curCards.size() == 4;
     }
