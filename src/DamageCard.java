@@ -1,4 +1,5 @@
 import java.util.Random;
+import tools.Printer;
 
 public class DamageCard extends Card {
 
