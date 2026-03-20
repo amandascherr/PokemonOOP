@@ -1,6 +1,5 @@
-// package src;
-
 import java.util.Scanner;
+import tools.Printer;
 
 public class ShiftHandler {
 

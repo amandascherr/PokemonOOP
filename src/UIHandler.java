@@ -1,4 +1,6 @@
 import java.util.Scanner;
+import tools.Printer;
+import tools.SoundEffect;
 
 public class UIHandler {
     
