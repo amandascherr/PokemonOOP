@@ -1,3 +1,5 @@
+package cards;
+import entities.Entity;
 import java.util.Random;
 
 public abstract class Card {

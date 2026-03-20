@@ -1,4 +1,6 @@
+package entities;
 import java.util.Random;
+
 import tools.Printer;
 
 public class Enemy extends Entity{

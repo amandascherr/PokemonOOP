@@ -1,4 +1,7 @@
 import java.util.Scanner;
+
+import entities.Enemy;
+import entities.Hero;
 import tools.Printer;
 
 public class ShiftHandler {

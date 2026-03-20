@@ -1,5 +1,10 @@
+package entities;
 import java.util.ArrayList;
 import java.util.Collections;
+
+import cards.Card;
+import cards.DamageCard;
+import cards.ShieldCard;
 
 public class Hero extends Entity {
     
