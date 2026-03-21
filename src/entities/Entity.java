@@ -1,7 +1,6 @@
 package entities;
-import java.util.ArrayList;
-
 import effects.Effect;
+import java.util.ArrayList;
 
 public abstract class Entity {
 
@@ -34,6 +33,13 @@ public abstract class Entity {
 
     // Aplica um efeito à entidade
     public void applyEffect(Effect effect) {
+        for (Effect e : effects) {
+            if (e.getName().equals(effect.getName())){
+                e.addStacks(1);
+                return;
+            }
+        }
+
         effects.add(effect);
     }
     

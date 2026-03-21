@@ -1,7 +1,7 @@
 package observer;
 import java.util.ArrayList;
 
-public abstract class Publisher {
+public class Publisher {
     private ArrayList<Subscriber> subscribers;
 
     public Publisher() {
