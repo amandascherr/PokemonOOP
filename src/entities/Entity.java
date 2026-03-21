@@ -1,3 +1,7 @@
+package entities;
+import effects.Effect;
+import java.util.ArrayList;
+
 public abstract class Entity {
 
     protected String name;
@@ -5,6 +9,7 @@ public abstract class Entity {
     protected int shield;
     protected  int energy;
     protected int maxEnergy;
+    protected ArrayList<Effect> effects;
 
     public Entity() {
     }
@@ -20,18 +25,24 @@ public abstract class Entity {
         }
     }
 
-    // Atualiza os status para um novo turno
-    public void resetShift(){
-        shield = 0;
-        energy = maxEnergy;
-    }
-
     // Dá um escudo à entidade
     public void addShield(int shieldBonus, int cost) {
         shield += shieldBonus;
         energy -= cost;
     }
 
+    // Aplica um efeito à entidade
+    public void applyEffect(Effect effect) {
+        for (Effect e : effects) {
+            if (e.getName().equals(effect.getName())){
+                e.addStacks(1);
+                return;
+            }
+        }
+
+        effects.add(effect);
+    }
+    
     // Loga os status da entidade
     public void showStatus() {
         System.out.print("\n---> Vida de " + name + " : " + life);
@@ -40,6 +51,12 @@ public abstract class Entity {
         }
         System.out.println();
         System.out.println("---> Energia de " + name + " : " + energy);
+    }
+
+    // Atualiza os status para um novo turno
+    public void resetShift(){
+        shield = 0;
+        energy = maxEnergy;
     }
 
     // Verifica se a entidade está viva

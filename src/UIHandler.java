@@ -1,4 +1,6 @@
 import java.util.Scanner;
+
+import entities.Entity;
 import tools.Printer;
 import tools.SoundEffect;
 

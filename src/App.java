@@ -1,4 +1,8 @@
+import effects.Poison;
+import entities.Enemy;
+import entities.Hero;
 import java.util.Scanner;
+import observer.Publisher;
 import tools.Printer;
 
 /* 
@@ -21,6 +25,7 @@ public class App {
     Hero myPokemon = new Hero();
     Enemy enemy = new Enemy();
     int input;
+    Publisher publisher = new Publisher();
 
     // Introdução
     UIHandler.playIntro(scanner);
@@ -65,9 +70,15 @@ public class App {
           UIHandler.victory(myPokemon, enemy);
         }
         if (input == '0') {
+          Poison poiso = new Poison("Poison", "Veneno causou 4 de dano", enemy, 1, 4);
+          publisher.subscribe(poiso);
           break;
         }
       }
+
+      // Fim do turno do jogador
+      publisher.sendNotification();
+      
       
       // Turno do inimigo
       Printer.typingEffect("\n======= Vez de " + enemy.getName() + " =======\n", 30);

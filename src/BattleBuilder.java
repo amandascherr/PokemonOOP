@@ -1,5 +1,8 @@
 import java.util.Scanner;
 
+import entities.Enemy;
+import entities.Hero;
+
 public class BattleBuilder {
 
     // Define os stats da partida padrão
