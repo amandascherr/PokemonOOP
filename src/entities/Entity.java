@@ -7,18 +7,21 @@ public abstract class Entity {
     protected String name;
     protected int life;
     protected int shield;
-    protected  int energy;
+    protected int energy;
     protected int maxEnergy;
     protected ArrayList<Effect> effects;
 
-    public Entity() {
+    public Entity(String name, int life, int maxEnergy) {
+        this.name = name;
+        this.life = life;
+        this.maxEnergy = maxEnergy;
     }
 
     // Processa o dano recebido
     public void takeDamage(int damage) {
         if (damage > shield){
-            shield = 0;
             damage -= shield;
+            shield = 0;
             life -= damage;
         } else {
             shield -= damage;
@@ -39,10 +42,19 @@ public abstract class Entity {
                 return;
             }
         }
-
         effects.add(effect);
     }
     
+    public void effectUsed(Effect effect){
+        for (Effect e : effects) {
+            if (e.getName().equals(effect.getName())){
+                e.addStacks(-1);
+                if(e.getStacks() == 0) effects.remove(e);
+                return;
+            }
+        }
+    }
+
     // Loga os status da entidade
     public void showStatus() {
         System.out.print("\n---> Vida de " + name + " : " + life);

@@ -20,7 +20,8 @@ public class Poison extends Effect {
         System.out.println(getString());
         System.out.println(description);
         System.out.println("----------");
-        owner.takeDamage(poisonDamage * stacks);
+        owner.takeDamage(poisonDamage);
+        owner.effectUsed(this);
     }
 
 }

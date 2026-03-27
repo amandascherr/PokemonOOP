@@ -15,13 +15,13 @@ public class ShiftHandler {
         Printer.typingEffect("\n---> O que deseja fazer?\n", 20);
         System.out.println("[0] Encerrar Turno");
 
-        myPokemon.printCurCards();
+        myPokemon.getCardHandler().printCurCards();;
 
         char input = scanner.nextLine().charAt(0);
         Printer.clearTerminal();
         int choice = input - '0';
         if (choice != 0)
-          myPokemon.useCard(choice - 1, enemy);
+          myPokemon.use(choice - 1, enemy);
           
         return input;
     }
