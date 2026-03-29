@@ -1,4 +1,5 @@
 import cards.DamageCard;
+import cards.PoisonCard;
 import cards.ShieldCard;
 import entities.Enemy;
 import entities.Hero;
@@ -34,6 +35,8 @@ public class App {
     DamageCard quickAttack = new DamageCard("Ataque Rápido", 1, 3);
     ShieldCard protect = new ShieldCard("Proteger", 2, 6);
 
+    PoisonCard poison = new PoisonCard("Poison", 1, publisher);
+
     // Introdução
     UIHandler.playIntro(scanner);
 
@@ -43,7 +46,23 @@ public class App {
     scanner.nextLine();
    if (input == 2) {
       battleBuilder.getBattleDetails(myPokemon, enemy, scanner);
+
     }
+
+    for (int i = 0; i < 3; i++)
+      myPokemon.getCardHandler().addCard(thunderbolt);
+    for (int i = 0; i < 2; i++)
+      myPokemon.getCardHandler().addCard(electroBall);
+    for (int i = 0; i < 1; i++)
+      myPokemon.getCardHandler().addCard(quickAttack);
+
+    myPokemon.getCardHandler().addCard(protect);
+    myPokemon.getCardHandler().addCard(poison);   
+     myPokemon.getCardHandler().addCard(poison);
+
+
+
+    
 
     // Anúncio de batalha
     UIHandler.announceBattle(myPokemon, enemy);
@@ -58,7 +77,7 @@ public class App {
       // Turno do jogador
       Printer.typingEffect("\n========= Vez de " + myPokemon.getName() + " =========\n", 30);
       myPokemon.resetShift();
-      
+
       // Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, compra cartas
       if (shiftCount != 1) {
         shiftHandler.buyCards(myPokemon, scanner);
@@ -66,6 +85,7 @@ public class App {
       } else {
         myPokemon.getCardHandler().shuffleDeck();
       }
+
       
       // Enquanto o jogador ainda tem energia, ele joga cartas
       int enemyMove = enemy.decision();
@@ -87,6 +107,8 @@ public class App {
       Printer.typingEffect("\n======= Vez de " + enemy.getName() + " =======\n", 30);
       enemy.resetShift();
       shiftHandler.enemyShift(myPokemon, enemy, enemyMove);
+
+      publisher.sendNotification();
       if (!myPokemon.isAlive()) {
         UIHandler.defeat(myPokemon, enemy);
       }

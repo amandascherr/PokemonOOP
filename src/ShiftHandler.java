@@ -1,7 +1,6 @@
-import java.util.Scanner;
-
 import entities.Enemy;
 import entities.Hero;
+import java.util.Scanner;
 import tools.Printer;
 
 public class ShiftHandler {
@@ -31,11 +30,11 @@ public class ShiftHandler {
       int input;
       int cardsLeft = 4;
 
-      while (!myPokemon.isCurFull()){
-        myPokemon.printBuyList(cardsLeft);
+      while (!myPokemon.getCardHandler().isCurFull()){
+        myPokemon.getCardHandler().printBuyList(cardsLeft);
         input = scanner.nextInt();
         scanner.nextLine();
-        myPokemon.buyCurCard(input - 1);
+        myPokemon.getCardHandler().buyCurCard(input - 1);
         cardsLeft--;
       }
     }
@@ -44,7 +43,7 @@ public class ShiftHandler {
     public void enemyShift(Hero myPokemon, Enemy enemy, int decision) {
       
       if (decision == 3) {
-        enemy.addShield(6, 0);
+        enemy.addShield(6);
         Printer.typingEffect("---> " + enemy.getName() + " usou Proteger e ganhou 6 de escudo!", 30); 
         enemy.attack(myPokemon, "Ataque Rápido", 3);
       } else {

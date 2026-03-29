@@ -8,8 +8,7 @@ public class ShieldCard extends Card {
 
     // Construtor da carta de escudo
     public ShieldCard(String name, int cost, int shieldBonus) {
-        super(name);
-        this.cost = cost;
+        super(name, cost);
         this.shieldBonus = shieldBonus;
         this.description = "Concebe " + shieldBonus + " de escudo ao herói";
     }
@@ -18,7 +17,7 @@ public class ShieldCard extends Card {
     @Override
     public void use(Entity myPokemon, Entity enemy) {
         if (myPokemon.getEnergy() >= cost) {
-            myPokemon.addShield(shieldBonus, cost);
+            myPokemon.addShield(shieldBonus);
             // Mantém o texto escrito para cada carta.
             super.use(myPokemon, enemy);
         } else {

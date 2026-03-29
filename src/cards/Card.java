@@ -11,13 +11,15 @@ public abstract class Card {
     private Random random;
 
     // Construtor da carta
-    public Card(String name) {
+    public Card(String name, int cost) {
         this.name = name;
+        this.cost = cost;
         random = new Random();
     }
 
     // Usa o efeito da carta
     public void use(Entity myPokemon, Entity enemy){
+        myPokemon.setEnergy(myPokemon.getEnergy() - cost);
         printCardEffect(myPokemon);
     }
 

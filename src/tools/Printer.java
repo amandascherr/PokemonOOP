@@ -2,15 +2,21 @@ package tools;
 
 public class Printer {
 
-    // Fornece um efeito de digitação à string selecionada
-    public static void typingEffect(String string, int time) {
+    public static void sleep(int time){
         try {
-            for (int i = 0; i < string.length(); i++) {
-                System.out.print(string.charAt(i));
-                Thread.sleep(time);
-            }
+            Thread.sleep(time);
+            
         } catch (InterruptedException e) {
         }
+    }
+
+    // Fornece um efeito de digitação à string selecionada
+    public static void typingEffect(String string, int time) {
+            for (int i = 0; i < string.length(); i++) {
+                System.out.print(string.charAt(i));
+                sleep(time);
+            }
+       
     }
 
     // "Limpa" o terminal, para deixar a interação com o usuário mais clara

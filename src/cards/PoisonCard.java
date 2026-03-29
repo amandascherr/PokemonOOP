@@ -9,8 +9,9 @@ public class PoisonCard extends Card {
   Poison poisonEffect;
   private Publisher publisher;
 
-  public PoisonCard(String name, Publisher publisher) {
-      super(name);
+  public PoisonCard(String name, int cost, Publisher publisher) {
+      super(name, cost);
+      description = "Causa Efeito de VENENO no oponente";
       this.publisher = publisher;
     }
 
@@ -18,15 +19,18 @@ public class PoisonCard extends Card {
   @Override
   public void use(Entity myPokemon, Entity enemy){
     
-    poisonEffect = new Poison("Poison", "Veneno causou 4 de dano", enemy, 1, 4);
-    enemy.applyEffect(poisonEffect);
+    poisonEffect = new Poison("Poison", "Veneno causou 4 de dano", enemy, 1, 4, publisher);
+    boolean stacked = enemy.applyEffect(poisonEffect);
+    if(stacked == false){
+      publisher.subscribe(poisonEffect);
+    }
     super.use(myPokemon, enemy);
 
   }  
   
     @Override
   protected void printCardEffect(Entity myPokemon) {
-    throw new UnsupportedOperationException("Unimplemented method 'printCardEffect'");
+    System.out.println(myPokemon.getName() + " utilizou Poison e envenenou o adversário!");
   }
     
 }

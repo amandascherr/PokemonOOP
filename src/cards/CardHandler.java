@@ -14,7 +14,7 @@ public class CardHandler {
       private final int DECKMAXSIZE = 9;
       private final int HANDSMAXSIZE  = 4;
 
-    public void buyCurCard(ArrayList<Card> curCards, int indexCardPosition){
+    public void buyCurCard(int indexCardPosition){
         curCards.add(playerDeck.get(indexCardPosition));
         playerDeck.remove(indexCardPosition);
 
@@ -23,7 +23,7 @@ public class CardHandler {
     }
 
     public void discardCurCards(){
-        for (int i = curCards.size(); i >= 0; i--){
+        for (int i = curCards.size() - 1; i >= 0; i--){
             discard.add(curCards.get(i));
             curCards.remove(i);
         }
@@ -47,7 +47,7 @@ public class CardHandler {
     private void discardToDeck(){
         Collections.shuffle(discard);
         for(int i = discard.size() - 1; playerDeck.size() < DECKMAXSIZE && i >=0 ; i--){
-            playerDeck.add(discard.get(i));
+            addCard(discard.get(i));
             discard.remove(i);
         }
     }
@@ -72,6 +72,10 @@ public class CardHandler {
             String model = "[%d] %-16s | %d de energia\n";
             System.out.printf(model, i+1, curCards.get(i).getName(), curCards.get(i).getCost());
         }
+    }
+
+    public void addCard(Card card){
+        playerDeck.add(card);
     }
 
   

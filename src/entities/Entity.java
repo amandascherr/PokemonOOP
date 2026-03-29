@@ -15,6 +15,7 @@ public abstract class Entity {
         this.name = name;
         this.life = life;
         this.maxEnergy = maxEnergy;
+        effects = new ArrayList<Effect>();
     }
 
     // Processa o dano recebido
@@ -29,30 +30,35 @@ public abstract class Entity {
     }
 
     // Dá um escudo à entidade
-    public void addShield(int shieldBonus, int cost) {
+    public void addShield(int shieldBonus) {
         shield += shieldBonus;
-        energy -= cost;
     }
 
     // Aplica um efeito à entidade
-    public void applyEffect(Effect effect) {
+    public boolean applyEffect(Effect effect) {
         for (Effect e : effects) {
             if (e.getName().equals(effect.getName())){
                 e.addStacks(1);
-                return;
+                return true;
             }
         }
         effects.add(effect);
+        return false;
     }
     
-    public void effectUsed(Effect effect){
+    public boolean effectUsed(Effect effect){
         for (Effect e : effects) {
             if (e.getName().equals(effect.getName())){
                 e.addStacks(-1);
-                if(e.getStacks() == 0) effects.remove(e);
-                return;
+                if(e.getStacks() == 0){ 
+                    effects.remove(e);
+                    return true;
+                }
+                return false;
             }
         }
+
+        return false;
     }
 
     // Loga os status da entidade
