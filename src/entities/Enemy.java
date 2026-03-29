@@ -1,13 +1,13 @@
 package entities;
 import java.util.Random;
-
 import tools.Printer;
 
 public class Enemy extends Entity{
     
     private Random random;
     
-    public Enemy() {
+    public Enemy(String name, int life, int maxEnergy) {
+        super(name, life, maxEnergy);
         random = new Random();
     }
 

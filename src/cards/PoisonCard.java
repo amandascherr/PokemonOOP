@@ -1,0 +1,36 @@
+package cards;
+
+import effects.Poison;
+import entities.Entity;
+import observer.Publisher;
+
+public class PoisonCard extends Card {
+
+  Poison poisonEffect;
+  private Publisher publisher;
+
+  public PoisonCard(String name, int cost, Publisher publisher) {
+      super(name, cost);
+      description = "Causa Efeito de VENENO no oponente";
+      this.publisher = publisher;
+    }
+
+
+  @Override
+  public void use(Entity myPokemon, Entity enemy){
+    
+    poisonEffect = new Poison("Poison", "Veneno causou 4 de dano", enemy, 1, 4, publisher);
+    boolean stacked = enemy.applyEffect(poisonEffect);
+    if(stacked == false){
+      publisher.subscribe(poisonEffect);
+    }
+    super.use(myPokemon, enemy);
+
+  }  
+  
+    @Override
+  protected void printCardEffect(Entity myPokemon) {
+    System.out.println(myPokemon.getName() + " utilizou Poison e envenenou o adversário!");
+  }
+    
+}

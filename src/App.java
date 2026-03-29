@@ -1,4 +1,6 @@
-import effects.Poison;
+import cards.DamageCard;
+import cards.PoisonCard;
+import cards.ShieldCard;
 import entities.Enemy;
 import entities.Hero;
 import java.util.Scanner;
@@ -22,10 +24,18 @@ public class App {
     Scanner scanner = new Scanner(System.in);
     BattleBuilder battleBuilder = new BattleBuilder();
     ShiftHandler shiftHandler = new ShiftHandler();
-    Hero myPokemon = new Hero();
-    Enemy enemy = new Enemy();
+    Hero myPokemon = new Hero("Pikachu", 50, 3);
+    Enemy enemy = new Enemy("Mewtwo", 50, 3);
     int input;
+
     Publisher publisher = new Publisher();
+
+    DamageCard thunderbolt = new DamageCard("Choque do Trovão", 3, 10);
+    DamageCard electroBall = new DamageCard("Esfera Elétrica", 2, 7);
+    DamageCard quickAttack = new DamageCard("Ataque Rápido", 1, 3);
+    ShieldCard protect = new ShieldCard("Proteger", 2, 6);
+
+    PoisonCard poison = new PoisonCard("Poison", 1, publisher);
 
     // Introdução
     UIHandler.playIntro(scanner);
@@ -34,11 +44,25 @@ public class App {
     System.out.println("---> Como gostaria de jogar?\n 1 - Partida clássica\n 2 - Partida personalizada");
     input = scanner.nextInt();
     scanner.nextLine();
-    if (input == 1) {
-      battleBuilder.setStandardDetails(myPokemon, enemy);
-    } else if (input == 2) {
+   if (input == 2) {
       battleBuilder.getBattleDetails(myPokemon, enemy, scanner);
+
     }
+
+    for (int i = 0; i < 3; i++)
+      myPokemon.getCardHandler().addCard(thunderbolt);
+    for (int i = 0; i < 2; i++)
+      myPokemon.getCardHandler().addCard(electroBall);
+    for (int i = 0; i < 1; i++)
+      myPokemon.getCardHandler().addCard(quickAttack);
+
+    myPokemon.getCardHandler().addCard(protect);
+    myPokemon.getCardHandler().addCard(poison);   
+     myPokemon.getCardHandler().addCard(poison);
+
+
+
+    
 
     // Anúncio de batalha
     UIHandler.announceBattle(myPokemon, enemy);
@@ -53,14 +77,15 @@ public class App {
       // Turno do jogador
       Printer.typingEffect("\n========= Vez de " + myPokemon.getName() + " =========\n", 30);
       myPokemon.resetShift();
-      
+
       // Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, compra cartas
       if (shiftCount != 1) {
         shiftHandler.buyCards(myPokemon, scanner);
         Printer.clearTerminal();
       } else {
-        myPokemon.shuffleDeck();
+        myPokemon.getCardHandler().shuffleDeck();
       }
+
       
       // Enquanto o jogador ainda tem energia, ele joga cartas
       int enemyMove = enemy.decision();
@@ -70,8 +95,6 @@ public class App {
           UIHandler.victory(myPokemon, enemy);
         }
         if (input == '0') {
-          Poison poiso = new Poison("Poison", "Veneno causou 4 de dano", enemy, 1, 4);
-          publisher.subscribe(poiso);
           break;
         }
       }
@@ -84,6 +107,8 @@ public class App {
       Printer.typingEffect("\n======= Vez de " + enemy.getName() + " =======\n", 30);
       enemy.resetShift();
       shiftHandler.enemyShift(myPokemon, enemy, enemyMove);
+
+      publisher.sendNotification();
       if (!myPokemon.isAlive()) {
         UIHandler.defeat(myPokemon, enemy);
       }

@@ -22,6 +22,10 @@ public abstract class Effect extends Subscriber {
         return String.format(model, name, stacks);
     }
 
+    public int getStacks(){
+        return stacks;
+    }
+
     public abstract void beNotified();
 
     public void addStacks(int num){

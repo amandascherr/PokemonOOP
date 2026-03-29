@@ -12,8 +12,7 @@ public class DamageCard extends Card {
 
     // Construtor da carta de dano
     public DamageCard(String name, int cost, int baseDamage){
-        super(name);
-        this.cost = cost;
+        super(name, cost);
         this.baseDamage = baseDamage;
         this.description = "Causa " + baseDamage + " + um multiplicador de até 1.5x ao inimigo";
         random = new Random();
@@ -23,7 +22,6 @@ public class DamageCard extends Card {
     @Override
     public void use(Entity myPokemon, Entity enemy) {
         if (myPokemon.getEnergy() >= cost) {
-            myPokemon.setEnergy(myPokemon.getEnergy() - cost);
             double multiplier = 1 + random.nextDouble(0.6);
             finalDamage = (int) Math.round(baseDamage * multiplier);
             enemy.takeDamage(finalDamage);

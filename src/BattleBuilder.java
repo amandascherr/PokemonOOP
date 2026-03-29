@@ -1,20 +1,8 @@
-import java.util.Scanner;
-
 import entities.Enemy;
 import entities.Hero;
+import java.util.Scanner;
 
 public class BattleBuilder {
-
-    // Define os stats da partida padrão
-    public void setStandardDetails(Hero myPokemon, Enemy enemy) {
-      myPokemon.setName("Pikachu");
-      myPokemon.setLife(50);
-      myPokemon.setMaxEnergy(3);
-
-      enemy.setName("Mewtwo");
-      enemy.setLife(50);
-      enemy.setMaxEnergy(3);
-    }
 
     // Define os stats da partida personalizada
     public void getBattleDetails(Hero myPokemon, Enemy enemy, Scanner scanner) {
