@@ -10,11 +10,13 @@ public abstract class Entity {
     protected int energy;
     protected int maxEnergy;
     protected ArrayList<Effect> effects;
+    public boolean alive;
 
     public Entity(String name, int life, int maxEnergy) {
         this.name = name;
         this.life = life;
         this.maxEnergy = maxEnergy;
+        this.alive = true;
         effects = new ArrayList<Effect>();
     }
 
@@ -83,6 +85,8 @@ public abstract class Entity {
         {
             return true;
         }
+        System.out.println("======= " + name + " desmaiou! =======");
+        alive = false;
         return false;
     }
     

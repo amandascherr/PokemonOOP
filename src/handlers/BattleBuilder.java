@@ -1,3 +1,4 @@
+package handlers;
 import entities.Enemy;
 import entities.Hero;
 import java.util.Scanner;

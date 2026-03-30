@@ -1,6 +1,5 @@
 package entities;
-
-import cards.CardHandler;
+import handlers.CardHandler;
 
 public class Hero extends Entity {
     

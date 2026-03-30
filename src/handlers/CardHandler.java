@@ -1,8 +1,8 @@
-package cards;
-
+package handlers;
 import java.util.ArrayList;
 import java.util.Collections;
 
+import cards.Card;
 import entities.Entity;
 import entities.Hero;
 

@@ -1,3 +1,4 @@
+package handlers;
 import entities.Enemy;
 import entities.Hero;
 import java.util.Scanner;
@@ -40,14 +41,14 @@ public class ShiftHandler {
     }
 
     // Gerencia o turno do inimigo
-    public void enemyShift(Hero myPokemon, Enemy enemy, int decision) {
+    public void enemyShift(Hero myPokemon, Enemy enemy) {
       
-      if (decision == 3) {
+      if (enemy.decision == 3) {
         enemy.addShield(6);
         Printer.typingEffect("---> " + enemy.getName() + " usou Proteger e ganhou 6 de escudo!", 30); 
         enemy.attack(myPokemon, "Ataque Rápido", 3);
       } else {
-        enemy.attack(myPokemon, "Psíquico", 8);
+        enemy.attack(myPokemon, enemy.mainAttack, 8);
       }
       System.out.println("---> " + enemy.getName() + " não tem mais energia!"); 
 

@@ -1,6 +1,9 @@
+package handlers;
 import java.util.Scanner;
+import java.util.ArrayList;
 
 import entities.Entity;
+import entities.Enemy;
 import tools.Printer;
 import tools.SoundEffect;
 
@@ -18,12 +21,18 @@ public class UIHandler {
     }
     
     // Anuncia uma batalha
-    public static void announceBattle(Entity myPokemon, Entity enemy) {
+    public static void announceBattle(Entity myPokemon, ArrayList<Enemy> enemiesList) {
         Printer.clearTerminal();
         SoundEffect.stopSound();
         SoundEffect.playSound("sounds/battle_trainer.wav");
         System.out.println("\n========= Batalha encontrada! =========");
-        Printer.typingEffect("========== " + myPokemon.getName() + " vs " + enemy.getName() + " ==========\n", 30);
+        Printer.typingEffect("========== " + myPokemon.getName() + " vs " + enemiesList.get(0).getName() + " ==========\n", 30);
+        if (enemiesList.size() > 1) {
+            Printer.typingEffect("========== Mais inimigos se aproximaram! Tome cuidado com:\n", 30);
+            for (int i = 1; i <= enemiesList.size(); i++) {
+                Printer.typingEffect(enemiesList.get(i).getName() + "\n", 30);
+            }
+        } 
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
@@ -32,8 +41,8 @@ public class UIHandler {
     }
 
     // Roda a interface de vitória
-    public static void victory(Entity myPokemon, Entity enemy) {
-        System.out.println("======= " + enemy.getName() + " desmaiou! " + myPokemon.getName() + " venceu a batalha! =======");
+    public static void victory(Entity myPokemon, ArrayList<Enemy> enemiesList) {
+        System.out.println("======= " + enemiesList.get(0).getName() + " desmaiou! " + myPokemon.getName() + " venceu a batalha! =======");
         SoundEffect.stopSound();
         SoundEffect.playSound("sounds/victory_trainer.wav");
         Printer.typingEffect("======= VITÓRIA =======\n", 30);
