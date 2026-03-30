@@ -1,9 +1,8 @@
 package handlers;
-import java.util.Scanner;
-import java.util.ArrayList;
-
-import entities.Entity;
 import entities.Enemy;
+import entities.Entity;
+import java.util.ArrayList;
+import java.util.Scanner;
 import tools.Printer;
 import tools.SoundEffect;
 
@@ -29,9 +28,9 @@ public class UIHandler {
         Printer.typingEffect("========== " + myPokemon.getName() + " vs " + enemiesList.get(0).getName() + " ==========\n", 30);
 
         if (enemiesList.size() > 1) {
-            Printer.typingEffect("========== Mais inimigos se aproximaram! Tome cuidado com:\n", 30);
+            Printer.typingEffect("========== Mais inimigos se aproximaram! ==========\n", 30);
             for (int i = 1; i < enemiesList.size(); i++) {
-                Printer.typingEffect(enemiesList.get(i).getName() + "\n", 30);
+                Printer.typingEffect("---> Mais um adversário! Cuidado com " + enemiesList.get(i).getName() + "\n", 30);
             }
         } 
         
