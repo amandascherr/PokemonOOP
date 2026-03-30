@@ -8,8 +8,8 @@ public class ConfusionEffect extends Effect {
         super(name, description, owner, stacks);
     }
 
-    public void beNotified(){
-      
+    public boolean  beNotified(){
+      return false;
     }
 
 

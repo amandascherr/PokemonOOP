@@ -19,7 +19,7 @@ public class PoisonCard extends Card {
   @Override
   public void use(Entity myPokemon, Entity enemy){
     
-    poisonEffect = new Poison("Poison", "Veneno causou 4 de dano", enemy, 1, 4, publisher);
+    poisonEffect = new Poison("Poison", "Veneno causou 4 de dano", enemy, 1, 4);
     boolean stacked = enemy.applyEffect(poisonEffect);
     if(stacked == false){
       publisher.subscribe(poisonEffect);

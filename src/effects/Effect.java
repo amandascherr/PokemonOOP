@@ -26,7 +26,7 @@ public abstract class Effect extends Subscriber {
         return stacks;
     }
 
-    public abstract void beNotified();
+    public abstract boolean  beNotified();
 
     public void addStacks(int num){
         stacks += num;
