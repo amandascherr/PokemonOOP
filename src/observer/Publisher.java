@@ -27,9 +27,11 @@ public class Publisher {
 
 
     public void sendNotification() {
-        removeSubscribers();
         for (Subscriber subscriber : subscribers) {
-            subscriber.beNotified();
+            boolean shouldRemove = subscriber.beNotified();
+            if (shouldRemove) unsubscribe(subscriber);
+            
         }
+        removeSubscribers();
     }
 }

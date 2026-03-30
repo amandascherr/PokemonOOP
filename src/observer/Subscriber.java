@@ -2,5 +2,5 @@ package observer;
 
 public abstract class Subscriber {
     
-    public abstract void beNotified();
+    public abstract boolean  beNotified();
 }
