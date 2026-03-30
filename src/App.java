@@ -5,7 +5,6 @@ import entities.Enemy;
 import entities.Hero;
 import handlers.BattleBuilder;
 import handlers.GameHandler;
-import handlers.ShiftHandler;
 import handlers.UIHandler;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -28,7 +27,7 @@ public class App {
   public static void main(String[] args){
     Scanner scanner = new Scanner(System.in);
     BattleBuilder battleBuilder = new BattleBuilder();
-    ShiftHandler shiftHandler = new ShiftHandler();
+    GameHandler gameHandler = new GameHandler();
     ArrayList<Enemy> enemiesList = new ArrayList<Enemy>();
     boolean multipleEnemies = false;
     int input;
@@ -93,16 +92,16 @@ public class App {
       // Turno do jogador
       Printer.typingEffect("\n========= Vez de " + myPokemon.getName() + " =========\n", 30);
       myPokemon.resetShift();
-      GameHandler.getNextHand(shiftCount, myPokemon);
-      GameHandler.playersTurn(myPokemon, enemiesList);
+      gameHandler.getNextHand(shiftCount, myPokemon);
+      gameHandler.playerShift(myPokemon, enemiesList);
       // Fim do turno do jogador
       publisher.sendNotification();
       
       // Turno dos inimigos
-      for (int i = 0; i <= enemiesList.size(); i++) {
+      for (int i = 0; i < enemiesList.size(); i++) {
         Printer.typingEffect("\n======= Vez de " + enemiesList.get(i).getName() + " =======\n", 30);
         enemiesList.get(i).resetShift();
-        shiftHandler.enemyShift(myPokemon, enemiesList.get(i));
+        gameHandler.enemyShift(myPokemon, enemiesList.get(i));
       }
 
       publisher.sendNotification();

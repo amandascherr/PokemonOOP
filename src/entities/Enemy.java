@@ -30,9 +30,9 @@ public class Enemy extends Entity{
     public void decideNextMove() {
         decision = random.nextInt(4);
         if (decision == 3) {
-            Printer.typingEffect("Inimigo pretende usar Proteger e ganhar 6 de escudo + Usar Ataque Rápido e causar 3 de dano + multiplicador de até 1.5x\n", 30);
+            Printer.typingEffect(name + " pretende usar Proteger e ganhar 6 de escudo + Usar Ataque Rápido e causar 3 de dano + multiplicador de até 1.5x\n", 30);
         } else {
-            Printer.typingEffect("Inimigo pretende usar Psíquico e causar 8 de dano + multiplicador de até 1.5x\n", 30);
+            Printer.typingEffect(name + " pretende usar Psíquico e causar 8 de dano + multiplicador de até 1.5x\n", 30);
         }
     }
 }

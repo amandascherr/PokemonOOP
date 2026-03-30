@@ -27,12 +27,14 @@ public class UIHandler {
         SoundEffect.playSound("sounds/battle_trainer.wav");
         System.out.println("\n========= Batalha encontrada! =========");
         Printer.typingEffect("========== " + myPokemon.getName() + " vs " + enemiesList.get(0).getName() + " ==========\n", 30);
+
         if (enemiesList.size() > 1) {
             Printer.typingEffect("========== Mais inimigos se aproximaram! Tome cuidado com:\n", 30);
-            for (int i = 1; i <= enemiesList.size(); i++) {
+            for (int i = 1; i < enemiesList.size(); i++) {
                 Printer.typingEffect(enemiesList.get(i).getName() + "\n", 30);
             }
         } 
+        
         try {
             Thread.sleep(1000);
         } catch (InterruptedException e) {
