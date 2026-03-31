@@ -24,7 +24,35 @@ ADD: Batalha em dupla
 ADD: Modo versus dois jogadores
  */
 
+
+
 public class App {
+
+  private static void isSomeoneDead(ArrayList<Enemy> enemiesList) {
+    ArrayList<Enemy> dead = new ArrayList<Enemy>();
+    for (int i = 0; i < enemiesList.size(); i++) {
+        if (enemiesList.get(i).alive == false) {
+            Printer.typingEffect("======= " + enemiesList.get(i).getName() + " desmaiou! =======\n", 30);
+            dead.add(enemiesList.get(i));
+        }
+    }
+  
+    enemiesList.removeAll(dead);
+  }
+  
+  // Verifica se todo inimigo já está morto
+  private static boolean isEveryEnemyDead(ArrayList<Enemy> enemiesList) {
+    for (int i = 0; i < enemiesList.size(); i++) {
+        if (enemiesList.get(i).alive == true) {
+            return false;
+        } else {
+            enemiesList.remove(i);
+        }
+    }
+    return true;
+  }
+  
+
   public static void main(String[] args){
     Scanner scanner = new Scanner(System.in);
     BattleBuilder battleBuilder = new BattleBuilder();
@@ -66,8 +94,8 @@ public class App {
     input = scanner.nextInt();
     scanner.nextLine();
     if (input == 2) {
-      Enemy Groudon = new Enemy("Groudon", 1, 3, "Terremoto");
-      Enemy Rayquaza = new Enemy("Rayquaza", 1, 3, "Pulso de Dragão");
+      Enemy Groudon = new Enemy("Groudon", 20, 3, "Terremoto");
+      Enemy Rayquaza = new Enemy("Rayquaza", 20, 3, "Pulso de Dragão");
       enemiesList.add(Groudon);
       enemiesList.add(Rayquaza);
     } else if (input == 1) {
@@ -98,6 +126,12 @@ public class App {
       gameHandler.playerShift(myPokemon, enemiesList);
       // Fim do turno do jogador
       publisher.sendNotification("EndPlayer");
+
+      isSomeoneDead(enemiesList);
+
+      if (isEveryEnemyDead(enemiesList)) {
+                UIHandler.victory(myPokemon, enemiesList);
+            }
       
       // Turno dos inimigos
       for (int i = 0; i < enemiesList.size(); i++) {
@@ -115,3 +149,4 @@ public class App {
     scanner.close();
   }
 }
+
