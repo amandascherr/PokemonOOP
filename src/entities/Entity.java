@@ -10,11 +10,13 @@ public abstract class Entity {
     protected int energy;
     protected int maxEnergy;
     protected ArrayList<Effect> effects;
+    public boolean alive;
 
     public Entity(String name, int life, int maxEnergy) {
         this.name = name;
         this.life = life;
         this.maxEnergy = maxEnergy;
+        this.alive = true;
         effects = new ArrayList<Effect>();
     }
 
@@ -27,6 +29,7 @@ public abstract class Entity {
         } else {
             shield -= damage;
         }
+        isAlive();
     }
 
     // Dá um escudo à entidade
@@ -68,7 +71,6 @@ public abstract class Entity {
             System.out.print(" + " + shield + " de escudo!");
         }
         System.out.println();
-        System.out.println("---> Energia de " + name + " : " + energy);
     }
 
     // Atualiza os status para um novo turno
@@ -83,6 +85,7 @@ public abstract class Entity {
         {
             return true;
         }
+        alive = false;
         return false;
     }
     

@@ -40,7 +40,7 @@ public class DamageCard extends Card {
 
     // Imprime o efeito da carta
     @Override
-    protected void printCardEffect(Entity myPokemon) {
-        Printer.typingEffect("\n---> " + myPokemon.getName() + " usou " + name + " e deu " + finalDamage + " de dano!\n", 30);
+    protected void printCardEffect(Entity myPokemon, Entity target) {
+        Printer.typingEffect("\n---> " + myPokemon.getName() + " usou " + name + " e deu " + finalDamage + " de dano em " + target.getName() + "!\n", 30);
     }
 }

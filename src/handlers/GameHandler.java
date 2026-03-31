@@ -1,0 +1,140 @@
+package handlers;
+import entities.Enemy;
+import entities.Hero;
+import java.util.ArrayList;
+import java.util.Scanner;
+import tools.Printer;
+
+public class GameHandler {
+    Scanner scanner = new Scanner(System.in);
+
+    // Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, compra cartas
+    public void getNextHand(int shiftCount, Hero myPokemon) {
+        if (shiftCount != 1) {
+            buyCards(myPokemon);
+            Printer.clearTerminal();
+        } else {
+            myPokemon.getCardHandler().shuffleDeck();
+        }
+    }
+
+    // Gerencia a compra de cartas no início de um turno
+    public void buyCards(Hero myPokemon){
+      int input;
+      int cardsLeft = 4;
+
+      while (!myPokemon.getCardHandler().isCurFull()){
+        myPokemon.getCardHandler().printBuyList(cardsLeft);
+        input = scanner.nextInt();
+        scanner.nextLine();
+        myPokemon.getCardHandler().buyCurCard(input - 1);
+        cardsLeft--;
+      }
+    }
+
+    // Anuncia a intenção de movimento de cada inimigo
+    private void enemiesIntentions(ArrayList<Enemy> enemiesList) {
+        for (int i = 0; i < enemiesList.size(); i++) {
+            enemiesList.get(i).decideNextMove();
+        }
+    }
+
+    // Loga os status de todas as entidades vivas
+    private void showEveryStatus(Hero myPokemon, ArrayList<Enemy> enemiesList) {
+        Printer.typingEffect("\n======== Status ========", 30);
+        myPokemon.showStatus();
+        System.out.println("---> Energia de " + myPokemon.getName() + " : " + myPokemon.getEnergy());
+        for (int i = 0; i < enemiesList.size(); i++) {
+            enemiesList.get(i).showStatus();
+        }
+    }
+
+    private void isSomeoneDead(ArrayList<Enemy> enemiesList) {
+        ArrayList<Enemy> dead = new ArrayList<Enemy>();
+        for (int i = 0; i < enemiesList.size(); i++) {
+            if (enemiesList.get(i).alive == false) {
+                Printer.typingEffect("======= " + enemiesList.get(i).getName() + " desmaiou! =======", 30);
+                dead.add(enemiesList.get(i));
+            }
+        }
+
+        enemiesList.removeAll(dead);
+    }
+
+    // Verifica se todo inimigo já está morto
+    private boolean isEveryEnemyDead(ArrayList<Enemy> enemiesList) {
+        for (int i = 0; i < enemiesList.size(); i++) {
+            if (enemiesList.get(i).alive == true) {
+                return false;
+            } else {
+                enemiesList.remove(i);
+            }
+        }
+        return true;
+    }
+
+    // Gerencia o turno do pokemon
+    public char myChoice(Hero myPokemon, ArrayList<Enemy> enemiesList) {
+        Printer.typingEffect("\n---> O que deseja fazer?\n", 20);
+        System.out.println("[0] Encerrar Turno");
+        myPokemon.getCardHandler().printCurCards();
+
+        char input = scanner.nextLine().charAt(0);
+        Printer.clearTerminal();
+        int choice = input - '0';
+        int target = chooseTarget(enemiesList);
+        if (choice != 0)
+          myPokemon.use(choice - 1, enemiesList.get(target));
+          
+        return input;
+    }
+
+    private int chooseTarget(ArrayList<Enemy> enemiesList) {
+        Printer.typingEffect("\n---> Em quem você deseja usar esse movimento?\n", 20);
+        for (int i = 0; i < enemiesList.size(); i++) {
+            System.out.println("[" + i + "] " + enemiesList.get(i).getName());
+        }
+        int target = scanner.nextInt();
+        scanner.nextLine();
+        Printer.clearTerminal();
+        return target;
+    }
+
+    // Permite que o jogador use cartas até que a sua energia acabe
+    public void playerShift(Hero myPokemon, ArrayList<Enemy> enemiesList) {
+        enemiesIntentions(enemiesList);
+        while (myPokemon.getEnergy() > 0){
+            showEveryStatus(myPokemon, enemiesList);
+            char input = myChoice(myPokemon, enemiesList);
+            isSomeoneDead(enemiesList);
+
+            if (isEveryEnemyDead(enemiesList)) {
+                UIHandler.victory(myPokemon, enemiesList);
+            }
+
+            if (input == '0') {
+                break;
+            }
+        }
+    }
+
+    // Gerencia o turno do inimigo
+    public void enemyShift(Hero myPokemon, Enemy enemy) {
+      
+      if (enemy.decision == 3) {
+        enemy.addShield(6);
+        Printer.typingEffect("---> " + enemy.getName() + " usou Proteger e ganhou 6 de escudo!", 30); 
+        enemy.attack(myPokemon, "Ataque Rápido", 3);
+      } else {
+        enemy.attack(myPokemon, enemy.mainAttack, 8);
+      }
+      System.out.println("---> " + enemy.getName() + " não tem mais energia!"); 
+
+      try {
+        Thread.sleep(2000);
+      } catch (InterruptedException e) {
+          e.printStackTrace();
+      }
+    }
+
+}

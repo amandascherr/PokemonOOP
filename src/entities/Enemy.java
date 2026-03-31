@@ -5,10 +5,13 @@ import tools.Printer;
 public class Enemy extends Entity{
     
     private Random random;
+    public int decision;
+    public String mainAttack;
     
-    public Enemy(String name, int life, int maxEnergy) {
+    public Enemy(String name, int life, int maxEnergy, String mainAttack) {
         super(name, life, maxEnergy);
         random = new Random();
+        this.mainAttack = mainAttack;
     }
 
     // Ataca o oponente
@@ -24,13 +27,14 @@ public class Enemy extends Entity{
     }
 
     // Decide previamente o seu próximo movimento
-    public int decision() {
-        int decision = random.nextInt(4);
-        if (decision == 3) {
-            Printer.typingEffect("Inimigo pretende usar Proteger e ganhar 6 de escudo + Usar Ataque Rápido e causar 3 de dano + multiplicador de até 1.5x\n", 30);
+    public void decideNextMove() {
+        decision = random.nextInt(5);
+        if (decision == 4) {
+            Printer.typingEffect(name + " pretende usar Veneno e dar 3 de dano por partida pelas próximas 3 partidas\n", 30);
+        } else if (decision == 3) {
+            Printer.typingEffect(name + " pretende usar Proteger e ganhar 6 de escudo + Usar Ataque Rápido e causar 3 de dano + multiplicador de até 1.5x\n", 30);
         } else {
-            Printer.typingEffect("Inimigo pretende usar Psíquico e causar 8 de dano + multiplicador de até 1.5x\n", 30);
+            Printer.typingEffect(name + " pretende usar " + mainAttack + " e causar 8 de dano + multiplicador de até 1.5x\n", 30);
         }
-        return decision;
     }
 }
