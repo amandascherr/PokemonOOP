@@ -12,6 +12,8 @@ O projeto consiste em um sistema que simula uma partida de RPG de turnos baseado
 
     Inimigo anuncia a sua intenção de movimento antes da jogada do jogador.
 
+    O jogador pode escolher entre jogar contra 1 ou 3 adversários
+
     O deck de batalha tem 9 cartas, das quais o jogador deverá, no início de cada turno, comprar 4.
 
     Cartas que passaram pela mão do jogador irão para a pilha de descarte. Quando a pilha de compra esgotar, todas as cartas do descarte retornarão à pilha de compra.
@@ -26,7 +28,6 @@ O projeto consiste em um sistema que simula uma partida de RPG de turnos baseado
         Para o jogador, as cartas que possuem efeito são: Paralyze e Poison.
 
         Para o adversário, aplicar o efeito de Poison é um fator de sorte que pode acontecer em algum turno.
-
     
     Possibilidade de personalização da partida, alterando atributos das entidades
     NOTA: É recomendado jogar, inicialmente, uma partida clássica, a fim de compreender a dinâmica do jogo.
