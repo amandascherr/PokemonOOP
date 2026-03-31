@@ -73,6 +73,9 @@ public abstract class Entity {
         if (shield != 0) {
             System.out.print(" + " + shield + " de escudo!");
         }
+        for(int i = 0; i < effects.size(); i++){
+            System.out.println("\nEfeito: " + effects.get(i).getName());
+        }
         System.out.println();
     }
 

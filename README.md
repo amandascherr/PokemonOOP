@@ -1,27 +1,27 @@
-# Pokémon Showdown!
+Este jogo conta com efeitos sonoros. Aumente o volume para uma melhor experiência
 
-Este repositório contém a implementação do projeto "Pokémon Showdown!", desenvolvido para a disciplina MC322: Programação Orientada a Objetos.
+Sistema de batalha baseado em turnos alternados, nos quais o jogador, na sua vez, pode utilizar cartas até que a sua energia acabe.
 
-O projeto consiste em um sistema que simula uma partida de RPG de turnos baseado em cartas, com a temática de Pokémon
+Inimigo anuncia a sua intenção de movimento antes da jogada do jogador.
 
-### Principais funcionalidades
+O jogador pode escolher entre jogar contra 1 ou 3 adversários
 
-    Este jogo conta com efeitos sonoros. Aumente o volume para uma melhor experiência
+O deck de batalha tem 9 cartas, das quais o jogador deverá, no início de cada turno, comprar 4.
 
-    Sistema de batalha baseado em turnos alternados, nos quais o jogador, na sua vez, pode utilizar cartas até que a sua energia acabe.
+Cartas que passaram pela mão do jogador irão para a pilha de descarte. Quando a pilha de compra esgotar, todas as cartas do descarte retornarão à pilha de compra.
 
-    Inimigo anuncia a sua intenção de movimento antes da jogada do jogador.
+Efeitos:
+    Todos os efeitos, até o momento, tem uma finalidade que ocorre ao final de um turno.
 
     O jogador pode escolher entre jogar contra 1 ou 3 adversários
 
     O deck de batalha tem 9 cartas, das quais o jogador deverá, no início de cada turno, comprar 4.
 
-    Cartas que passaram pela mão do jogador irão para a pilha de descarte. Quando a pilha de compra esgotar, todas as cartas do descarte retornarão à pilha de compra.
+    Ao utilizar o efeito POISON, o adversário sofrerá 4 de dano ao fim de cada turno pelos próximos 3 turnos.
 
-    Efeitos:
-        Todos os efeitos, até o momento, tem uma finalidade que ocorre ao final de um turno.
+    Para o jogador, as cartas que possuem efeito são: Paralyze e Poison.
 
-        Ao utilizar o efeito PARALYZE, o adversário não poderá fazer nada no turno seguinte.
+    Para o adversário, aplicar o efeito de Poison é um fator de sorte que pode acontecer em algum turno.
 
         Ao utilizar o efeito POISON, o adversário sofrerá 4 de dano ao fim de cada turno pelos próximos 3 turnos.
 
