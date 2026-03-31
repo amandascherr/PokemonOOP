@@ -1,4 +1,5 @@
 import cards.DamageCard;
+import cards.ParalyzeCard;
 import cards.PoisonCard;
 import cards.ShieldCard;
 import entities.Enemy;
@@ -39,7 +40,8 @@ public class App {
     DamageCard electroBall = new DamageCard("Esfera Elétrica", 2, 7);
     DamageCard quickAttack = new DamageCard("Ataque Rápido", 1, 3);
     ShieldCard protect = new ShieldCard("Proteger", 2, 6);
-    PoisonCard poison = new PoisonCard("Poison", 1, publisher);
+    PoisonCard poison = new PoisonCard("Poison", 2, publisher);
+    ParalyzeCard paralyze = new ParalyzeCard("Paralyze", 2, publisher);
 
     // Instancia as entidades principais
     Hero myPokemon = new Hero("Pikachu", 50, 3);
@@ -49,12 +51,12 @@ public class App {
     // Adiciona a quantidade adequada de cada carta ao deque
     for (int i = 0; i < 3; i++)
       myPokemon.getCardHandler().addCard(thunderbolt);
-    for (int i = 0; i < 2; i++)
       myPokemon.getCardHandler().addCard(electroBall);
+      myPokemon.getCardHandler().addCard(paralyze);
     for (int i = 0; i < 1; i++)
       myPokemon.getCardHandler().addCard(quickAttack);
     myPokemon.getCardHandler().addCard(protect);
-    myPokemon.getCardHandler().addCard(poison);   
+    myPokemon.getCardHandler().addCard(paralyze);   
     myPokemon.getCardHandler().addCard(poison);
 
     // Introdução
@@ -95,16 +97,16 @@ public class App {
       gameHandler.getNextHand(shiftCount, myPokemon);
       gameHandler.playerShift(myPokemon, enemiesList);
       // Fim do turno do jogador
-      publisher.sendNotification();
+      publisher.sendNotification("EndPlayer");
       
       // Turno dos inimigos
       for (int i = 0; i < enemiesList.size(); i++) {
         Printer.typingEffect("\n======= Vez de " + enemiesList.get(i).getName() + " =======\n", 30);
         enemiesList.get(i).resetShift();
-        gameHandler.enemyShift(myPokemon, enemiesList.get(i));
+        gameHandler.enemyShift(myPokemon, enemiesList.get(i), publisher);
       }
 
-      publisher.sendNotification();
+      publisher.sendNotification("EndEnemy");
       if (!myPokemon.isAlive()) {
         UIHandler.defeat(myPokemon, Mewtwo);
       }

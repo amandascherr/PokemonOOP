@@ -12,12 +12,15 @@ public abstract class Entity {
     protected ArrayList<Effect> effects;
     public boolean alive;
 
+    protected  String entityState;
+
     public Entity(String name, int life, int maxEnergy) {
         this.name = name;
         this.life = life;
         this.maxEnergy = maxEnergy;
         this.alive = true;
         effects = new ArrayList<Effect>();
+        entityState = "normal";
     }
 
     // Processa o dano recebido
@@ -40,7 +43,7 @@ public abstract class Entity {
     public boolean applyEffect(Effect effect) {
         for (Effect e : effects) {
             if (e.getName().equals(effect.getName())){
-                e.addStacks(1);
+                e.addStacks(effect.getStacks());
                 return true;
             }
         }
@@ -127,4 +130,13 @@ public abstract class Entity {
     public void setEnergy(int energy){
         this.energy = energy;
     }
+
+    public String getState(){
+        return entityState;
+    }
+
+    public void setEntityState(String entityState){
+        this.entityState = entityState;
+    }
+
 }

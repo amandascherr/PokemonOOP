@@ -26,9 +26,9 @@ public class Publisher {
     }
 
 
-    public void sendNotification() {
+    public void sendNotification(String state) {
         for (Subscriber subscriber : subscribers) {
-            boolean shouldRemove = subscriber.beNotified();
+            boolean shouldRemove = subscriber.beNotified(state);
             if (shouldRemove) unsubscribe(subscriber);
             
         }

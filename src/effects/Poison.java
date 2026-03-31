@@ -1,7 +1,6 @@
 package effects;
 
 import entities.Entity;
-import observer.Publisher;
 import tools.Printer;
 
 public class Poison extends Effect {
@@ -17,7 +16,7 @@ public class Poison extends Effect {
 
     
 
-    public boolean  beNotified(){
+    public boolean  beNotified(String state){
         System.out.println("----------");
         Printer.typingEffect(description + " no: " + owner.getName() + "\n", 30);
         System.out.println("----------");
@@ -25,8 +24,7 @@ public class Poison extends Effect {
         Printer.sleep(1500);
 
         owner.takeDamage(poisonDamage);
-        boolean zeroStacks = owner.effectUsed(this);
-        return zeroStacks;
+        return super.beNotified(state);
     }
 
 }

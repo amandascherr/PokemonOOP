@@ -3,6 +3,7 @@ import entities.Enemy;
 import entities.Hero;
 import java.util.ArrayList;
 import java.util.Scanner;
+import observer.Publisher;
 import tools.Printer;
 
 public class GameHandler {
@@ -69,10 +70,10 @@ public class GameHandler {
         char input = scanner.nextLine().charAt(0);
         Printer.clearTerminal();
         int choice = input - '0';
-        int target = chooseTarget(enemiesList);
-        if (choice != 0)
+        if (choice != 0){
+          int target = chooseTarget(enemiesList);
           myPokemon.use(choice - 1, enemiesList.get(target));
-          
+        }
         return input;
     }
 
@@ -97,24 +98,30 @@ public class GameHandler {
                 UIHandler.victory(myPokemon, enemiesList);
             }
 
-            if (input == 0) {
+            if (input == '0') {
                 break;
             }
         }
     }
 
     // Gerencia o turno do inimigo
-    public void enemyShift(Hero myPokemon, Enemy enemy) {
+    public void enemyShift(Hero myPokemon, Enemy enemy, Publisher publisher) {
       
+    if(!enemy.getState().equals( "Paralyzed")){
+
       if (enemy.decision == 3) {
         enemy.addShield(6);
         Printer.typingEffect("---> " + enemy.getName() + " usou Proteger e ganhou 6 de escudo!", 30); 
         enemy.attack(myPokemon, "Ataque Rápido", 3);
-      } else {
+      } else if (enemy.decision == 2 || enemy.decision == 1){
+        Printer.typingEffect("---> " + enemy.getName() + " usou Poison e Envenenou o adversário!\n", 30); 
+        enemy.enemyPoisonPlayer(myPokemon, publisher);
+      }  
+      else {
         enemy.attack(myPokemon, enemy.mainAttack, 8);
       }
       System.out.println("---> " + enemy.getName() + " não tem mais energia!"); 
-
+    }
       try {
         Thread.sleep(2000);
       } catch (InterruptedException e) {
