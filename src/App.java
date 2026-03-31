@@ -30,7 +30,6 @@ public class App {
     BattleBuilder battleBuilder = new BattleBuilder();
     GameHandler gameHandler = new GameHandler();
     ArrayList<Enemy> enemiesList = new ArrayList<Enemy>();
-    boolean multipleEnemies = false;
     int input;
     
     Publisher publisher = new Publisher();
@@ -44,8 +43,8 @@ public class App {
     ParalyzeCard paralyze = new ParalyzeCard("Paralyze", 2, publisher);
 
     // Instancia as entidades principais
-    Hero myPokemon = new Hero("Pikachu", 50, 3);
-    Enemy Mewtwo = new Enemy("Mewtwo", 50, 3, "Psíquico");
+    Hero myPokemon = new Hero("Pikachu", 80, 3);
+    Enemy Mewtwo = new Enemy("Mewtwo", 1, 3, "Psíquico");
     enemiesList.add(Mewtwo);
     
     // Adiciona a quantidade adequada de cada carta ao deque
@@ -67,13 +66,14 @@ public class App {
     input = scanner.nextInt();
     scanner.nextLine();
     if (input == 2) {
-      Enemy Groudon = new Enemy("Groudon", 50, 3, "Terremoto");
-      Enemy Rayquaza = new Enemy("Rayquaza", 50, 3, "Pulso de Dragão");
+      Enemy Groudon = new Enemy("Groudon", 1, 3, "Terremoto");
+      Enemy Rayquaza = new Enemy("Rayquaza", 1, 3, "Pulso de Dragão");
       enemiesList.add(Groudon);
       enemiesList.add(Rayquaza);
     } else if (input == 1) {
       // Seleção de estilo de partida
-      System.out.println("---> Como gostaria de jogar?\n 1 - Partida clássica\n 2 - Partida personalizada");
+      Printer.clearTerminal();
+      System.out.println("---> Gostaria de personalizar a partida?\n 1 - Partida clássica\n 2 - Partida personalizada");
       input = scanner.nextInt();
       scanner.nextLine();
       if (input == 2) {

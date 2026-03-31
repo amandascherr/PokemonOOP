@@ -44,9 +44,22 @@ public class GameHandler {
     private void showEveryStatus(Hero myPokemon, ArrayList<Enemy> enemiesList) {
         Printer.typingEffect("\n======== Status ========", 30);
         myPokemon.showStatus();
+        System.out.println("---> Energia de " + myPokemon.getName() + " : " + myPokemon.getEnergy());
         for (int i = 0; i < enemiesList.size(); i++) {
             enemiesList.get(i).showStatus();
         }
+    }
+
+    private void isSomeoneDead(ArrayList<Enemy> enemiesList) {
+        ArrayList<Enemy> dead = new ArrayList<Enemy>();
+        for (int i = 0; i < enemiesList.size(); i++) {
+            if (enemiesList.get(i).alive == false) {
+                Printer.typingEffect("======= " + enemiesList.get(i).getName() + " desmaiou! =======", 30);
+                dead.add(enemiesList.get(i));
+            }
+        }
+
+        enemiesList.removeAll(dead);
     }
 
     // Verifica se todo inimigo já está morto
@@ -80,10 +93,11 @@ public class GameHandler {
     private int chooseTarget(ArrayList<Enemy> enemiesList) {
         Printer.typingEffect("\n---> Em quem você deseja usar esse movimento?\n", 20);
         for (int i = 0; i < enemiesList.size(); i++) {
-            System.out.println("[" + i + "] " + enemiesList.get(i).getName() + "\n");
+            System.out.println("[" + i + "] " + enemiesList.get(i).getName());
         }
         int target = scanner.nextInt();
         scanner.nextLine();
+        Printer.clearTerminal();
         return target;
     }
 
@@ -92,7 +106,8 @@ public class GameHandler {
         enemiesIntentions(enemiesList);
         while (myPokemon.getEnergy() > 0){
             showEveryStatus(myPokemon, enemiesList);
-            int input = myChoice(myPokemon, enemiesList);
+            char input = myChoice(myPokemon, enemiesList);
+            isSomeoneDead(enemiesList);
 
             if (isEveryEnemyDead(enemiesList)) {
                 UIHandler.victory(myPokemon, enemiesList);

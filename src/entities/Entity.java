@@ -32,6 +32,7 @@ public abstract class Entity {
         } else {
             shield -= damage;
         }
+        isAlive();
     }
 
     // Dá um escudo à entidade
@@ -73,7 +74,6 @@ public abstract class Entity {
             System.out.print(" + " + shield + " de escudo!");
         }
         System.out.println();
-        System.out.println("---> Energia de " + name + " : " + energy);
     }
 
     // Atualiza os status para um novo turno
@@ -88,7 +88,6 @@ public abstract class Entity {
         {
             return true;
         }
-        System.out.println("======= " + name + " desmaiou! =======");
         alive = false;
         return false;
     }

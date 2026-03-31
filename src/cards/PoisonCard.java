@@ -29,8 +29,8 @@ public class PoisonCard extends Card {
   }  
   
     @Override
-  protected void printCardEffect(Entity myPokemon) {
-    System.out.println(myPokemon.getName() + " utilizou Poison e envenenou o adversário!");
+  protected void printCardEffect(Entity myPokemon, Entity target) {
+    System.out.println(myPokemon.getName() + " utilizou Poison e envenenou " + target.getName() + "!");
   }
     
 }

@@ -14,11 +14,10 @@ public class Poison extends Effect {
 
     }
 
-    
-
+   
     public boolean  beNotified(String state){
         System.out.println("----------");
-        Printer.typingEffect(description + " no: " + owner.getName() + "\n", 30);
+        Printer.typingEffect(description + " em: " + owner.getName() + "\n", 30);
         System.out.println("----------");
 
         Printer.sleep(1500);
