@@ -1,5 +1,7 @@
 package entities;
+import effects.Poison;
 import java.util.Random;
+import observer.Publisher;
 import tools.Printer;
 
 public class Enemy extends Entity{
@@ -33,8 +35,21 @@ public class Enemy extends Entity{
             Printer.typingEffect(name + " pretende usar Veneno e dar 3 de dano por partida pelas próximas 3 partidas\n", 30);
         } else if (decision == 3) {
             Printer.typingEffect(name + " pretende usar Proteger e ganhar 6 de escudo + Usar Ataque Rápido e causar 3 de dano + multiplicador de até 1.5x\n", 30);
+        } else if (decision == 2){
+            Printer.typingEffect(name + " pretende usar Poison e envenenar o Adversário!\n", 30);
         } else {
             Printer.typingEffect(name + " pretende usar " + mainAttack + " e causar 8 de dano + multiplicador de até 1.5x\n", 30);
-        }
+        
     }
+}
+
+    public void enemyPoisonPlayer(Hero myPokemon, Publisher publisher){
+        Poison poisonEffect = new Poison("Paralyze", "Veneno causou 4 de dano", myPokemon, 2, 4);
+        boolean stacked = myPokemon.applyEffect(poisonEffect);
+        if(stacked == false){
+        publisher.subscribe(poisonEffect);
+        }
+
+    }
+    
 }
