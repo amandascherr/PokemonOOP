@@ -72,7 +72,7 @@ public class App {
 
     // Instancia as entidades principais
     Hero myPokemon = new Hero("Pikachu", 80, 4);
-    Enemy Mewtwo = new Enemy("Mewtwo", 1, 3, "Psíquico");
+    Enemy Mewtwo = new Enemy("Mewtwo", 20, 3, "Psíquico");
     enemiesList.add(Mewtwo);
     
     // Adiciona a quantidade adequada de cada carta ao deque
