@@ -29,8 +29,9 @@ public class ParalyzeCard extends Card {
   }  
   
     @Override
-  protected void printCardEffect(Entity myPokemon) {
-    System.out.println(myPokemon.getName() + " Paralizou o adversário!");
+  protected void printCardEffect(Entity myPokemon, Entity target) {
+    System.out.println(myPokemon.getName() + " Paralizou o " + target.getName());
   }
+
     
 }

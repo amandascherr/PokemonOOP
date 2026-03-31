@@ -43,7 +43,7 @@ public class App {
     ParalyzeCard paralyze = new ParalyzeCard("Paralyze", 2, publisher);
 
     // Instancia as entidades principais
-    Hero myPokemon = new Hero("Pikachu", 80, 3);
+    Hero myPokemon = new Hero("Pikachu", 80, 4);
     Enemy Mewtwo = new Enemy("Mewtwo", 1, 3, "Psíquico");
     enemiesList.add(Mewtwo);
     

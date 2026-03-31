@@ -54,7 +54,7 @@ public class GameHandler {
         ArrayList<Enemy> dead = new ArrayList<Enemy>();
         for (int i = 0; i < enemiesList.size(); i++) {
             if (enemiesList.get(i).alive == false) {
-                Printer.typingEffect("======= " + enemiesList.get(i).getName() + " desmaiou! =======", 30);
+                Printer.typingEffect("======= " + enemiesList.get(i).getName() + " desmaiou! =======\n", 30);
                 dead.add(enemiesList.get(i));
             }
         }

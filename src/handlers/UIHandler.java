@@ -43,7 +43,7 @@ public class UIHandler {
 
     // Roda a interface de vitória
     public static void victory(Entity myPokemon, ArrayList<Enemy> enemiesList) {
-        System.out.println("======= " + enemiesList.get(0).getName() + " desmaiou! " + myPokemon.getName() + " venceu a batalha! =======");
+        System.out.println("======= Adversários desmaiados! " + myPokemon.getName() + " venceu a batalha! =======");
         SoundEffect.stopSound();
         SoundEffect.playSound("sounds/victory_trainer.wav");
         Printer.typingEffect("======= VITÓRIA =======\n", 30);
