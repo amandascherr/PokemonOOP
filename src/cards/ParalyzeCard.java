@@ -1,7 +1,6 @@
 package cards;
 
 import effects.Paralyze;
-import effects.Poison;
 import entities.Entity;
 import observer.Publisher;
 
@@ -11,7 +10,7 @@ public class ParalyzeCard extends Card {
 
   public ParalyzeCard(String name, int cost, Publisher publisher) {
       super(name, cost);
-      description = "Paraliza o oponente por um turno";
+      description = "Causa paralisia";
       this.publisher = publisher;
     }
 

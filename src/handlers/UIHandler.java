@@ -1,26 +1,43 @@
 package handlers;
 import entities.Enemy;
 import entities.Entity;
+import entities.Hero;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
 import tools.Printer;
 import tools.SoundEffect;
 
 public class UIHandler {
+
+    private String[] ascii;
+
+    public UIHandler() {
+        try {
+            String content = Files.readString(Paths.get("text/ascii.txt"));
+            this.ascii = content.split("=======");
+        } catch (Exception ex) {
+            System.out.println("Não foi possível extrair as artes Ascii");
+        }
+    }
     
     // Roda a introdução do jogo
-    public static void playIntro(Scanner scanner) {
+    public void playIntro(Scanner scanner) {
         Printer.clearTerminal();
         SoundEffect.playSound("sounds/opening_theme.wav");
         Printer.typingEffect("======= PRESS ENTER TO PLAY =======\n", 30);
         scanner.nextLine();
         Printer.clearTerminal();
-        Printer.printAscii();
+        Printer.typingEffect(ascii[0], 1);
         Printer.typingEffect("=========== Bem-vindo ao POKÉMON Showdown ===========\n", 30);
     }
     
     // Anuncia uma batalha
-    public static void announceBattle(Entity myPokemon, ArrayList<Enemy> enemiesList) {
+    public void announceBattle(Entity myPokemon, ArrayList<Enemy> enemiesList) {
         Printer.clearTerminal();
         SoundEffect.stopSound();
         SoundEffect.playSound("sounds/battle_trainer.wav");
@@ -41,8 +58,56 @@ public class UIHandler {
         }
     }
 
+    // Gera uma associação entre o nome da entidade e o seu avatar ascii
+    private Map<String, String[]> loadSprites() {
+        Map<String, String[]> sprites = new HashMap<>();
+        try {
+            String content = Files.readString(Paths.get("text/sprites.txt"));
+            String[] arts = content.split("=====");
+
+            for (String art : arts) {
+                String[] lines = art.split("\n");
+                
+                String name = lines[0];
+                String[] sprite = Arrays.copyOfRange(lines, 1, lines.length);
+
+                sprites.put(name, sprite);
+            }
+            return sprites;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return sprites;
+    }
+
+    // Loga os status de todas as entidades vivas
+    public void printEntities(Hero myPokemon, ArrayList<Enemy> enemiesList) {
+        Map<String, String[]> sprites = loadSprites();
+        ArrayList<String[]> livingSprites = new ArrayList<>();
+
+        livingSprites.add(sprites.get(myPokemon.getName()));
+        for (Enemy enemy : enemiesList) {
+            if (enemy.isAlive()) {
+                livingSprites.add(sprites.get(enemy.getName()));
+            }
+        }
+
+        for (int i = 0; i < 15; i++) {
+            for (String[] sprite : livingSprites) {
+                if (i < sprite.length) {
+                    System.out.printf("%-40s", sprite[i]);
+                } else {
+                    System.out.printf("%-40s", "");
+                }
+            }
+            System.out.println();
+        }
+
+    }
+
     // Roda a interface de vitória
-    public static void victory(Entity myPokemon, ArrayList<Enemy> enemiesList) {
+    public void victory(Entity myPokemon, ArrayList<Enemy> enemiesList) {
         System.out.println("======= Adversários desmaiados! " + myPokemon.getName() + " venceu a batalha! =======");
         SoundEffect.stopSound();
         SoundEffect.playSound("sounds/victory_trainer.wav");
@@ -56,7 +121,7 @@ public class UIHandler {
     }
 
     // Roda a interface de derrota
-    public static void defeat(Entity myPokemon, Entity enemy) {
+    public void defeat(Entity myPokemon, Entity enemy) {
         SoundEffect.stopSound();
         System.out.println("======= " + myPokemon.getName() + " desmaiou! " + enemy.getName() + " venceu a batalha! =======");
         Printer.typingEffect("======= DERROTA =======\n", 30);

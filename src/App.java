@@ -17,14 +17,8 @@ import tools.Printer;
 TODO: Melhorar alternativa ao comando não reconhecido
 TODO: Deixar tudo da mesma largura no terminal
 TODO: Lucky Card
-TODO: Quando puder usar herança, unificar o método de getDetails e criar um método isThisCorrect
-TODO: Quando puder usar herança, fazer o use das cartas com target e user
 ADD: Speed feature
-ADD: Batalha em dupla
-ADD: Modo versus dois jogadores
  */
-
-
 
 public class App {
 
@@ -52,11 +46,10 @@ public class App {
     return true;
   }
   
-
   public static void main(String[] args){
     Scanner scanner = new Scanner(System.in);
-    BattleBuilder battleBuilder = new BattleBuilder();
     GameHandler gameHandler = new GameHandler();
+    UIHandler uiHandler = new UIHandler();
     ArrayList<Enemy> enemiesList = new ArrayList<Enemy>();
     int input;
     
@@ -72,8 +65,8 @@ public class App {
 
     // Instancia as entidades principais
     Hero myPokemon = new Hero("Pikachu", 80, 4);
-    Enemy Mewtwo = new Enemy("Mewtwo", 20, 3, "Psíquico");
-    enemiesList.add(Mewtwo);
+    Enemy Charmander = new Enemy("Charmander", 20, 3, "Lança-Chamas");
+    enemiesList.add(Charmander);
     
     // Adiciona a quantidade adequada de cada carta ao deque
     for (int i = 0; i < 3; i++)
@@ -87,34 +80,25 @@ public class App {
     myPokemon.getCardHandler().addCard(poison);
 
     // Introdução
-    UIHandler.playIntro(scanner);
+    uiHandler.playIntro(scanner);
     
     // Seleção de modo de jogo
     System.out.println("---> Como gostaria de jogar?\n 1 - Partida Clássica (1x1)\n 2 - Partida Um Contra Muitos (1x3)");
     input = scanner.nextInt();
     scanner.nextLine();
     if (input == 2) {
-      Enemy Groudon = new Enemy("Groudon", 20, 3, "Terremoto");
-      Enemy Rayquaza = new Enemy("Rayquaza", 20, 3, "Pulso de Dragão");
-      enemiesList.add(Groudon);
-      enemiesList.add(Rayquaza);
-    } else if (input == 1) {
-      // Seleção de estilo de partida
-      Printer.clearTerminal();
-      System.out.println("---> Gostaria de personalizar a partida?\n 1 - Partida clássica\n 2 - Partida personalizada");
-      input = scanner.nextInt();
-      scanner.nextLine();
-      if (input == 2) {
-          battleBuilder.getBattleDetails(myPokemon, Mewtwo, scanner);
-        }
+      Enemy Bulbasaur = new Enemy("Bulbasaur", 20, 3, "Vinhas");
+      Enemy Squirtle = new Enemy("Squirtle", 20, 3, "Jato d'água");
+      enemiesList.add(Bulbasaur);
+      enemiesList.add(Squirtle);
     }
-
+    
     // Anúncio de batalha
-    UIHandler.announceBattle(myPokemon, enemiesList);
+    uiHandler.announceBattle(myPokemon, enemiesList);
     
     // Loop de turnos
     int shiftCount = 0;
-    while (myPokemon.isAlive() && Mewtwo.isAlive()) {
+    while (myPokemon.isAlive()) {
       shiftCount ++;
       Printer.clearTerminal();
       Printer.typingEffect("\n============ Turno #" + shiftCount + " ============", 30);
@@ -130,8 +114,8 @@ public class App {
       isSomeoneDead(enemiesList);
 
       if (isEveryEnemyDead(enemiesList)) {
-                UIHandler.victory(myPokemon, enemiesList);
-            }
+          uiHandler.victory(myPokemon, enemiesList);
+      }
       
       // Turno dos inimigos
       for (int i = 0; i < enemiesList.size(); i++) {
@@ -142,7 +126,7 @@ public class App {
 
       publisher.sendNotification("EndEnemy");
       if (!myPokemon.isAlive()) {
-        UIHandler.defeat(myPokemon, Mewtwo);
+        uiHandler.defeat(myPokemon, Charmander);
       }
     }
 

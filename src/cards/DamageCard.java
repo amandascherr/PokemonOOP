@@ -14,7 +14,7 @@ public class DamageCard extends Card {
     public DamageCard(String name, int cost, int baseDamage){
         super(name, cost);
         this.baseDamage = baseDamage;
-        this.description = "Causa " + baseDamage + " + um multiplicador de até 1.5x ao inimigo";
+        this.description = "Inflige Dano";
         random = new Random();
     }
 

@@ -1,4 +1,6 @@
-Este jogo conta com efeitos sonoros. Aumente o volume para uma melhor experiência
+Este jogo conta com efeitos sonoros. Aumente o volume para uma melhor experiência.
+
+É recomendado jogar em tela cheia, devido às interfaces visuais.
 
 Sistema de batalha baseado em turnos alternados, nos quais o jogador, na sua vez, pode utilizar cartas até que a sua energia acabe.
 

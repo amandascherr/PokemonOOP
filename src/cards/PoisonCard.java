@@ -11,10 +11,9 @@ public class PoisonCard extends Card {
 
   public PoisonCard(String name, int cost, Publisher publisher) {
       super(name, cost);
-      description = "Causa Efeito de VENENO no oponente por 3 turnos";
+      description = "Envenena o oponente";
       this.publisher = publisher;
     }
-
 
   @Override
   public void use(Entity myPokemon, Entity enemy){
