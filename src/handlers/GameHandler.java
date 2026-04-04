@@ -94,6 +94,7 @@ public class GameHandler {
     // Gerencia o turno do pokemon
     public char myChoice(Hero myPokemon, ArrayList<Enemy> enemiesList) {
         Printer.typingEffect("\n---> O que deseja fazer?\n", 20);
+        Printer.typingEffect("\n---> Sua energia: " + myPokemon.getEnergy() + "\n", 20);
         myPokemon.getCardHandler().printCurCards();
         System.out.println("[0] Encerrar Turno");
 
@@ -153,7 +154,6 @@ public class GameHandler {
       else {
         enemy.attack(myPokemon, enemy.mainAttack, 8);
       }
-      System.out.println("---> " + enemy.getName() + " não tem mais energia!"); 
     }
       try {
         Thread.sleep(2000);

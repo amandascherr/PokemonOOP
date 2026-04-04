@@ -98,7 +98,7 @@ public class UIHandler {
                 if (i < sprite.length) {
                     System.out.printf("%-40s", sprite[i]);
                 } else {
-                    System.out.print(" ");
+                    System.out.printf("%-40s", "");
                 }
             }
             System.out.println();

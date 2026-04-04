@@ -48,7 +48,6 @@ public class App {
   
   public static void main(String[] args){
     Scanner scanner = new Scanner(System.in);
-    BattleBuilder battleBuilder = new BattleBuilder();
     GameHandler gameHandler = new GameHandler();
     UIHandler uiHandler = new UIHandler();
     ArrayList<Enemy> enemiesList = new ArrayList<Enemy>();
@@ -99,7 +98,7 @@ public class App {
     
     // Loop de turnos
     int shiftCount = 0;
-    while (myPokemon.isAlive() && Charmander.isAlive()) {
+    while (myPokemon.isAlive()) {
       shiftCount ++;
       Printer.clearTerminal();
       Printer.typingEffect("\n============ Turno #" + shiftCount + " ============", 30);
@@ -115,8 +114,8 @@ public class App {
       isSomeoneDead(enemiesList);
 
       if (isEveryEnemyDead(enemiesList)) {
-                uiHandler.victory(myPokemon, enemiesList);
-            }
+          uiHandler.victory(myPokemon, enemiesList);
+      }
       
       // Turno dos inimigos
       for (int i = 0; i < enemiesList.size(); i++) {
