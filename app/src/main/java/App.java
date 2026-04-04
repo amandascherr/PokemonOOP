@@ -11,13 +11,6 @@ import handlers.GameHandler;
 import handlers.UIHandler;
 import observer.Publisher;
 
-/* 
-=== TODO LIST ===
-TODO: Melhorar alternativa ao comando não reconhecido
-TODO: Deixar tudo da mesma largura no terminal
-TODO: Lucky Card
-ADD: Speed feature
- */
 
 public class App {
 
@@ -25,7 +18,7 @@ public class App {
     Scanner scanner = new Scanner(System.in);
     GameHandler gameHandler = new GameHandler();
     UIHandler uiHandler = new UIHandler();
-    ArrayList<Enemy> enemiesList = new ArrayList<Enemy>();
+    ArrayList<Enemy> enemiesList = new ArrayList<>();
     int input;
     
     Publisher publisher = new Publisher();
