@@ -10,7 +10,7 @@ public class ShieldCard extends Card {
     public ShieldCard(String name, int cost, int shieldBonus) {
         super(name, cost);
         this.shieldBonus = shieldBonus;
-        this.description = "Concebe " + shieldBonus + " de escudo ao herói";
+        this.description = "Cria um Escudo";
     }
 
     // Dá um escudo ao herói

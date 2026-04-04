@@ -1,4 +1,6 @@
 package handlers;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 
@@ -8,11 +10,12 @@ import entities.Hero;
 
 public class CardHandler {
 
-      ArrayList<Card> playerDeck = new ArrayList<Card>();
-      ArrayList<Card> discard = new ArrayList<Card>();
-      ArrayList<Card> curCards = new ArrayList<Card>();
-      private final int DECKMAXSIZE = 9;
-      private final int HANDSMAXSIZE  = 4;
+    ArrayList<Card> playerDeck = new ArrayList<Card>();
+    ArrayList<Card> discard = new ArrayList<Card>();
+    ArrayList<Card> curCards = new ArrayList<Card>();
+    private final int DECKMAXSIZE = 9;
+    private final int HANDSMAXSIZE  = 4;
+    UIHandler uiHandler = new UIHandler();
 
     public void buyCurCard(int indexCardPosition){
         curCards.add(playerDeck.get(indexCardPosition));
@@ -68,9 +71,28 @@ public class CardHandler {
 
      // Mostra a mão do jogador.
      public void printCurCards(){
-        for(int i = 0; i < curCards.size(); i++){
-            String model = "[%d] %-16s | %d de energia\n";
-            System.out.printf(model, i+1, curCards.get(i).getName(), curCards.get(i).getCost());
+        try {
+            String template = Files.readString(Paths.get("text/ui.txt"));
+            String[][] boxes = new String[curCards.size()][];
+
+            for (int i = 0; i < curCards.size(); i++) {
+                String name = "[" + (i + 1) + "] " + curCards.get(i).getName();
+                String energy = curCards.get(i).getCost() + " ⚡";
+                String description = curCards.get(i).getDescription();
+
+                String box = String.format(template, name, energy, description);
+                boxes[i] = box.split("\n");
+            }
+
+            for (int i = 0; i < boxes[0].length; i++) {
+                for (int j = 0; j < boxes.length; j++) {
+                    System.out.print(boxes[j][i] + "   ");
+                }
+                System.out.println();
+            }
+
+        } catch (Exception ex) {
+            System.out.println("Não foi possível carregar a interface visual");
         }
     }
 

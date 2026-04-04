@@ -6,17 +6,19 @@ public abstract class Entity {
 
     protected String name;
     protected int life;
+    protected int maxLife;
     protected int shield;
     protected int energy;
     protected int maxEnergy;
     protected ArrayList<Effect> effects;
     public boolean alive;
 
-    protected  String entityState;
+    protected String entityState;
 
     public Entity(String name, int life, int maxEnergy) {
         this.name = name;
         this.life = life;
+        this.maxLife = life;
         this.maxEnergy = maxEnergy;
         this.alive = true;
         effects = new ArrayList<Effect>();
@@ -67,16 +69,26 @@ public abstract class Entity {
         return false;
     }
 
-    // Loga os status da entidade
-    public void showStatus() {
-        System.out.print("\n---> Vida de " + name + " : " + life);
+    // Retorna a barra de vida da entidade
+    public String getHealthBar() {
+        float percentage = life / maxLife;
+        int stillFull = (int) (percentage * 20);
+        String hpBar = "";
+
+        for (int i = 0; i < 20; i++) {
+            if (i <= stillFull) {
+                hpBar = hpBar + "█";
+            } else {
+                hpBar = hpBar + "░";
+            }
+        }
+
+        String preset = "♥︎: [ " + hpBar + "] (" + life + "/ " + maxLife + ")";
         if (shield != 0) {
-            System.out.print(" + " + shield + " de escudo!");
+            preset = preset + " + " + shield + "🛡️";
         }
-        for(int i = 0; i < effects.size(); i++){
-            System.out.println("\nEfeito: " + effects.get(i).getName());
-        }
-        System.out.println();
+
+        return preset;
     }
 
     // Atualiza os status para um novo turno

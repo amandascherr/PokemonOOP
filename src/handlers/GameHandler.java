@@ -1,13 +1,19 @@
 package handlers;
 import entities.Enemy;
 import entities.Hero;
+import entities.Entity;
+
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.Scanner;
 import observer.Publisher;
 import tools.Printer;
 
 public class GameHandler {
     Scanner scanner = new Scanner(System.in);
+    UIHandler uiHandler = new UIHandler();
 
     // Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, compra cartas
     public void getNextHand(int shiftCount, Hero myPokemon) {
@@ -41,13 +47,24 @@ public class GameHandler {
     }
 
     // Loga os status de todas as entidades vivas
-    private void showEveryStatus(Hero myPokemon, ArrayList<Enemy> enemiesList) {
-        Printer.typingEffect("\n======== Status ========", 30);
-        myPokemon.showStatus();
-        System.out.println("---> Energia de " + myPokemon.getName() + " : " + myPokemon.getEnergy());
-        for (int i = 0; i < enemiesList.size(); i++) {
-            enemiesList.get(i).showStatus();
+    private void showEveryEntity(Hero myPokemon, ArrayList<Enemy> enemiesList) {
+        uiHandler.printEntities(myPokemon, enemiesList); 
+
+        ArrayList<Entity> alive = new ArrayList<>();
+        alive.add(myPokemon);
+        for (Enemy enemy : enemiesList) {
+            alive.add(enemy);
         }
+
+        String names = "";
+        String healthBars = "";
+        for (int i = 0; i < alive.size(); i++) {
+            names = names + String.format("%-40s", alive.get(i).getName());
+            healthBars = healthBars + String.format("%-40s", alive.get(i).getHealthBar());
+        }
+
+        System.out.println(names);
+        System.out.println(healthBars);
     }
 
     private void isSomeoneDead(ArrayList<Enemy> enemiesList) {
@@ -77,8 +94,8 @@ public class GameHandler {
     // Gerencia o turno do pokemon
     public char myChoice(Hero myPokemon, ArrayList<Enemy> enemiesList) {
         Printer.typingEffect("\n---> O que deseja fazer?\n", 20);
-        System.out.println("[0] Encerrar Turno");
         myPokemon.getCardHandler().printCurCards();
+        System.out.println("[0] Encerrar Turno");
 
         char input = scanner.nextLine().charAt(0);
         Printer.clearTerminal();
@@ -90,6 +107,7 @@ public class GameHandler {
         return input;
     }
 
+    // Permite que o jogador escolha que oponente atacar
     private int chooseTarget(ArrayList<Enemy> enemiesList) {
         Printer.typingEffect("\n---> Em quem você deseja usar esse movimento?\n", 20);
         for (int i = 0; i < enemiesList.size(); i++) {
@@ -105,12 +123,12 @@ public class GameHandler {
     public void playerShift(Hero myPokemon, ArrayList<Enemy> enemiesList) {
         enemiesIntentions(enemiesList);
         while (myPokemon.getEnergy() > 0){
-            showEveryStatus(myPokemon, enemiesList);
+            showEveryEntity(myPokemon, enemiesList);
             char input = myChoice(myPokemon, enemiesList);
             isSomeoneDead(enemiesList);
 
             if (isEveryEnemyDead(enemiesList)) {
-                UIHandler.victory(myPokemon, enemiesList);
+                uiHandler.victory(myPokemon, enemiesList);
             }
 
             if (input == '0') {

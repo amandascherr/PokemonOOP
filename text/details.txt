@@ -1,0 +1,4 @@
+Causa " + baseDamage + " + um multiplicador de até 1.5x ao inimigo
+Paraliza o oponente por um turno
+Causa Efeito de VENENO no oponente por 3 turnos
+Concebe " + shieldBonus + " de escudo ao herói
