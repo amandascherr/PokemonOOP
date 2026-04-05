@@ -26,6 +26,7 @@ public class ShieldCard extends Card {
             Printer.typingEffect("\n---> Não há energia o suficiente para utilizar o escudo! Perdeu a vez", 30);
             myPokemon.setEnergy(0);
         }
+
     }
 
     // Getter

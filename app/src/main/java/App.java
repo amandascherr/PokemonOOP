@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import cards.ConfusionCard;
 import cards.DamageCard;
 import cards.ParalyzeCard;
 import cards.PoisonCard;
@@ -31,6 +32,7 @@ public class App {
     ShieldCard protect = new ShieldCard("Proteger", 2, 6);
     PoisonCard poison = new PoisonCard("Picada Venenosa", 2, publisher);
     ParalyzeCard paralyze = new ParalyzeCard("Raio Paralisante", 2, publisher);
+    ConfusionCard confusion = new ConfusionCard("Carta confusante", 2, publisher);
 
     // Instancia as entidades principais
     Hero myPokemon = new Hero("Pikachu", 80, 4, blue);
@@ -47,6 +49,7 @@ public class App {
     myPokemon.getCardHandler().addCard(protect);
     myPokemon.getCardHandler().addCard(paralyze);   
     myPokemon.getCardHandler().addCard(poison);
+    myPokemon.getCardHandler().addCard(confusion);
 
     // Introdução
     uiHandler.playIntro(scanner);

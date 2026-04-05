@@ -4,6 +4,7 @@ import entities.Hero;
 import entities.Entity;
 
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.Scanner;
 import observer.Publisher;
 import tools.Printer;
@@ -63,7 +64,7 @@ public class GameHandler {
       for (int i = 0; i < enemiesList.size(); i++) {
         Printer.typingEffect("\n======= Vez de " + enemiesList.get(i).getName() + " =======\n", 30);
         enemiesList.get(i).resetShift();
-        enemyShift(myPokemon, enemiesList.get(i), publisher);
+        enemyShift(myPokemon, enemiesList.get(i), publisher, enemiesList);
       }
 
       publisher.sendNotification("EndEnemy");
@@ -234,8 +235,8 @@ public class GameHandler {
      * @param publisher Para publicar uma nova ação
      * @throws InterruptedException Por exceções na pausa do fluxo de execução
      */   
-    public void enemyShift(Hero myPokemon, Enemy enemy, Publisher publisher) {
-        if(!enemy.getState().equals( "Paralyzed")){
+    public void enemyShift(Hero myPokemon, Enemy enemy, Publisher publisher, ArrayList<Enemy> enemyList) {
+        if(enemy.getState().equals( "normal")){
             if (enemy.decision == 3) {
                 enemy.addShield(6);
                 Printer.typingEffect("---> " + enemy.getName() + " usou Proteger e ganhou 6 de escudo!", 30); 
@@ -247,6 +248,9 @@ public class GameHandler {
             else {
                 enemy.attack(myPokemon, enemy.mainAttack, 8);
             }
+        } else if (enemy.getState().equals("confused")){
+            Random rand = new Random();
+            enemy.attack(enemyList.get(rand.nextInt(enemyList.size())), enemy.mainAttack, 5);
         }
 
         try {

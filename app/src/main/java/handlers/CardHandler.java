@@ -7,6 +7,7 @@ import java.util.Collections;
 import cards.Card;
 import entities.Entity;
 import entities.Hero;
+import tools.Printer;
 
 /**
  * Classe responsável por gerenciar o deck de cartas
@@ -56,9 +57,14 @@ public class CardHandler {
      * @param enemy Alvo da carta
      */   
     public void useCard(Hero hero, int indexCardPosition, Entity enemy){
+        if (hero.getEnergy() >= curCards.get(indexCardPosition).getCost()){
         curCards.get(indexCardPosition).use(hero, enemy);
         discard.add(curCards.get(indexCardPosition));
         curCards.remove(indexCardPosition);
+        } else {
+            Printer.typingEffect("\n---> Não há energia o suficiente para utilizar este golpe! Perdeu a vez\n", 30);
+            hero.setEnergy(0);
+        }
     }
 
     /**

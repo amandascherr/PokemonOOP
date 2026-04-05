@@ -48,7 +48,7 @@ public class UIHandler {
         Printer.typingEffect("======= PRESS ENTER TO PLAY =======\n", 30);
         scanner.nextLine();
         Printer.clearTerminal();
-        Printer.typingEffect(ascii[0], 5);
+        Printer.typingEffect(ascii[0], 2);
         Printer.typingEffect("=========== Bem-vindo ao POKÉMON Showdown ===========\n", 30);
     }
     
