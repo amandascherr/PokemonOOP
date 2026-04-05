@@ -28,8 +28,8 @@ public class App {
     DamageCard electroBall = new DamageCard("Esfera Elétrica", 2, 7);
     DamageCard quickAttack = new DamageCard("Ataque Rápido", 1, 3);
     ShieldCard protect = new ShieldCard("Proteger", 2, 6);
-    PoisonCard poison = new PoisonCard("Poison", 2, publisher);
-    ParalyzeCard paralyze = new ParalyzeCard("Paralyze", 2, publisher);
+    PoisonCard poison = new PoisonCard("Picada Venenosa", 2, publisher);
+    ParalyzeCard paralyze = new ParalyzeCard("Raio Paralisante", 2, publisher);
 
     // Instancia as entidades principais
     Hero myPokemon = new Hero("Pikachu", 80, 4);
