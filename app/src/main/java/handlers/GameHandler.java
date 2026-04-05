@@ -25,6 +25,41 @@ public class GameHandler {
         }
     }
 
+    public void battleFight(Hero myPokemon, ArrayList<Enemy> enemiesList, Publisher publisher){
+        int shiftCount = 0;
+    while (myPokemon.isAlive() && !isEveryEnemyDead(enemiesList)) {
+        shiftCount ++;
+        Printer.clearTerminal();
+        Printer.typingEffect("\n============ Turno #" + shiftCount + " ============", 30);
+      
+      // Turno do jogador
+      Printer.typingEffect("\n========= Vez de " + myPokemon.getName() + " =========\n", 30);
+      myPokemon.resetShift();
+      getNextHand(shiftCount, myPokemon);
+      playerShift(myPokemon, enemiesList);
+      // Fim do turno do jogador
+      publisher.sendNotification("EndPlayer");
+
+      isSomeoneDead(enemiesList);
+
+      if (isEveryEnemyDead(enemiesList)) {
+                uiHandler.victory(myPokemon, enemiesList);
+            }
+      
+      // Turno dos inimigos
+      for (int i = 0; i < enemiesList.size(); i++) {
+        Printer.typingEffect("\n======= Vez de " + enemiesList.get(i).getName() + " =======\n", 30);
+        enemiesList.get(i).resetShift();
+        enemyShift(myPokemon, enemiesList.get(i), publisher);
+      }
+
+      publisher.sendNotification("EndEnemy");
+      if (!myPokemon.isAlive()) {
+        uiHandler.defeat(myPokemon, enemiesList.get(0));
+      }
+    }
+    }
+
     // Gerencia a compra de cartas no início de um turno
     public void buyCards(Hero myPokemon){
       int input;

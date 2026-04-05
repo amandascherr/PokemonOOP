@@ -72,7 +72,7 @@ public class CardHandler {
      // Mostra a mão do jogador.
      public void printCurCards(){
         try {
-            String template = Files.readString(Paths.get("text/ui.txt"));
+            String template = Files.readString(Paths.get("../text/ui.txt"));
             String[][] boxes = new String[curCards.size()][];
 
             for (int i = 0; i < curCards.size(); i++) {

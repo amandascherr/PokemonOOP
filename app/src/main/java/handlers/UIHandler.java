@@ -1,7 +1,4 @@
 package handlers;
-import entities.Enemy;
-import entities.Entity;
-import entities.Hero;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -9,6 +6,10 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
+
+import entities.Enemy;
+import entities.Entity;
+import entities.Hero;
 import tools.Printer;
 import tools.SoundEffect;
 
@@ -18,7 +19,7 @@ public class UIHandler {
 
     public UIHandler() {
         try {
-            String content = Files.readString(Paths.get("text/ascii.txt"));
+            String content = Files.readString(Paths.get("../text/ascii.txt"));
             this.ascii = content.split("=======");
         } catch (Exception ex) {
             System.out.println("Não foi possível extrair as artes Ascii");
@@ -32,7 +33,7 @@ public class UIHandler {
         Printer.typingEffect("======= PRESS ENTER TO PLAY =======\n", 30);
         scanner.nextLine();
         Printer.clearTerminal();
-        Printer.typingEffect(ascii[0], 1);
+        Printer.typingEffect(ascii[0], 15);
         Printer.typingEffect("=========== Bem-vindo ao POKÉMON Showdown ===========\n", 30);
     }
     
@@ -62,7 +63,7 @@ public class UIHandler {
     private Map<String, String[]> loadSprites() {
         Map<String, String[]> sprites = new HashMap<>();
         try {
-            String content = Files.readString(Paths.get("text/sprites.txt"));
+            String content = Files.readString(Paths.get("../text/sprites.txt"));
             String[] arts = content.split("=====");
 
             for (String art : arts) {
