@@ -126,7 +126,7 @@ public class CardHandler {
 
             for (int i = 0; i < boxes[0].length; i++) {
                 for (int j = 0; j < boxes.length; j++) {
-                    System.out.print(boxes[j][i] + "   ");
+                    System.out.print(boxes[j][i] + "                  ");
                 }
                 System.out.println();
             }

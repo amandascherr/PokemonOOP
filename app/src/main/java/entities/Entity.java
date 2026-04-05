@@ -11,16 +11,20 @@ public abstract class Entity {
     protected int energy;
     protected int maxEnergy;
     protected ArrayList<Effect> effects;
+    protected String color;
+    
+    protected String reset = "\u001B[0m";
+    
+    protected String entityState;
     public boolean alive;
 
-    protected String entityState;
-
-    public Entity(String name, int life, int maxEnergy) {
+    public Entity(String name, int life, int maxEnergy, String color) {
         this.name = name;
         this.life = life;
         this.maxLife = life;
         this.maxEnergy = maxEnergy;
         this.alive = true;
+        this.color = color;
         effects = new ArrayList<Effect>();
         entityState = "normal";
     }
@@ -83,7 +87,7 @@ public abstract class Entity {
             }
         }
 
-        String preset = "♥︎: [ " + hpBar + "] (" + life + "/ " + maxLife + ")";
+        String preset = "♥︎: [ " + hpBar + "] (" + life + "/" + maxLife + ")";
         if (shield != 0) {
             preset = preset + " + " + shield + "🛡️";
         }
@@ -110,6 +114,10 @@ public abstract class Entity {
     // Getters
     public String getName() {
         return name;
+    }
+
+    public String getColoredName() {
+        return color + name + reset;
     }
 
     public int getLife(){

@@ -11,7 +11,6 @@ import handlers.GameHandler;
 import handlers.UIHandler;
 import observer.Publisher;
 
-
 public class App {
 
   public static void main(String[] args){
@@ -20,6 +19,8 @@ public class App {
     UIHandler uiHandler = new UIHandler();
     ArrayList<Enemy> enemiesList = new ArrayList<>();
     int input;
+    String red = "\u001B[31m";  
+    String blue = "\u001B[34m";
     
     Publisher publisher = new Publisher();
     
@@ -32,8 +33,8 @@ public class App {
     ParalyzeCard paralyze = new ParalyzeCard("Raio Paralisante", 2, publisher);
 
     // Instancia as entidades principais
-    Hero myPokemon = new Hero("Pikachu", 80, 4);
-    Enemy Charmander = new Enemy("Charmander", 20, 3, "Lança-Chamas");
+    Hero myPokemon = new Hero("Pikachu", 80, 4, blue);
+    Enemy Charmander = new Enemy("Charmander", 20, 3, "Lança-Chamas", red);
     enemiesList.add(Charmander);
     
     // Adiciona a quantidade adequada de cada carta ao deque
@@ -55,8 +56,8 @@ public class App {
     input = scanner.nextInt();
     scanner.nextLine();
     if (input == 2) {
-      Enemy Bulbasaur = new Enemy("Bulbasaur", 20, 3, "Vinhas");
-      Enemy Squirtle = new Enemy("Squirtle", 20, 3, "Jato d'água");
+      Enemy Bulbasaur = new Enemy("Bulbasaur", 20, 3, "Vinhas", red);
+      Enemy Squirtle = new Enemy("Squirtle", 20, 3, "Jato d'água", red);
       enemiesList.add(Bulbasaur);
       enemiesList.add(Squirtle);
     }

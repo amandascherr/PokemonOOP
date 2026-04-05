@@ -48,7 +48,7 @@ public class UIHandler {
         Printer.typingEffect("======= PRESS ENTER TO PLAY =======\n", 30);
         scanner.nextLine();
         Printer.clearTerminal();
-        Printer.typingEffect(ascii[0], 15);
+        Printer.typingEffect(ascii[0], 5);
         Printer.typingEffect("=========== Bem-vindo ao POKÉMON Showdown ===========\n", 30);
     }
     
@@ -64,12 +64,12 @@ public class UIHandler {
         SoundEffect.stopSound();
         SoundEffect.playSound("sounds/battle_trainer.wav");
         System.out.println("\n========= Batalha encontrada! =========");
-        Printer.typingEffect("========== " + myPokemon.getName() + " vs " + enemiesList.get(0).getName() + " ==========\n", 30);
+        Printer.typingEffect("========== " + myPokemon.getColoredName() + " vs " + enemiesList.get(0).getColoredName() + " ==========\n", 30);
 
         if (enemiesList.size() > 1) {
             Printer.typingEffect("========== Mais inimigos se aproximaram! ==========\n", 30);
             for (int i = 1; i < enemiesList.size(); i++) {
-                Printer.typingEffect("---> Mais um adversário! Cuidado com " + enemiesList.get(i).getName() + "\n", 30);
+                Printer.typingEffect("---> Mais um adversário! Cuidado com " + enemiesList.get(i).getColoredName() + "\n", 30);
             }
         } 
         
@@ -103,6 +103,7 @@ public class UIHandler {
             return sprites;
 
         } catch (Exception e) {
+            System.out.println("Não foi possível ler o arquivo.txt");
             e.printStackTrace();
         }
         return sprites;

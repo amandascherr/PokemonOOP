@@ -121,7 +121,7 @@ public class GameHandler {
         String names = "";
         String healthBars = "";
         for (int i = 0; i < alive.size(); i++) {
-            names = names + String.format("%-40s", alive.get(i).getName());
+            names = names + String.format("%-51s", alive.get(i).getColoredName());
             healthBars = healthBars + String.format("%-40s", alive.get(i).getHealthBar());
         }
 
