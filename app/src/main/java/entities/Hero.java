@@ -6,8 +6,8 @@ public class Hero extends Entity {
 
     private CardHandler cardHandler;
 
-    public Hero(String name, int life, int maxEnergy) {
-        super(name, life, maxEnergy);
+    public Hero(String name, int life, int maxEnergy, String color) {
+        super(name, life, maxEnergy, color);
         cardHandler = new CardHandler();
     }
 
@@ -16,7 +16,9 @@ public class Hero extends Entity {
     }
 
 
-    // Reinicia o turno 
+    /*
+        
+    */
     @Override
     public void resetShift(){
         super.resetShift();

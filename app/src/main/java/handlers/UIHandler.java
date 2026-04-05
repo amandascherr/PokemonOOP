@@ -13,10 +13,21 @@ import entities.Hero;
 import tools.Printer;
 import tools.SoundEffect;
 
+/**
+ * Classe responsável pelo conteúdo de saída no terminal
+ * 
+ * <p>É necessário instanciar a classe.</p>
+ * 
+ * @author Amanda Scherr
+ * @version 1.0
+ */
 public class UIHandler {
 
     private String[] ascii;
 
+    /**
+     * Construtor da classe
+     */
     public UIHandler() {
         try {
             String content = Files.readString(Paths.get("../text/ascii.txt"));
@@ -25,30 +36,40 @@ public class UIHandler {
             System.out.println("Não foi possível extrair as artes Ascii");
         }
     }
-    
-    // Roda a introdução do jogo
+
+    /**
+     * Roda a abertura do jogo
+     * 
+     * @param scanner Scanner para interatividade com o usuário
+     */ 
     public void playIntro(Scanner scanner) {
         Printer.clearTerminal();
         SoundEffect.playSound("sounds/opening_theme.wav");
         Printer.typingEffect("======= PRESS ENTER TO PLAY =======\n", 30);
         scanner.nextLine();
         Printer.clearTerminal();
-        Printer.typingEffect(ascii[0], 15);
+        Printer.typingEffect(ascii[0], 5);
         Printer.typingEffect("=========== Bem-vindo ao POKÉMON Showdown ===========\n", 30);
     }
     
-    // Anuncia uma batalha
+    /**
+     * Anuncia uma batalha entre Pokemon
+     * 
+     * @param myPokemon Pokémon do jogador
+     * @param enemiesList Lista de todos os inimigos da batalha
+     * @throws InterruptedException Por exceções na pausa do fluxo de execução
+     */     
     public void announceBattle(Entity myPokemon, ArrayList<Enemy> enemiesList) {
         Printer.clearTerminal();
         SoundEffect.stopSound();
         SoundEffect.playSound("sounds/battle_trainer.wav");
         System.out.println("\n========= Batalha encontrada! =========");
-        Printer.typingEffect("========== " + myPokemon.getName() + " vs " + enemiesList.get(0).getName() + " ==========\n", 30);
+        Printer.typingEffect("========== " + myPokemon.getColoredName() + " vs " + enemiesList.get(0).getColoredName() + " ==========\n", 30);
 
         if (enemiesList.size() > 1) {
             Printer.typingEffect("========== Mais inimigos se aproximaram! ==========\n", 30);
             for (int i = 1; i < enemiesList.size(); i++) {
-                Printer.typingEffect("---> Mais um adversário! Cuidado com " + enemiesList.get(i).getName() + "\n", 30);
+                Printer.typingEffect("---> Mais um adversário! Cuidado com " + enemiesList.get(i).getColoredName() + "\n", 30);
             }
         } 
         
@@ -59,7 +80,12 @@ public class UIHandler {
         }
     }
 
-    // Gera uma associação entre o nome da entidade e o seu avatar ascii
+    /**
+     * Gera uma associação entre o nome de uma entidade e sua arte ASCII
+     * 
+     * @throws InterruptedException Por exceções na obtenção dos sprites contidos no arquivo .txt
+     * @return HashMap de associação entre nomes de entidades e sprites ASCII
+     */
     private Map<String, String[]> loadSprites() {
         Map<String, String[]> sprites = new HashMap<>();
         try {
@@ -77,12 +103,18 @@ public class UIHandler {
             return sprites;
 
         } catch (Exception e) {
+            System.out.println("Não foi possível ler o arquivo.txt");
             e.printStackTrace();
         }
         return sprites;
     }
 
-    // Loga os status de todas as entidades vivas
+    /**
+     * Imprime, formatado no terminal, as artes ASCII de todas as entidades vivas
+     * 
+     * @param myPokemon Pokémon do jogador
+     * @param enemiesList Lista de todos os inimigos da batalha
+     */
     public void printEntities(Hero myPokemon, ArrayList<Enemy> enemiesList) {
         Map<String, String[]> sprites = loadSprites();
         ArrayList<String[]> livingSprites = new ArrayList<>();
@@ -104,10 +136,15 @@ public class UIHandler {
             }
             System.out.println();
         }
-
     }
 
-    // Roda a interface de vitória
+    /**
+     * Roda a cena de vitória do jogo
+     * 
+     * @param myPokemon Pokémon do jogador
+     * @param enemiesList Lista de todos os inimigos da batalha
+     * @throws InterruptedException Por exceções na pausa do fluxo de execução
+     */
     public void victory(Entity myPokemon, ArrayList<Enemy> enemiesList) {
         System.out.println("======= Adversários desmaiados! " + myPokemon.getName() + " venceu a batalha! =======");
         SoundEffect.stopSound();
@@ -121,7 +158,12 @@ public class UIHandler {
         System.exit(0);
     }
 
-    // Roda a interface de derrota
+    /**
+     * Roda a cena de derrota do jogo
+     * 
+     * @param myPokemon Pokémon do jogador
+     * @param enemiesList Lista de todos os inimigos da batalha
+     */
     public void defeat(Entity myPokemon, Entity enemy) {
         SoundEffect.stopSound();
         System.out.println("======= " + myPokemon.getName() + " desmaiou! " + enemy.getName() + " venceu a batalha! =======");

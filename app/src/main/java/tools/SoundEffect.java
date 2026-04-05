@@ -5,11 +5,24 @@ import java.io.File;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 
+/**
+ * Classe utilitária responsável por operações de áudio
+ * 
+ * <p>Todos os métodos são estáticos e podem ser utilizados sem instanciar a classe.</p>
+ * 
+ * @author Amanda Scherr
+ * @version 1.0
+ */
 public class SoundEffect {
 
     private static Clip clip;
 
-    // Toca um arquivo .wav
+    /**
+     * Toca um arquivo .wav
+     *
+     * @param path local do arquivo .wav a ser reproduzido
+     * @throws Exception caso não seja possível tocar o arquivo
+     */
     public static void playSound(String path){
         try {
             File file = new File("../" + path);
@@ -22,7 +35,9 @@ public class SoundEffect {
         }
     }
 
-    // Para um arquivo .wav
+    /**
+     * Para a reprodução do arquivo .wav tocado atualmente
+     */
     public static void stopSound(){
         clip.stop();
     }

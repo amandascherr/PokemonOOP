@@ -13,12 +13,19 @@ public abstract class Card {
         this.cost = cost;
     }
 
-    // Usa o efeito da carta
+    /*
+        Aplica a carta.
+        @param mypokemon é o herói, o player.
+        @param enemy é a entidade a receber o uso da carta
+    */
     public void use(Entity myPokemon, Entity enemy){
         myPokemon.setEnergy(myPokemon.getEnergy() - cost);
         printCardEffect(myPokemon, enemy);
     }
 
+    /*
+        Mostra na tela o uso da carta.
+    */
     protected abstract void printCardEffect(Entity myPokemon, Entity enemy);
 
     // Getters

@@ -13,7 +13,9 @@ public class ShieldCard extends Card {
         this.description = "Cria um Escudo";
     }
 
-    // Dá um escudo ao herói
+    /*
+        Adiciona um escudo ao usuário
+    */
     @Override
     public void use(Entity myPokemon, Entity enemy) {
         if (myPokemon.getEnergy() >= cost) {

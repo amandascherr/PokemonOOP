@@ -18,7 +18,13 @@ public class DamageCard extends Card {
         random = new Random();
     }
 
-    // Dá dano ao adversário
+    /*
+    
+        Causa dano ao adversário
+
+        @param myPokemno player que vai usar a carta
+        @param enemy Inimigo que receberá o dano
+    */
     @Override
     public void use(Entity myPokemon, Entity enemy) {
         if (myPokemon.getEnergy() >= cost) {
@@ -38,7 +44,7 @@ public class DamageCard extends Card {
         }
     }
 
-    // Imprime o efeito da carta
+    
     @Override
     protected void printCardEffect(Entity myPokemon, Entity target) {
         Printer.typingEffect("\n---> " + myPokemon.getName() + " usou " + name + " e deu " + finalDamage + " de dano em " + target.getName() + "!\n", 30);

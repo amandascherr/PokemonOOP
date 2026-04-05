@@ -15,6 +15,10 @@ public class PoisonCard extends Card {
       this.publisher = publisher;
     }
 
+    /*
+    
+      Aplica o efeito de veneno no adversário.
+    */
   @Override
   public void use(Entity myPokemon, Entity enemy){
     

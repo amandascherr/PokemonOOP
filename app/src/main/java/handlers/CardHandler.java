@@ -8,6 +8,14 @@ import cards.Card;
 import entities.Entity;
 import entities.Hero;
 
+/**
+ * Classe responsável por gerenciar o deck de cartas
+ * 
+ * <p>É necessário instanciar a classe.</p>
+ * 
+ * @author Matheus Oliveira
+ * @version 1.0
+ */
 public class CardHandler {
 
     ArrayList<Card> playerDeck = new ArrayList<Card>();
@@ -17,6 +25,11 @@ public class CardHandler {
     private final int HANDSMAXSIZE  = 4;
     UIHandler uiHandler = new UIHandler();
 
+    /**
+     * Compra uma carta do deck
+     * 
+     * @param indexCardPosition Índice da carta no baralho
+     */   
     public void buyCurCard(int indexCardPosition){
         curCards.add(playerDeck.get(indexCardPosition));
         playerDeck.remove(indexCardPosition);
@@ -25,6 +38,9 @@ public class CardHandler {
             discardToDeck();
     }
 
+    /**
+     * Descarta a mão atual do jogador para a pilha de descarte
+     */   
     public void discardCurCards(){
         for (int i = curCards.size() - 1; i >= 0; i--){
             discard.add(curCards.get(i));
@@ -32,13 +48,24 @@ public class CardHandler {
         }
     }
 
+    /**
+     * Usa uma carta, adicionando-a à pilha de descarte
+     * 
+     * @param hero Pokémon do jogador
+     * @param indexCardPosition Índice da carta no baralho
+     * @param enemy Alvo da carta
+     */   
     public void useCard(Hero hero, int indexCardPosition, Entity enemy){
         curCards.get(indexCardPosition).use(hero, enemy);
         discard.add(curCards.get(indexCardPosition));
         curCards.remove(indexCardPosition);
     }
 
-    // Mostra as cartas disponíveis para a compra
+    /**
+     * Imprime a lista de cartas disponíveis para a compra
+     * 
+     * @param cardsLeft Quantidade de cartas ainda disponíveis para a compra
+     */       
     public void printBuyList(int cardsLeft){
         System.out.printf("Escolha uma carta para a compra (%d restantes)\n", cardsLeft);
         for(int i = 0; i < playerDeck.size(); i++){
@@ -47,6 +74,9 @@ public class CardHandler {
         }
     }
 
+    /**
+     * Embaralha e adiciona a pilha de descarte ao deck
+     */       
     private void discardToDeck(){
         Collections.shuffle(discard);
         for(int i = discard.size() - 1; playerDeck.size() < DECKMAXSIZE && i >=0 ; i--){
@@ -55,12 +85,18 @@ public class CardHandler {
         }
     }
 
-      // Verifica se a mão atual está cheia
-      public Boolean isCurFull(){
+    /**
+     * Verifica se a mão atual está cheia
+     * 
+     * @return [False] se não; [True] se sim
+     */    
+    public Boolean isCurFull(){
         return curCards.size() == 4;
      }
 
-    // Embaralha o deck, para obter a mão inicial
+    /**
+     * Embaralha o deck para obter uma mão inicial aleatória
+     */    
     public void shuffleDeck() {
         Collections.shuffle(playerDeck);
         for (int i = 0; i < HANDSMAXSIZE; i++) {
@@ -69,8 +105,12 @@ public class CardHandler {
         }
     }
 
-     // Mostra a mão do jogador.
-     public void printCurCards(){
+    /**
+     * Imprime no terminal a mão do jogador
+     * 
+     * @throws Exception Caso não seja possível carregar a interface visual
+     */   
+    public void printCurCards(){
         try {
             String template = Files.readString(Paths.get("../text/ui.txt"));
             String[][] boxes = new String[curCards.size()][];
@@ -86,7 +126,7 @@ public class CardHandler {
 
             for (int i = 0; i < boxes[0].length; i++) {
                 for (int j = 0; j < boxes.length; j++) {
-                    System.out.print(boxes[j][i] + "   ");
+                    System.out.print(boxes[j][i] + "                  ");
                 }
                 System.out.println();
             }
@@ -96,9 +136,12 @@ public class CardHandler {
         }
     }
 
+    /**
+     * Adiciona uma carta ao deck
+     * 
+     * @param card Carta em questão
+     */   
     public void addCard(Card card){
         playerDeck.add(card);
     }
-
-  
 }

@@ -3,19 +3,31 @@ import entities.Enemy;
 import entities.Hero;
 import entities.Entity;
 
-import java.nio.file.Files;
-import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Map;
 import java.util.Scanner;
 import observer.Publisher;
 import tools.Printer;
 
+/**
+ * Classe responsável por gerenciar ações recorrentes na batalha
+ * 
+ * <p>É necessário instanciar a classe.</p>
+ * 
+ * @author Amanda Scherr
+ * @version 1.0
+ */
 public class GameHandler {
     Scanner scanner = new Scanner(System.in);
     UIHandler uiHandler = new UIHandler();
 
-    // Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, compra cartas
+    /**
+     * Monta a mão do jogador para a rodada
+     * 
+     * <p> Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, é solicitado que ele compre cartas<p>
+     * 
+     * @param shiftCount Número do turno atual
+     * @param myPokemon Pokémon do jogador
+     */     
     public void getNextHand(int shiftCount, Hero myPokemon) {
         if (shiftCount != 1) {
             buyCards(myPokemon);
@@ -25,9 +37,10 @@ public class GameHandler {
         }
     }
 
+
     public void battleFight(Hero myPokemon, ArrayList<Enemy> enemiesList, Publisher publisher){
         int shiftCount = 0;
-    while (myPokemon.isAlive() && !isEveryEnemyDead(enemiesList)) {
+        while (myPokemon.isAlive() && !isEveryEnemyDead(enemiesList)) {
         shiftCount ++;
         Printer.clearTerminal();
         Printer.typingEffect("\n============ Turno #" + shiftCount + " ============", 30);
@@ -60,7 +73,11 @@ public class GameHandler {
     }
     }
 
-    // Gerencia a compra de cartas no início de um turno
+    /**
+     * Gerencia a compra de cartas no início de um turno
+     * 
+     * @param myPokemon Pokémon do jogador
+     */     
     public void buyCards(Hero myPokemon){
       int input;
       int cardsLeft = 4;
@@ -74,14 +91,24 @@ public class GameHandler {
       }
     }
 
-    // Anuncia a intenção de movimento de cada inimigo
+    /**
+     * Anuncia no terminal a intenção de movimento de todos os inimigos
+     * 
+     * @param enemiesList Lista de todos os inimigos da batalha
+     */     
     private void enemiesIntentions(ArrayList<Enemy> enemiesList) {
         for (int i = 0; i < enemiesList.size(); i++) {
             enemiesList.get(i).decideNextMove();
         }
     }
 
-    // Loga os status de todas as entidades vivas
+    /**
+     * Loga os status de todas as entidades vivas
+     * 
+     * @param myPokemon Pokémon do jogador
+     * @param enemiesList Lista de todos os inimigos da batalha
+     * Usa o método {@link UIHandler#printEntities(Hero, ArrayList<Enemy>)} para imprimir os sprites
+     */     
     private void showEveryEntity(Hero myPokemon, ArrayList<Enemy> enemiesList) {
         uiHandler.printEntities(myPokemon, enemiesList); 
 
@@ -94,7 +121,7 @@ public class GameHandler {
         String names = "";
         String healthBars = "";
         for (int i = 0; i < alive.size(); i++) {
-            names = names + String.format("%-40s", alive.get(i).getName());
+            names = names + String.format("%-51s", alive.get(i).getColoredName());
             healthBars = healthBars + String.format("%-40s", alive.get(i).getHealthBar());
         }
 
@@ -102,6 +129,11 @@ public class GameHandler {
         System.out.println(healthBars);
     }
 
+    /**
+     * Verifica se algum inimigo está morto para removê-lo da lista de inimigos
+     * 
+     * @param enemiesList Lista de todos os inimigos da batalha
+     */     
     private void isSomeoneDead(ArrayList<Enemy> enemiesList) {
         ArrayList<Enemy> dead = new ArrayList<Enemy>();
         for (int i = 0; i < enemiesList.size(); i++) {
@@ -114,7 +146,12 @@ public class GameHandler {
         enemiesList.removeAll(dead);
     }
 
-    // Verifica se todo inimigo já está morto
+    /**
+     * Verifica se todos os inimigos estão mortos
+     * 
+     * @param enemiesList Lista de todos os inimigos da batalha
+     * @return [False] se algum inimigo estiver vivo; [True] se todos estiverem mortos
+     */     
     private boolean isEveryEnemyDead(ArrayList<Enemy> enemiesList) {
         for (int i = 0; i < enemiesList.size(); i++) {
             if (enemiesList.get(i).alive == true) {
@@ -126,7 +163,13 @@ public class GameHandler {
         return true;
     }
 
-    // Gerencia o turno do pokemon
+    /**
+     * Gerencia as escolhas do jogador em um turno
+     * 
+     * @param myPokemon Pokémon do jogador
+     * @param enemiesList Lista de todos os inimigos da batalha
+     * @return Retorna um char que representa a escolha do usuário
+     */   
     public char myChoice(Hero myPokemon, ArrayList<Enemy> enemiesList) {
         Printer.typingEffect("\n---> O que deseja fazer?\n", 20);
         Printer.typingEffect("\n---> Sua energia: " + myPokemon.getEnergy() + "\n", 20);
@@ -143,7 +186,12 @@ public class GameHandler {
         return input;
     }
 
-    // Permite que o jogador escolha que oponente atacar
+    /**
+     * Permite que o jogador escolha quem deseja atacar
+     * 
+     * @param enemiesList Lista de todos os inimigos da batalha
+     * @return Retorna um int que representa o alvo selecionado
+     */   
     private int chooseTarget(ArrayList<Enemy> enemiesList) {
         Printer.typingEffect("\n---> Em quem você deseja usar esse movimento?\n", 20);
         for (int i = 0; i < enemiesList.size(); i++) {
@@ -155,7 +203,12 @@ public class GameHandler {
         return target;
     }
 
-    // Permite que o jogador use cartas até que a sua energia acabe
+    /**
+     * Permite que o jogador faça jogadas até que sua energia acabe, ou decida encerrar o turno
+     * 
+     * @param myPokemon Pokémon do jogador
+     * @param enemiesList Lista de todos os inimigos da batalha
+     */   
     public void playerShift(Hero myPokemon, ArrayList<Enemy> enemiesList) {
         enemiesIntentions(enemiesList);
         while (myPokemon.getEnergy() > 0){
@@ -173,28 +226,34 @@ public class GameHandler {
         }
     }
 
-    // Gerencia o turno do inimigo
+    /**
+     * Realiza a ação previamente decidida de um inimigo
+     * 
+     * @param myPokemon Pokémon do jogador
+     * @param enemiesList Lista de todos os inimigos da batalha
+     * @param publisher Para publicar uma nova ação
+     * @throws InterruptedException Por exceções na pausa do fluxo de execução
+     */   
     public void enemyShift(Hero myPokemon, Enemy enemy, Publisher publisher) {
-      
-    if(!enemy.getState().equals( "Paralyzed")){
+        if(!enemy.getState().equals( "Paralyzed")){
+            if (enemy.decision == 3) {
+                enemy.addShield(6);
+                Printer.typingEffect("---> " + enemy.getName() + " usou Proteger e ganhou 6 de escudo!", 30); 
+                enemy.attack(myPokemon, "Ataque Rápido", 3);
+            } else if (enemy.decision == 2 || enemy.decision == 1){
+                Printer.typingEffect("---> " + enemy.getName() + " usou Poison e Envenenou o adversário!\n", 30); 
+                enemy.enemyPoisonPlayer(myPokemon, publisher);
+            }  
+            else {
+                enemy.attack(myPokemon, enemy.mainAttack, 8);
+            }
+        }
 
-      if (enemy.decision == 3) {
-        enemy.addShield(6);
-        Printer.typingEffect("---> " + enemy.getName() + " usou Proteger e ganhou 6 de escudo!", 30); 
-        enemy.attack(myPokemon, "Ataque Rápido", 3);
-      } else if (enemy.decision == 2 || enemy.decision == 1){
-        Printer.typingEffect("---> " + enemy.getName() + " usou Poison e Envenenou o adversário!\n", 30); 
-        enemy.enemyPoisonPlayer(myPokemon, publisher);
-      }  
-      else {
-        enemy.attack(myPokemon, enemy.mainAttack, 8);
-      }
-    }
-      try {
-        Thread.sleep(2000);
-      } catch (InterruptedException e) {
-          e.printStackTrace();
-      }
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
     }
 
 }

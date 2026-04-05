@@ -10,8 +10,8 @@ public class Enemy extends Entity{
     public int decision;
     public String mainAttack;
     
-    public Enemy(String name, int life, int maxEnergy, String mainAttack) {
-        super(name, life, maxEnergy);
+    public Enemy(String name, int life, int maxEnergy, String mainAttack, String color) {
+        super(name, life, maxEnergy, color);
         random = new Random();
         this.mainAttack = mainAttack;
     }
