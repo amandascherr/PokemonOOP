@@ -16,7 +16,9 @@ public class Hero extends Entity {
     }
 
 
-    // Reinicia o turno 
+    /*
+        
+    */
     @Override
     public void resetShift(){
         super.resetShift();

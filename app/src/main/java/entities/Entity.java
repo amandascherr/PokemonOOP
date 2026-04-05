@@ -58,6 +58,12 @@ public abstract class Entity {
         return false;
     }
     
+
+    /*
+        É chamado sempre que um efeito é aplicado na entidade.
+
+        @param effect é o efeito aplicado
+    */
     public boolean effectUsed(Effect effect){
         for (Effect e : effects) {
             if (e.getName().equals(effect.getName())){
@@ -73,10 +79,12 @@ public abstract class Entity {
         return false;
     }
 
-    // Retorna a barra de vida da entidade
+    /*
+        Gera uma barra de vida para cada entidade
+    */
     public String getHealthBar() {
-        float percentage = life / maxLife;
-        int stillFull = (int) (percentage * 20);
+        double percentage = (double)life / (double) maxLife;
+        int stillFull = (int) (percentage * 20.0);
         String hpBar = "";
 
         for (int i = 0; i < 20; i++) {
@@ -95,13 +103,17 @@ public abstract class Entity {
         return preset;
     }
 
-    // Atualiza os status para um novo turno
+    /*
+        Prepara a entidade para o começo do seu turno
+    */
     public void resetShift(){
         shield = 0;
         energy = maxEnergy;
     }
 
-    // Verifica se a entidade está viva
+    /*
+        Verifica se a entidade está viva    
+    */
     public boolean isAlive() {
         if (life > 0) 
         {

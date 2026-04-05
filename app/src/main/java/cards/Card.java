@@ -23,6 +23,9 @@ public abstract class Card {
         printCardEffect(myPokemon, enemy);
     }
 
+    /*
+        Mostra na tela o uso da carta.
+    */
     protected abstract void printCardEffect(Entity myPokemon, Entity enemy);
 
     // Getters

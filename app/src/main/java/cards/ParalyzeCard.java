@@ -14,7 +14,9 @@ public class ParalyzeCard extends Card {
       this.publisher = publisher;
     }
 
-
+  /*
+    Aplica o efeito paralizante no adversário
+  */
   @Override
   public void use(Entity myPokemon, Entity enemy){
     
