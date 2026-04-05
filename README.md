@@ -34,6 +34,9 @@ O combate se estenderá até que o herói ou todos os inimigos sejam derrotados.
     - Cartas de Paralisia [EFEITO]
         Raio Paralisante: O adversário paralizado não poderá jogar no seu próximo turno
 
+    - Carta de Confusão:
+        Canta confusante: O adversário irá atacar a si mesmo ou à algum aliado.
+
 #### Ações de Inimigos
 
 As ações de inimigos são decididas aleatoriamente, sendo que cada um decide seu movimento de forma independente, podendo escolher entre:
@@ -50,26 +53,27 @@ As ações de inimigos são decididas aleatoriamente, sendo que cada um decide s
 
 ### Instruções para a Compilação
 
-Para compilar este projeto, você precisará de um compilador de java 25 instalado.
+Para compilar este projeto, você precisará de um compilador de java 25 instalado e o gradlew.
 
-    Abra o terminal na pasta raiz do projeto.
+    Abra o terminal na pasta raiz do projeto (Pokemon-Showdown).
 
     Execute o comando de compilação:
 
-    javac -d bin $(find src -name "*.java")
+    ./gradlew build
 
 ### Instruções para a Execução
 
 Após a compilação, para rodar o programa, utilize o seguinte comando via terminal, ainda na pasta root do projeto:
 
-    java -cp bin App
+    ./gradlew run
 
 Siga as instruções que aparecerão no terminal para interagir com a aplicação.
 
 ### Requisitos Mínimos
 
     JDK 25
+    gradle
 
 ### Sistema Operacional
-
+    MacOS
     Linux

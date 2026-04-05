@@ -34,6 +34,9 @@ public class ConfusionCard extends Card {
 
   }  
   
+  /*
+    Mostra no terminal o efeito da carta usada.
+  */
     @Override
   protected void printCardEffect(Entity myPokemon, Entity target) {
     System.out.println(myPokemon.getName() + "  deixou confuso o " + target.getName());
