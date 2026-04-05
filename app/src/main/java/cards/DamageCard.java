@@ -27,7 +27,6 @@ public class DamageCard extends Card {
     */
     @Override
     public void use(Entity myPokemon, Entity enemy) {
-        if (myPokemon.getEnergy() >= cost) {
             double multiplier = 1 + random.nextDouble(0.6);
             finalDamage = (int) Math.round(baseDamage * multiplier);
             enemy.takeDamage(finalDamage);
@@ -38,10 +37,8 @@ public class DamageCard extends Card {
             }
 
             finalDamage = 0;
-        } else {
-            Printer.typingEffect("\n---> Não há energia o suficiente para utilizar este golpe! Perdeu a vez\n", 30);
-            myPokemon.setEnergy(0);
-        }
+       
+
     }
 
     

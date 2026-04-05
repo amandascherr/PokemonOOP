@@ -1,6 +1,7 @@
 package entities;
-import effects.Poison;
 import java.util.Random;
+
+import effects.Poison;
 import observer.Publisher;
 import tools.Printer;
 
@@ -17,11 +18,11 @@ public class Enemy extends Entity{
     }
 
     // Ataca o oponente
-    public void attack(Hero opponent, String move, int damage) {
+    public void attack(Entity opponent, String move, int damage) {
         double multiplier = 1 + random.nextDouble(0.6);
         int finalDamage = (int) Math.round(damage * multiplier);
         opponent.takeDamage(finalDamage);
-        Printer.typingEffect("\n---> " + name + " usou " + move + " e deu " + finalDamage + " de dano!\n", 40);
+        Printer.typingEffect("\n---> " + name + " usou " + move + " e deu " + finalDamage + " de dano em " + opponent.name + "\n", 40);
         if (multiplier == 1.5) {
             Printer.typingEffect("---> Dano crítico!\n", 30);
         }

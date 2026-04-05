@@ -29,6 +29,7 @@ public class PoisonCard extends Card {
     }
     super.use(myPokemon, enemy);
 
+
   }  
   
     @Override

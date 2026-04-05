@@ -19,15 +19,17 @@ public class ParalyzeCard extends Card {
   */
   @Override
   public void use(Entity myPokemon, Entity enemy){
-    
     paralyzeEffect = new Paralyze("Paralyze", "Foi paralizado e não pode atacar.", enemy, 1);
     boolean stacked = enemy.applyEffect(paralyzeEffect);
     if(stacked == false){
       publisher.subscribe(paralyzeEffect);
     }
     super.use(myPokemon, enemy);
+  
 
   }  
+
+
   
     @Override
   protected void printCardEffect(Entity myPokemon, Entity target) {
