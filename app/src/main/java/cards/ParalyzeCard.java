@@ -5,20 +5,23 @@ import entities.Entity;
 import observer.Publisher;
 
 /**
- * Classe filha de Card para implementar a paralisia
+ * Classe filha de Card para implementar o efeito de paralisia
  * 
  * @author Matheus Oliveira
  * @version 1.0
  */
 public class ParalyzeCard extends Card {
+
+  /** Efeito de paralisia */
   Paralyze paralyzeEffect;
+  /** Publicador de mensagens */
   private Publisher publisher;
 
   /**
    * Construtor da carta de paralisia
    * 
-   * @param name Nome da carta
-   * @param cost Custo da carta
+   * @param name Nome da carta de paralisia
+   * @param cost Custo da carta de paralisia
    * @param publisher Publicador de mensagens
    */   
   public ParalyzeCard(String name, int cost, Publisher publisher) {
@@ -44,7 +47,7 @@ public class ParalyzeCard extends Card {
   }  
   
   /**
-   * Imprime a mensagem do efeito
+   * Imprime o efeito da carta
    * 
    * @param myPokemon Pokémon do herói
    * @param target Inimigo alvo
@@ -53,6 +56,4 @@ public class ParalyzeCard extends Card {
   protected void printCardEffect(Entity myPokemon, Entity target) {
     System.out.println(myPokemon.getName() + " Paralizou o " + target.getName());
   }
-
-    
 }

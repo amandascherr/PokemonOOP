@@ -2,20 +2,35 @@ package cards;
 import entities.Entity;
 import tools.Printer;
 
+/**
+ * Classe filha de Card para implementar o escudo
+ * 
+ * @author Amanda Scherr
+ * @version 1.0
+ */
 public class ShieldCard extends Card {
 
     private int shieldBonus;
 
-    // Construtor da carta de escudo
+    /**
+     * Construtor da carta de escudo
+     * 
+     * @param name Nome da carta
+     * @param cost Custo da carta
+     * @param shieldBonus Bônus de escudo fornecido
+     */   
     public ShieldCard(String name, int cost, int shieldBonus) {
         super(name, cost);
         this.shieldBonus = shieldBonus;
         this.description = "Cria um Escudo";
     }
 
-    /*
-        Adiciona um escudo ao usuário
-    */
+    /**
+     * Usa a carta, atribuindo escudo ao herói
+     * 
+     * @param myPokemon Pokémon do herói
+     * @param enemy Inimigo alvo
+     */   
     @Override
     public void use(Entity myPokemon, Entity enemy) {
         if (myPokemon.getEnergy() >= cost) {
@@ -29,12 +44,20 @@ public class ShieldCard extends Card {
 
     }
 
-    // Getter
+    /**
+     * Obtém o bônus de escudo da entidade (Getter)
+     * @return Bônus de escudo da entidade
+     */   
     public int getShieldBonus(){
         return shieldBonus;
     }
 
-    // Imprime o efeito da carta
+    /**
+     * Imprime o efeito da carta
+     * 
+     * @param myPokemon Pokémon do herói
+     * @param target Inimigo alvo
+     */   
     @Override
     protected void printCardEffect(Entity myPokemon, Entity target) {
         Printer.typingEffect("\n---> " + myPokemon.getName() + " ativou Proteger e ganhou " + shieldBonus + " pontos de escudo!\n", 30);

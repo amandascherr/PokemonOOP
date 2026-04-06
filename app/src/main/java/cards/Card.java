@@ -9,8 +9,11 @@ import entities.Entity;
  */
 public abstract class Card {
 
+    /** Nome da carta */
     protected String name;
+    /** Descrição do efeito da carta */
     protected String description;
+    /** Custo para usar a carta */
     protected int cost;
 
     /**
@@ -38,24 +41,39 @@ public abstract class Card {
      * Imprime a mensagem do efeito
      * 
      * @param myPokemon Pokémon do herói
-     * @param target Inimigo alvo
+     * @param enemy Inimigo alvo
      */   
     protected abstract void printCardEffect(Entity myPokemon, Entity enemy);
 
-    // Getters
+    /**
+     * Obtém o custo de uma carta (Getter)
+     * @return Custo da carta
+     */   
     public int getCost() {
         return cost;
     }
     
+    /**
+     * Obtém a descrição de uma carta (Getter)
+     * @return Descrição da carta
+     */   
     public String getDescription() {
         return description;
     }
 
+    /**
+     * Obtém o nome de uma carta (Getter)
+     * @return Nome da carta
+     */   
     public String getName() {
         return name;
     }
 
-    // Setters
+
+    /**
+     * Define o nome de uma carta (Setter)
+     * @param name Nome da carta
+     */   
     public void setName(String name) {
         this.name = name;
     }

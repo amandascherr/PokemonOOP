@@ -3,14 +3,33 @@ package effects;
 import entities.Entity;
 import observer.Subscriber;
 
+/**
+ * Classe abstrata para unificar métodos comuns entre efeitos, extende de Subscriber
+ * 
+ * @author Matheus Oliveira
+ * @version 1.0
+ */
 public abstract class Effect extends Subscriber {
 
+    /** Nome do efeito */
     private String name;
+    /** Descrição do efeito */
     protected String description;
+    /** Entidade possuidora do efeito */
     protected Entity owner;
+    /** Número de acúmulos do efeito */
     private int stacks;
+    /** Máximo de acúmulos do efeito */
     private int maxStacks;
 
+    /**
+     * Construtor do efeito
+     * 
+     * @param name Nome do efeito
+     * @param description Descrição do efeito
+     * @param owner Entidade possuidora do efeito
+     * @param stacks Número de acúmulos do efeito
+     */   
     public Effect(String name, String description, Entity owner, int stacks) {
         this.name = name;
         this.description = description;
@@ -23,11 +42,7 @@ public abstract class Effect extends Subscriber {
         String model = "%s, %d";
         return String.format(model, name, stacks);
     }
-
-    public int getStacks(){
-        return stacks;
-    }
-
+    
     public  boolean  beNotified(String state){
         boolean zeroStacks = owner.effectUsed(this);
         return zeroStacks;
@@ -38,6 +53,18 @@ public abstract class Effect extends Subscriber {
         if (stacks > maxStacks) stacks = maxStacks;
     }
 
+    /**
+     * Obtém o número de acúmulos do efeito (Getter)
+     * @return Número de acúmulos do efeito
+     */   
+    public int getStacks(){
+        return stacks;
+    }
+
+    /**
+     * Obtém o nome do efeito (Getter)
+     * @return Nome do efeito
+     */   
     public String getName(){
         return name;
     }

@@ -15,6 +15,7 @@ import javax.sound.sampled.Clip;
  */
 public class SoundEffect {
 
+    /** Recebe uma faixa de som */
     private static Clip clip;
 
     /**
