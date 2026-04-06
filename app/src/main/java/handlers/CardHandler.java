@@ -113,8 +113,6 @@ public class CardHandler {
 
     /**
      * Imprime no terminal a mão do jogador
-     * 
-     * @throws Exception Caso não seja possível carregar a interface visual
      */   
     public void printCurCards(){
         try {

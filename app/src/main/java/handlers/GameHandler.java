@@ -240,7 +240,6 @@ public class GameHandler {
      * @param myPokemon Pokémon do jogador
      * @param enemiesList Lista de todos os inimigos da batalha
      * @param publisher Para publicar uma nova ação
-     * @throws InterruptedException Por exceções na pausa do fluxo de execução
      */   
     public void enemyShift(Hero myPokemon, Enemy enemy, Publisher publisher, ArrayList<Enemy> enemyList) {
         if(enemy.getState().equals( "normal")){

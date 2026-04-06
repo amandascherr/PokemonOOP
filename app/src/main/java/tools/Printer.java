@@ -14,7 +14,6 @@ public class Printer {
      * Interrompe o fluxo de execução por dado período
      *
      * @param time tempo de pausa em milissegundos
-     * @throws InterruptedException Por exceções na pausa do fluxo de execução
      */
     public static void sleep(int time){
         try {

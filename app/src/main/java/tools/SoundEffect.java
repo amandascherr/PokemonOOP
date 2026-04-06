@@ -21,7 +21,6 @@ public class SoundEffect {
      * Toca um arquivo .wav
      *
      * @param path local do arquivo .wav a ser reproduzido
-     * @throws Exception caso não seja possível tocar o arquivo
      */
     public static void playSound(String path){
         try {
