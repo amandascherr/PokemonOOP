@@ -95,7 +95,7 @@ public abstract class Entity {
             }
         }
 
-        String preset = "♥︎: [ " + hpBar + "] (" + life + "/" + maxLife + ")";
+        String preset = "♥︎ [ " + hpBar + "] (" + life + "/" + maxLife + ")";
         if (shield != 0) {
             preset = preset + " + " + shield + "🛡️";
         }

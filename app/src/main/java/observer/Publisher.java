@@ -9,6 +9,7 @@ public class Publisher {
         subscribers = new ArrayList<>();
         removingSubscribers = new ArrayList<>();
     }
+    
     /*
         Adiciona subscribers ao Publisher
         @param subscriber -> Evento a ocorrer

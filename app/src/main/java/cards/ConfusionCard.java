@@ -15,7 +15,7 @@ public class ConfusionCard extends Card {
 
   public ConfusionCard(String name, int cost, Publisher publisher) {
       super(name, cost);
-      description = "Faz o alvo atacar a si mesmo ou algum aliado.";
+      description = "Confunde tudo!";
       this.publisher = publisher;
     }
 
@@ -37,9 +37,9 @@ public class ConfusionCard extends Card {
   /*
     Mostra no terminal o efeito da carta usada.
   */
-    @Override
+  @Override
   protected void printCardEffect(Entity myPokemon, Entity target) {
-    System.out.println(myPokemon.getName() + "  deixou confuso o " + target.getName());
+    System.out.println(myPokemon.getName() + " confundiu " + target.getName() + "!");
   }
   
 }
