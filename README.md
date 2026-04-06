@@ -20,22 +20,22 @@ O combate se estenderá até que o herói ou todos os inimigos sejam derrotados.
 
 ##### Cartas
 
-    - Cartas de Dano
+- Cartas de Dano
         Choque do Trovão: Causa 10 + um multiplicador de até 1.5x ao inimigo de dano
         Esfera Elétrica: Causa 7 + um multiplicador de até 1.5x ao inimigo de dano
         Ataque Rápido: Causa 3 + um multiplicador de até 1.5x ao inimigo de dano
 
-    - Cartas de Escudo
+- Cartas de Escudo
         Proteger: Concebe 6 de escudo ao herói
 
-    - Cartas de Veneno [EFEITO]
+- Cartas de Veneno [EFEITO]
         Picada Venenosa: O adversário sofrerá 4 de dano ao fim de cada turno pelos próximos 3 turnos.
 
-    - Cartas de Paralisia [EFEITO]
+- Cartas de Paralisia [EFEITO]
         Raio Paralisante: O adversário paralizado não poderá jogar no seu próximo turno
 
-    - Carta de Confusão:
-        Canta confusante: O adversário irá atacar a si mesmo ou à algum aliado.
+- Cartas de Confusão [EFEITO]
+        Raio Confuso: O adversário se confunde, atacando a si mesmo ou à algum aliado em vez do herói
 
 #### Ações de Inimigos
 
@@ -72,8 +72,8 @@ Siga as instruções que aparecerão no terminal para interagir com a aplicaçã
 ### Requisitos Mínimos
 
     JDK 25
-    gradle
+    Gradle 9.4.1
 
 ### Sistema Operacional
-    MacOS
     Linux
+    MacOS

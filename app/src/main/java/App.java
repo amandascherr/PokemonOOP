@@ -32,7 +32,7 @@ public class App {
     ShieldCard protect = new ShieldCard("Proteger", 2, 6);
     PoisonCard poison = new PoisonCard("Picada Venenosa", 2, publisher);
     ParalyzeCard paralyze = new ParalyzeCard("Raio Paralisante", 2, publisher);
-    ConfusionCard confusion = new ConfusionCard("Carta confusante", 2, publisher);
+    ConfusionCard confusion = new ConfusionCard("Raio Confuso", 2, publisher);
 
     // Instancia as entidades principais
     Hero myPokemon = new Hero("Pikachu", 80, 4, blue);

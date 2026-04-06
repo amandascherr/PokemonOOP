@@ -39,6 +39,13 @@ public class GameHandler {
     }
 
 
+    /**
+     * Gerencia uma batalha, fazendo um loop de turnos
+     * 
+     * @param myPokemon Pokémon do jogador
+     * @param enemiesList Lista de todos os inimigos da batalha
+     * @param publisher Publica eventos, parte do padrão observer
+     */     
     public void battleFight(Hero myPokemon, ArrayList<Enemy> enemiesList, Publisher publisher){
         int shiftCount = 0;
         while (myPokemon.isAlive() && !isEveryEnemyDead(enemiesList)) {
