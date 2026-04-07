@@ -19,12 +19,22 @@ import tools.Printer;
  */
 public class CardHandler {
 
+    /** Deck do jogador */
     ArrayList<Card> playerDeck = new ArrayList<Card>();
+    /** Pilha de descarte */
     ArrayList<Card> discard = new ArrayList<Card>();
+    /** Cartas atuais do jogador */
     ArrayList<Card> curCards = new ArrayList<Card>();
+    /** Tamanho máximo, em cartas, do deck */
     private final int DECKMAXSIZE = 9;
+    /** Tamanho máximo, em cartas, da mão do jogador */
     private final int HANDSMAXSIZE  = 4;
-    UIHandler uiHandler = new UIHandler();
+
+    /**
+     * Construtor padrão da classe CardHandler
+     */
+    public CardHandler() {
+    }
 
     /**
      * Compra uma carta do deck
