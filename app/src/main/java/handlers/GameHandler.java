@@ -114,13 +114,39 @@ public class GameHandler {
 
         String names = "";
         String healthBars = "";
+        int maxEffectSize = 0;
         for (int i = 0; i < alive.size(); i++) {
             names = names + String.format("%-51s", alive.get(i).getColoredName());
             healthBars = healthBars + String.format("%-40s", alive.get(i).getHealthBar());
+            if (alive.get(i).getNumOfEffects() > maxEffectSize){
+                maxEffectSize = alive.get(i).getNumOfEffects();
+            }
         }
 
         System.out.println(names);
         System.out.println(healthBars);
+        String curLine = "";
+        int j = 0;
+        System.out.println(maxEffectSize);
+        while (j < maxEffectSize){
+            for (int i = 0; i < alive.size(); i++){
+                String effectName = " ";
+                if(alive.get(i).getNumOfEffects() > j){
+                    ArrayList<String> namesEffect = alive.get(i).getEffectsName();
+                    effectName = namesEffect.get(j);
+
+                }
+                curLine += String.format("%-40s", effectName);
+
+            }
+            System.out.println(curLine);
+            j += 1;
+            curLine = "";
+        }
+
+
+        
+
     }
 
     /**

@@ -256,4 +256,23 @@ public abstract class Entity {
         this.entityState = entityState;
     }
 
+    /**
+     * Retorna uma ArrayList com o nome dos efeitos na entidade.
+     * @return o  Nome dos Efeitos.
+     */
+    public ArrayList<String> getEffectsName(){
+        ArrayList<String> copy = new ArrayList<String>();
+        for (int i = 0; i < effects.size(); i++){
+            copy.add(effects.get(i).getName());
+        }
+        return copy;
+    }
+    /**
+     * Retorna o tamanho da lista de effects.
+     * @return O numero de efeitos.
+     */
+    public int getNumOfEffects(){
+        return effects.size();
+    }
+
 }
