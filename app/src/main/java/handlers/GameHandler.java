@@ -18,13 +18,22 @@ import tools.Printer;
  * @version 1.0
  */
 public class GameHandler {
+
+    /** Passível de escanear uma entrada do usuário */
     Scanner scanner = new Scanner(System.in);
+    /** Objeto capaz de gerenciar saídas no terminal */
     UIHandler uiHandler = new UIHandler();
+
+    /**
+     * Construtor padrão da classe GameHandler
+     */
+    public GameHandler() {
+    }
 
     /**
      * Monta a mão do jogador para a rodada
      * 
-     * <p> Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, é solicitado que ele compre cartas<p>
+     * <p> Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, é solicitado que ele compre cartas</p>
      * 
      * @param shiftCount Número do turno atual
      * @param myPokemon Pokémon do jogador

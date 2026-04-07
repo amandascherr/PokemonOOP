@@ -37,22 +37,37 @@ public abstract class Effect extends Subscriber {
         this.maxStacks = stacks;
         this.stacks = maxStacks;
     }
-
-    public String getString() {
-        String model = "%s, %d";
-        return String.format(model, name, stacks);
-    }
     
-    public  boolean  beNotified(String state){
+    /**
+     * É notificado sobre um estado
+     * 
+     * @param state Evento que disparou a mensagem
+     * @return zeroStacks, que é True se o efeito já estiver sem acúmulos, e False se não
+     */  
+    public boolean beNotified(String state){
         boolean zeroStacks = owner.effectUsed(this);
         return zeroStacks;
     }
 
+
+    /**
+     * Adiciona acúmulos de um efeito
+     * @param num Quantidade de acúmulos a ser adicionada
+     */  
     public void addStacks(int num){
         stacks += num;
         if (stacks > maxStacks) stacks = maxStacks;
     }
 
+    /**
+     * Obtém o nome do efeito e a quantidade de acúmulos (Getter)
+     * @return Nome do efeito, junto à quantidade de acúmulos
+     */  
+    public String getString() {
+        String model = "%s, %d";
+        return String.format(model, name, stacks);
+    }
+    
     /**
      * Obtém o número de acúmulos do efeito (Getter)
      * @return Número de acúmulos do efeito

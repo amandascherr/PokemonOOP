@@ -19,6 +19,12 @@ public class SoundEffect {
     private static Clip clip;
 
     /**
+     * Construtor padrão da classe SoundEffect
+     */
+    public SoundEffect() {
+    }
+
+    /**
      * Toca um arquivo .wav
      *
      * @param path local do arquivo .wav a ser reproduzido

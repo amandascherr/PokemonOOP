@@ -19,6 +19,12 @@ import observer.Publisher;
  */
 public class App {
 
+  /**
+   * Construtor padrão da classe App
+   */
+  public App() {
+  }
+
     /**
    * Executa o projeto
    *

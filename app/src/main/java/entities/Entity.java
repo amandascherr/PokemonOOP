@@ -79,6 +79,7 @@ public abstract class Entity {
      * Aplica um efeito à entidade
      * 
      * @param effect Efeito a ser aplicado à entidade
+     * @return False, se a entidade ainda não tem o efeito a ser aplicado; True, se já tiver o efeito
      */   
     public boolean applyEffect(Effect effect) {
         for (Effect e : effects) {
@@ -96,6 +97,7 @@ public abstract class Entity {
      * Contabiliza que um acúmulo do efeito foi utilizado na entidade
      * 
      * @param effect Efeito aplicado
+     * @return False, se a entidade ainda não tem o efeito sendo usado; True, se já tiver o efeito 
      */   
     public boolean effectUsed(Effect effect){
         for (Effect e : effects) {

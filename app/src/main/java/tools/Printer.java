@@ -11,6 +11,12 @@ package tools;
 public class Printer {
 
     /**
+     * Construtor padrão da classe Printer
+     */
+    public Printer() {
+    }
+
+    /**
      * Interrompe o fluxo de execução por dado período
      *
      * @param time tempo de pausa em milissegundos

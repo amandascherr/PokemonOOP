@@ -28,7 +28,13 @@ public class Poison extends Effect {
         this.poisonDamage = poisonDamage;
     }
 
-    public boolean  beNotified(String state){
+    /**
+     * Permite que a classe reaja a um evento
+     * 
+     * @param state Evento ocorrido
+     * @return Chamada da função super correspondente
+     */   
+    public boolean beNotified(String state){
         System.out.println("----------");
         Printer.typingEffect(description + " em: " + owner.getName() + "\n", 30);
         System.out.println("----------");

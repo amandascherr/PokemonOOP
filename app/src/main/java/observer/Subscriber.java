@@ -17,6 +17,7 @@ public abstract class Subscriber {
      * Método para receber o evento do publisher sempre que chamado
      * 
      * @param state Evento a ser notificado
+     * @return True se os acúmulos do efeito acabaram, e False se não
      */
     public abstract boolean beNotified(String state);
 }
