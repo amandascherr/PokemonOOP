@@ -12,8 +12,24 @@ import handlers.GameHandler;
 import handlers.UIHandler;
 import observer.Publisher;
 
+/**
+ * Classe principal para a execução do projeto
+ * 
+ * @version 4.0
+ */
 public class App {
 
+  /**
+   * Construtor padrão da classe App
+   */
+  public App() {
+  }
+
+    /**
+   * Executa o projeto
+   *
+   * @param args Argumentos da execução
+   */
   public static void main(String[] args){
     Scanner scanner = new Scanner(System.in);
     GameHandler gameHandler = new GameHandler();

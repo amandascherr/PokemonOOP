@@ -69,6 +69,14 @@ Após a compilação, para rodar o programa, utilize o seguinte comando via term
 
 Siga as instruções que aparecerão no terminal para interagir com a aplicação.
 
+### Documentação
+
+Para obter a documentação completa do código no formato javadoc, basta rodar o seguinte comando na pasta root do projeto:
+
+    ./gradlew javadoc
+
+Agora, basta verificar abrindo app/build/docs/javadoc/index.html
+
 ### Requisitos Mínimos
 
     JDK 25

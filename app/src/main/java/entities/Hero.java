@@ -1,31 +1,57 @@
 package entities;
 import handlers.CardHandler;
 
+/**
+ * Classe responsável por representar um herói, filha de Entidade
+ * 
+ * <p>É necessário instanciar a classe.</p>
+ * 
+ * @author Amanda Scherr
+ * @version 1.0
+ */
 public class Hero extends Entity {
     
-
+    /** Gerenciador de deck */
     private CardHandler cardHandler;
 
+    /**
+     * Construtor do herói
+     * 
+     * @param name Nome do herói
+     * @param life Vida inicial do herói
+     * @param maxEnergy Energia máxima do herói
+     * @param color Cor no nome do herói
+     */   
     public Hero(String name, int life, int maxEnergy, String color) {
         super(name, life, maxEnergy, color);
         cardHandler = new CardHandler();
     }
 
+    /**
+     * Permite que o jogador use uma carta
+     * 
+     * @param indexCardPosition Índice da carta selecionada
+     * @param enemy Inimigo alvo
+     */   
     public void use(int indexCardPosition, Entity enemy){
         cardHandler.useCard(this, indexCardPosition, enemy);
     }
 
 
 
-    /*
-        
-    */
+    /**
+     * Reinicia os status do herói antes de um turno
+     */   
     @Override
     public void resetShift(){
         super.resetShift();
         cardHandler.discardCurCards();
     }
 
+    /**
+     * Obtém o gerenciador de cartas (Getter)
+     * @return Gerenciador de cartas
+     */   
     public CardHandler getCardHandler()
     {
         return cardHandler;

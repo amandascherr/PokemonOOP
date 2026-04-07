@@ -18,13 +18,22 @@ import tools.Printer;
  * @version 1.0
  */
 public class GameHandler {
+
+    /** Passível de escanear uma entrada do usuário */
     Scanner scanner = new Scanner(System.in);
+    /** Objeto capaz de gerenciar saídas no terminal */
     UIHandler uiHandler = new UIHandler();
+
+    /**
+     * Construtor padrão da classe GameHandler
+     */
+    public GameHandler() {
+    }
 
     /**
      * Monta a mão do jogador para a rodada
      * 
-     * <p> Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, é solicitado que ele compre cartas<p>
+     * <p> Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, é solicitado que ele compre cartas</p>
      * 
      * @param shiftCount Número do turno atual
      * @param myPokemon Pokémon do jogador
@@ -238,11 +247,11 @@ public class GameHandler {
      * Realiza a ação previamente decidida de um inimigo
      * 
      * @param myPokemon Pokémon do jogador
-     * @param enemiesList Lista de todos os inimigos da batalha
+     * @param enemy Inimigo que que joga no turno em questão
      * @param publisher Para publicar uma nova ação
-     * @throws InterruptedException Por exceções na pausa do fluxo de execução
+     * @param enemiesList Lista de todos os inimigos da batalha
      */   
-    public void enemyShift(Hero myPokemon, Enemy enemy, Publisher publisher, ArrayList<Enemy> enemyList) {
+    public void enemyShift(Hero myPokemon, Enemy enemy, Publisher publisher, ArrayList<Enemy> enemiesList) {
         if(enemy.getState().equals( "normal")){
             if (enemy.decision == 3) {
                 enemy.addShield(6);
@@ -257,7 +266,7 @@ public class GameHandler {
             }
         } else if (enemy.getState().equals("confused")){
             Random rand = new Random();
-            enemy.attack(enemyList.get(rand.nextInt(enemyList.size())), enemy.mainAttack, 5);
+            enemy.attack(enemiesList.get(rand.nextInt(enemiesList.size())), enemy.mainAttack, 5);
         }
 
         try {

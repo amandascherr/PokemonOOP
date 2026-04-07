@@ -57,7 +57,6 @@ public class UIHandler {
      * 
      * @param myPokemon Pokémon do jogador
      * @param enemiesList Lista de todos os inimigos da batalha
-     * @throws InterruptedException Por exceções na pausa do fluxo de execução
      */     
     public void announceBattle(Entity myPokemon, ArrayList<Enemy> enemiesList) {
         Printer.clearTerminal();
@@ -83,7 +82,6 @@ public class UIHandler {
     /**
      * Gera uma associação entre o nome de uma entidade e sua arte ASCII
      * 
-     * @throws InterruptedException Por exceções na obtenção dos sprites contidos no arquivo .txt
      * @return HashMap de associação entre nomes de entidades e sprites ASCII
      */
     private Map<String, String[]> loadSprites() {
@@ -143,7 +141,6 @@ public class UIHandler {
      * 
      * @param myPokemon Pokémon do jogador
      * @param enemiesList Lista de todos os inimigos da batalha
-     * @throws InterruptedException Por exceções na pausa do fluxo de execução
      */
     public void victory(Entity myPokemon, ArrayList<Enemy> enemiesList) {
         System.out.println("======= Adversários desmaiados! " + myPokemon.getName() + " venceu a batalha! =======");
@@ -162,7 +159,7 @@ public class UIHandler {
      * Roda a cena de derrota do jogo
      * 
      * @param myPokemon Pokémon do jogador
-     * @param enemiesList Lista de todos os inimigos da batalha
+     * @param enemy Inimigo principal da batalha
      */
     public void defeat(Entity myPokemon, Entity enemy) {
         SoundEffect.stopSound();

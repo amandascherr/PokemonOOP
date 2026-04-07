@@ -4,24 +4,38 @@ import effects.Confusion;
 import entities.Entity;
 import observer.Publisher;
 
+/**
+ * Classe filha de Card para implementar o efeito de confusão
+ * 
+ * @author Matheus Oliveira
+ * @version 1.0
+ */
 public class ConfusionCard extends Card {
 
-  public ConfusionCard(String name, int cost) {
-      super(name, cost);
-    }
-
+  /** Efeito de confusão */
   Confusion confusionEffect;
+  /** Publicador de mensagens */
   private Publisher publisher;
 
+  /**
+   * Construtor da carta de confusão
+   * 
+   * @param name Nome da carta de confusão
+   * @param cost Custo da carta de confusão
+   * @param publisher Publicador de mensagens
+   */   
   public ConfusionCard(String name, int cost, Publisher publisher) {
       super(name, cost);
       description = "Confunde tudo!";
       this.publisher = publisher;
     }
 
-  /*
-    Aplica o efeito paralizante no adversário
-  */
+  /**
+   * Aplica o efeito de confusão no adversário
+   * 
+   * @param myPokemon Pokémon do herói
+   * @param enemy Inimigo alvo
+   */   
   @Override
   public void use(Entity myPokemon, Entity enemy){
   
@@ -31,15 +45,16 @@ public class ConfusionCard extends Card {
       publisher.subscribe(confusionEffect);
     }
     super.use(myPokemon, enemy);
-
   }  
   
-  /*
-    Mostra no terminal o efeito da carta usada.
-  */
+  /**
+   * Imprime o efeito da carta
+   * 
+   * @param myPokemon Pokémon do herói
+   * @param target Inimigo alvo
+   */   
   @Override
   protected void printCardEffect(Entity myPokemon, Entity target) {
     System.out.println(myPokemon.getName() + " confundiu " + target.getName() + "!");
   }
-  
 }
