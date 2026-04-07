@@ -45,6 +45,8 @@ public class App {
     DamageCard thunderbolt = new DamageCard("Choque do Trovão", 3, 10);
     DamageCard electroBall = new DamageCard("Esfera Elétrica", 2, 7);
     DamageCard quickAttack = new DamageCard("Ataque Rápido", 1, 3);
+    // DamageCard tackle = new DamageCard("Investida", 2, 5);
+    // DamageCard tackle = new DamageCard("Investida", 2, 5);
     ShieldCard protect = new ShieldCard("Proteger", 2, 6);
     PoisonCard poison = new PoisonCard("Picada Venenosa", 2, publisher);
     ParalyzeCard paralyze = new ParalyzeCard("Raio Paralisante", 2, publisher);

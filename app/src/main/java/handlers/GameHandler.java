@@ -33,20 +33,14 @@ public class GameHandler {
     /**
      * Monta a mão do jogador para a rodada
      * 
-     * <p> Se este for o primeiro turno, o jogador recebe cartas aleatórias; Se não, é solicitado que ele compre cartas</p>
-     * 
-     * @param shiftCount Número do turno atual
      * @param myPokemon Pokémon do jogador
      */     
-    public void getNextHand(int shiftCount, Hero myPokemon) {
-        if (shiftCount != 1) {
-            buyCards(myPokemon);
-            Printer.clearTerminal();
-        } else {
-            myPokemon.getCardHandler().shuffleDeck();
+    public void getNextHand(Hero myPokemon) {
+        myPokemon.getCardHandler().shuffleDeck();
+        for (int i = 0; i < 4; i++) {
+            myPokemon.getCardHandler().buyCurCard();
         }
     }
-
 
     /**
      * Gerencia uma batalha, fazendo um loop de turnos
@@ -62,50 +56,33 @@ public class GameHandler {
         Printer.clearTerminal();
         Printer.typingEffect("\n============ Turno #" + shiftCount + " ============", 30);
       
-      // Turno do jogador
-      Printer.typingEffect("\n========= Vez de " + myPokemon.getName() + " =========\n", 30);
-      myPokemon.resetShift();
-      getNextHand(shiftCount, myPokemon);
-      playerShift(myPokemon, enemiesList);
-      // Fim do turno do jogador
-      publisher.sendNotification("EndPlayer");
+        // Turno do jogador
+        Printer.typingEffect("\n========= Vez de " + myPokemon.getName() + " =========\n", 30);
+        myPokemon.resetShift();
+        getNextHand(myPokemon);
+        Printer.typingEffect("\n========= O deck foi embaralhado! Pegando as 4 primeiras cartas... =========\n", 30);
+        playerShift(myPokemon, enemiesList);
+        // Fim do turno do jogador
+        publisher.sendNotification("EndPlayer");
 
-      isSomeoneDead(enemiesList);
+        isSomeoneDead(enemiesList);
 
-      if (isEveryEnemyDead(enemiesList)) {
-                uiHandler.victory(myPokemon, enemiesList);
-            }
-      
-      // Turno dos inimigos
-      for (int i = 0; i < enemiesList.size(); i++) {
-        Printer.typingEffect("\n======= Vez de " + enemiesList.get(i).getName() + " =======\n", 30);
-        enemiesList.get(i).resetShift();
-        enemyShift(myPokemon, enemiesList.get(i), publisher, enemiesList);
-      }
+        if (isEveryEnemyDead(enemiesList)) {
+                    uiHandler.victory(myPokemon, enemiesList);
+                }
+        
+        // Turno dos inimigos
+        for (int i = 0; i < enemiesList.size(); i++) {
+            Printer.typingEffect("\n======= Vez de " + enemiesList.get(i).getName() + " =======\n", 30);
+            enemiesList.get(i).resetShift();
+            enemyShift(myPokemon, enemiesList.get(i), publisher, enemiesList);
+        }
 
-      publisher.sendNotification("EndEnemy");
-      if (!myPokemon.isAlive()) {
-        uiHandler.defeat(myPokemon, enemiesList.get(0));
-      }
-    }
-    }
-
-    /**
-     * Gerencia a compra de cartas no início de um turno
-     * 
-     * @param myPokemon Pokémon do jogador
-     */     
-    public void buyCards(Hero myPokemon){
-      int input;
-      int cardsLeft = 4;
-
-      while (!myPokemon.getCardHandler().isCurFull()){
-        myPokemon.getCardHandler().printBuyList(cardsLeft);
-        input = scanner.nextInt();
-        scanner.nextLine();
-        myPokemon.getCardHandler().buyCurCard(input - 1);
-        cardsLeft--;
-      }
+        publisher.sendNotification("EndEnemy");
+        if (!myPokemon.isAlive()) {
+            uiHandler.defeat(myPokemon, enemiesList.get(0));
+        }
+        }
     }
 
     /**
