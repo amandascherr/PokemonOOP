@@ -1,4 +1,4 @@
 /**
- * Contém todas as classes estáticas utilitárias
+ * Contém todas as classes utilitárias
  */
 package tools;

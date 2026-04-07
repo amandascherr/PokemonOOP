@@ -42,10 +42,14 @@ public class App {
     Publisher publisher = new Publisher();
     
     // Instancia as cartas
-    DamageCard thunderbolt = new DamageCard("Choque do Trovão", 3, 10);
+    DamageCard thunderbolt = new DamageCard("Choque do Trovão", 4, 12);
+    DamageCard thunder = new DamageCard("Trovoada", 3, 10);
     DamageCard electroBall = new DamageCard("Esfera Elétrica", 2, 7);
+    DamageCard tackle = new DamageCard("Investida", 2, 5);
     DamageCard quickAttack = new DamageCard("Ataque Rápido", 1, 3);
+    ShieldCard lightningRod = new ShieldCard("Para-raio", 3, 10);
     ShieldCard protect = new ShieldCard("Proteger", 2, 6);
+    ShieldCard lastTry = new ShieldCard("Última chance", 1, 3);
     PoisonCard poison = new PoisonCard("Picada Venenosa", 2, publisher);
     ParalyzeCard paralyze = new ParalyzeCard("Raio Paralisante", 2, publisher);
     ConfusionCard confusion = new ConfusionCard("Raio Confuso", 2, publisher);
@@ -56,16 +60,18 @@ public class App {
     enemiesList.add(Charmander);
     
     // Adiciona a quantidade adequada de cada carta ao deque
-    for (int i = 0; i < 3; i++)
-      myPokemon.getCardHandler().addCard(thunderbolt);
-      myPokemon.getCardHandler().addCard(electroBall);
-      myPokemon.getCardHandler().addCard(paralyze);
-    for (int i = 0; i < 1; i++)
-      myPokemon.getCardHandler().addCard(quickAttack);
+    myPokemon.getCardHandler().addCard(thunderbolt);
+    myPokemon.getCardHandler().addCard(thunder);
+    myPokemon.getCardHandler().addCard(electroBall);
+    myPokemon.getCardHandler().addCard(tackle);
+    myPokemon.getCardHandler().addCard(quickAttack);
+    myPokemon.getCardHandler().addCard(lightningRod);
     myPokemon.getCardHandler().addCard(protect);
+    myPokemon.getCardHandler().addCard(lastTry);
     myPokemon.getCardHandler().addCard(paralyze);   
     myPokemon.getCardHandler().addCard(poison);
     myPokemon.getCardHandler().addCard(confusion);
+
 
     // Introdução
     uiHandler.playIntro(scanner);

@@ -133,7 +133,7 @@ public abstract class Entity {
 
         String preset = "♥︎ |" + hpBar + "| (" + life + "/" + maxLife + ")";
         if (shield != 0) {
-            preset = preset + " + " + shield + "🛡️";
+            preset = preset + " +" + shield + "🛡️";
         }
         return preset;
     }

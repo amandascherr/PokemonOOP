@@ -26,9 +26,7 @@ public class CardHandler {
     /** Cartas atuais do jogador */
     ArrayList<Card> curCards = new ArrayList<Card>();
     /** Tamanho máximo, em cartas, do deck */
-    private final int DECKMAXSIZE = 9;
-    /** Tamanho máximo, em cartas, da mão do jogador */
-    private final int HANDSMAXSIZE  = 4;
+    private final int DECKMAXSIZE = 11;
 
     /**
      * Construtor padrão da classe CardHandler
@@ -38,12 +36,10 @@ public class CardHandler {
 
     /**
      * Compra uma carta do deck
-     * 
-     * @param indexCardPosition Índice da carta no baralho
      */   
-    public void buyCurCard(int indexCardPosition){
-        curCards.add(playerDeck.get(indexCardPosition));
-        playerDeck.remove(indexCardPosition);
+    public void buyCurCard(){
+        curCards.add(playerDeck.get(0));
+        playerDeck.remove(0);
 
         if(playerDeck.isEmpty())
             discardToDeck();
@@ -78,19 +74,6 @@ public class CardHandler {
     }
 
     /**
-     * Imprime a lista de cartas disponíveis para a compra
-     * 
-     * @param cardsLeft Quantidade de cartas ainda disponíveis para a compra
-     */       
-    public void printBuyList(int cardsLeft){
-        System.out.printf("Escolha uma carta para a compra (%d restantes)\n", cardsLeft);
-        for(int i = 0; i < playerDeck.size(); i++){
-            String model = "[%d] %-16s | %-55s | %d de energia\n";
-            System.out.printf(model, i + 1, playerDeck.get(i).getName(), playerDeck.get(i).getDescription(), playerDeck.get(i).getCost());
-        }
-    }
-
-    /**
      * Embaralha e adiciona a pilha de descarte ao deck
      */       
     private void discardToDeck(){
@@ -111,14 +94,10 @@ public class CardHandler {
      }
 
     /**
-     * Embaralha o deck para obter uma mão inicial aleatória
+     * Embaralha o deck para obter uma mão aleatória com as 4 primeiras cartas que saírem
      */    
     public void shuffleDeck() {
         Collections.shuffle(playerDeck);
-        for (int i = 0; i < HANDSMAXSIZE; i++) {
-            curCards.add(playerDeck.get(i));
-            playerDeck.remove(i);
-        }
     }
 
     /**
