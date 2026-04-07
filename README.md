@@ -21,24 +21,35 @@ O combate se estenderá até que o herói ou todos os inimigos sejam derrotados.
 ##### Cartas
 
 - Cartas de Dano
+  
         Choque do Trovão: Causa 12 + um multiplicador de até 1.5x ao inimigo de dano. [Custo 4]
+  
         Trovoada: Causa 10 + um multiplicador de até 1.5x ao inimigo de dano. [Custo 3]
+  
         Esfera Elétrica: Causa 7 + um multiplicador de até 1.5x ao inimigo de dano. [Custo 2]
+  
         Investida: Causa 5 + um multiplicador de até 1.5x ao inimigo de dano. [Custo 2]
+  
         Ataque Rápido: Causa 3 + um multiplicador de até 1.5x ao inimigo de dano. [Custo 1]
 
 - Cartas de Escudo
+  
         Para-raio: Concebe 10 de escudo ao herói. [Custo 3]
+  
         Proteger: Concebe 6 de escudo ao herói. [Custo 2]
+  
         Última Chance: Concebe 3 de escudo ao herói. [Custo 1]
 
 - Cartas de Veneno [EFEITO]
+  
         Picada Venenosa: O adversário sofrerá 4 de dano ao fim de cada turno pelos próximos 3 turnos. [Custo 2]
 
 - Cartas de Paralisia [EFEITO]
+  
         Raio Paralisante: O adversário paralizado não poderá jogar no seu próximo turno. [Custo 2]
 
 - Cartas de Confusão [EFEITO]
+  
         Raio Confuso: O adversário se confunde, atacando a si mesmo ou à algum aliado em vez do herói. [Custo 2]
 
 #### Ações de Inimigos
