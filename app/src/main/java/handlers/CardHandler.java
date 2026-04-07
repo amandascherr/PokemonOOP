@@ -26,7 +26,7 @@ public class CardHandler {
     /** Cartas atuais do jogador */
     ArrayList<Card> curCards = new ArrayList<Card>();
     /** Tamanho máximo, em cartas, do deck */
-    private final int DECKMAXSIZE = 9;
+    private final int DECKMAXSIZE = 11;
 
     /**
      * Construtor padrão da classe CardHandler
