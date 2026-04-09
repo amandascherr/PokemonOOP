@@ -39,7 +39,7 @@ public class ConfusionCard extends Card {
   @Override
   public void use(Entity myPokemon, Entity enemy){
   
-    confusionEffect = new Confusion("Confusão", "Está confuso!", enemy, 1);
+    confusionEffect = new Confusion("Confuso", "Está confuso!", enemy, 1);
     boolean stacked = enemy.applyEffect(confusionEffect);
     if(stacked == false){
       publisher.subscribe(confusionEffect);

@@ -78,7 +78,7 @@ public class Enemy extends Entity{
      * @param publisher Publicador de mensagens
      */   
     public void enemyPoisonPlayer(Hero myPokemon, Publisher publisher){
-        Poison poisonEffect = new Poison("Veneno", "Veneno causou 4 de dano", myPokemon, 2, 4);
+        Poison poisonEffect = new Poison("Envenenado", "Veneno causou 4 de dano", myPokemon, 2, 4);
         boolean stacked = myPokemon.applyEffect(poisonEffect);
         if(stacked == false){
         publisher.subscribe(poisonEffect);
