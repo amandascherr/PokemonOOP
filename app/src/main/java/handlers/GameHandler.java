@@ -60,7 +60,7 @@ public class GameHandler {
         Printer.typingEffect("\n========= Vez de " + myPokemon.getName() + " =========\n", 30);
         myPokemon.resetShift();
         getNextHand(myPokemon);
-        Printer.typingEffect("\n========= O deck foi embaralhado! Pegando as 4 primeiras cartas... =========\n", 30);
+        Printer.typingEffect("\n========= A pilha de compra foi embaralhada! Pegando as 4 primeiras cartas... =========\n", 30);
         playerShift(myPokemon, enemiesList);
         // Fim do turno do jogador
         publisher.sendNotification("EndPlayer");
@@ -116,7 +116,7 @@ public class GameHandler {
         String healthBars = "";
         int maxEffectSize = 0;
         for (int i = 0; i < alive.size(); i++) {
-            names = names + String.format("%-51s", alive.get(i).getColoredName());
+            names = names + String.format("%-48s", alive.get(i).getColoredName());
             healthBars = healthBars + String.format("%-40s", alive.get(i).getHealthBar());
             if (alive.get(i).getNumOfEffects() > maxEffectSize){
                 maxEffectSize = alive.get(i).getNumOfEffects();
