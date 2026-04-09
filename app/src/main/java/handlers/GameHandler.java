@@ -127,14 +127,12 @@ public class GameHandler {
         System.out.println(healthBars);
         String curLine = "";
         int j = 0;
-        System.out.println(maxEffectSize);
         while (j < maxEffectSize){
             for (int i = 0; i < alive.size(); i++){
                 String effectName = " ";
                 if(alive.get(i).getNumOfEffects() > j){
                     ArrayList<String> namesEffect = alive.get(i).getEffectsName();
                     effectName = namesEffect.get(j);
-
                 }
                 curLine += String.format("%-40s", effectName);
 
