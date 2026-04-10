@@ -10,6 +10,8 @@ import java.util.Scanner;
 import entities.Enemy;
 import entities.Entity;
 import entities.Hero;
+import persistence.Save;
+import persistence.SaveManager;
 import tools.Printer;
 import tools.SoundEffect;
 
@@ -166,5 +168,50 @@ public class UIHandler {
         System.out.println("======= " + myPokemon.getName() + " desmaiou! " + enemy.getName() + " venceu a batalha! =======");
         Printer.typingEffect("======= DERROTA =======\n", 30);
         System.exit(0);
+    }
+
+    /**
+     * Pergunta se o jogador deseja salvar o estado atual do jogo
+     * 
+     * @param scanner Capaz de ler a entrada
+     * @param myPokemon Pokémon do jogador
+     */
+    public void wantToSave(Scanner scanner, Hero myPokemon) {
+        int input;
+        System.out.println("Deseja salvar o estado atual? Atenção: Isso irá sobrescrever o salvamento atual.\n 1. Sim\n 2. Não");
+        input = scanner.nextInt();
+        scanner.nextLine();
+        if (input == 1) {
+            Printer.typingEffect("Salvando...", 50);
+            Save state = new Save();
+            state.life = myPokemon.getLife();
+            SaveManager.save(state);
+        } else {
+            Printer.typingEffect("Progresso não salvo\n", 50);
+        }
+        Printer.clearTerminal();
+    }
+
+    /**
+     * Pergunta se o jogador deseja carregar o último estado de jogo salvo
+     * 
+     * @param scanner Capaz de ler a entrada
+     * @param myPokemon Pokémon do jogador
+     */
+    public void wantToLoad(Scanner scanner, Hero myPokemon) {
+        int input;
+        System.out.println("\n 1. Iniciar novo jogo\n 2. Carregar o último salvamento");
+        input = scanner.nextInt();
+        scanner.nextLine();
+        if (input == 2) {
+            Save data = SaveManager.load();
+            if (data != null) {
+                myPokemon.setLife(data.life);
+                Printer.typingEffect("Progresso carregado", 50);
+            }
+        } else {
+            Printer.typingEffect("Não há arquivo salvo ou ele foi corrompido. Iniciando novo jogo...", 50);
+        }
+        Printer.clearTerminal();
     }
 }
