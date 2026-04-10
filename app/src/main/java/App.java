@@ -40,7 +40,7 @@ public class App {
     String blue = "\u001B[34m";
     
     Publisher publisher = new Publisher();
-    
+
     // Instancia as cartas
     DamageCard thunderbolt = new DamageCard("Choque do Trovão", 4, 12);
     DamageCard thunder = new DamageCard("Trovoada", 3, 10);
@@ -75,9 +75,11 @@ public class App {
 
     // Introdução
     uiHandler.playIntro(scanner);
-    
+
+    uiHandler.wantToLoad(scanner, myPokemon);
+        
     // Seleção de modo de jogo
-    System.out.println("---> Como gostaria de jogar?\n 1 - Partida Clássica (1x1)\n 2 - Partida Um Contra Muitos (1x3)");
+    System.out.println("---> Como gostaria de jogar?\n 1. Partida Clássica (1x1)\n 2. Partida Um Contra Muitos (1x3)");
     input = scanner.nextInt();
     scanner.nextLine();
     if (input == 2) {
@@ -86,7 +88,9 @@ public class App {
       enemiesList.add(Bulbasaur);
       enemiesList.add(Squirtle);
     }
-    
+
+    // uiHandler.wantToSave(scanner, myPokemon);
+
     // Anúncio de batalha
     uiHandler.announceBattle(myPokemon, enemiesList);
     
