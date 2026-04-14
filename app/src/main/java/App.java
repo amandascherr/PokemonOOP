@@ -1,4 +1,3 @@
-import java.util.ArrayList;
 import java.util.Scanner;
 
 import cards.ConfusionCard;
@@ -6,10 +5,10 @@ import cards.DamageCard;
 import cards.ParalyzeCard;
 import cards.PoisonCard;
 import cards.ShieldCard;
-import entities.Enemy;
 import entities.Hero;
-import handlers.GameHandler;
 import handlers.UIHandler;
+import map.GameManager;
+import map.GameMap;
 import observer.Publisher;
 
 /**
@@ -32,11 +31,8 @@ public class App {
    */
   public static void main(String[] args){
     Scanner scanner = new Scanner(System.in);
-    GameHandler gameHandler = new GameHandler();
     UIHandler uiHandler = new UIHandler();
-    ArrayList<Enemy> enemiesList = new ArrayList<>();
-    int input;
-    String red = "\u001B[31m";  
+    GameMap map = new GameMap();
     String blue = "\u001B[34m";
     
     Publisher publisher = new Publisher();
@@ -56,8 +52,6 @@ public class App {
 
     // Instancia as entidades principais
     Hero myPokemon = new Hero("Pikachu", 80, 4, blue);
-    Enemy Charmander = new Enemy("Charmander", 20, 3, "Lança-Chamas", red);
-    enemiesList.add(Charmander);
     
     // Adiciona a quantidade adequada de cada carta ao deque
     myPokemon.getCardHandler().addCard(thunderbolt);
@@ -72,30 +66,14 @@ public class App {
     myPokemon.getCardHandler().addCard(poison);
     myPokemon.getCardHandler().addCard(confusion);
 
-
+    GameManager manager = new GameManager(myPokemon, publisher, map);
+    
     // Introdução
     uiHandler.playIntro(scanner);
-
-    uiHandler.wantToLoad(scanner, myPokemon);
-        
-    // Seleção de modo de jogo
-    System.out.println("---> Como gostaria de jogar?\n 1. Partida Clássica (1x1)\n 2. Partida Um Contra Muitos (1x3)");
-    input = scanner.nextInt();
-    scanner.nextLine();
-    if (input == 2) {
-      Enemy Bulbasaur = new Enemy("Bulbasaur", 20, 3, "Vinhas", red);
-      Enemy Squirtle = new Enemy("Squirtle", 20, 3, "Jato d'água", red);
-      enemiesList.add(Bulbasaur);
-      enemiesList.add(Squirtle);
-    }
-
-    // uiHandler.wantToSave(scanner, myPokemon);
-
-    // Anúncio de batalha
-    uiHandler.announceBattle(myPokemon, enemiesList);
     
-    // Loop de turnos
-    gameHandler.battleFight(myPokemon, enemiesList, publisher);
+    uiHandler.wantToLoad(scanner, myPokemon, map);
+
+    manager.Run();
 
     scanner.close();
   }

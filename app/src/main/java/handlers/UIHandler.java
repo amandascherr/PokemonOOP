@@ -10,6 +10,8 @@ import java.util.Scanner;
 import entities.Enemy;
 import entities.Entity;
 import entities.Hero;
+import map.GameMap;
+import map.NodeLevel;
 import persistence.Save;
 import persistence.SaveManager;
 import tools.Printer;
@@ -60,11 +62,13 @@ public class UIHandler {
      * @param myPokemon Pokémon do jogador
      * @param enemiesList Lista de todos os inimigos da batalha
      */     
-    public void announceBattle(Entity myPokemon, ArrayList<Enemy> enemiesList) {
+    public void announceBattle(Entity myPokemon, ArrayList<Enemy> enemiesList, GameMap map) {
         Printer.clearTerminal();
-        SoundEffect.stopSound();
+        NodeLevel thisNode = (NodeLevel) map.getCurrentNode().getUserObject();
+        //SoundEffect.stopSound();
         SoundEffect.playSound("sounds/battle_trainer.wav");
         System.out.println("\n========= Batalha encontrada! =========");
+        Printer.typingEffect("\n========= Cuidado! Você está no " + thisNode.getName() + " =========\n", 30);
         Printer.typingEffect("========== " + myPokemon.getName() + " vs " + enemiesList.get(0).getName() + " ==========\n", 30);
 
         if (enemiesList.size() > 1) {
@@ -126,7 +130,7 @@ public class UIHandler {
             }
         }
 
-        for (int i = 0; i < 15; i++) {
+        for (int i = 0; i < 17; i++) {
             for (String[] sprite : livingSprites) {
                 if (i < sprite.length) {
                     System.out.printf("%-40s", sprite[i]);
@@ -154,7 +158,6 @@ public class UIHandler {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        System.exit(0);
     }
 
     /**
@@ -167,7 +170,6 @@ public class UIHandler {
         SoundEffect.stopSound();
         System.out.println("======= " + myPokemon.getName() + " desmaiou! " + enemy.getName() + " venceu a batalha! =======");
         Printer.typingEffect("======= DERROTA =======\n", 30);
-        System.exit(0);
     }
 
     /**
@@ -176,7 +178,7 @@ public class UIHandler {
      * @param scanner Capaz de ler a entrada
      * @param myPokemon Pokémon do jogador
      */
-    public void wantToSave(Scanner scanner, Hero myPokemon) {
+    public void wantToSave(Scanner scanner, Hero myPokemon, GameMap map) {
         int input;
         System.out.println("Deseja salvar o estado atual? Atenção: Isso irá sobrescrever o salvamento atual.\n 1. Sim\n 2. Não");
         input = scanner.nextInt();
@@ -185,6 +187,7 @@ public class UIHandler {
             Printer.typingEffect("Salvando...", 50);
             Save state = new Save();
             state.life = myPokemon.getLife();
+            state.path = map.getPath();
             SaveManager.save(state);
         } else {
             Printer.typingEffect("Progresso não salvo\n", 50);
@@ -198,7 +201,7 @@ public class UIHandler {
      * @param scanner Capaz de ler a entrada
      * @param myPokemon Pokémon do jogador
      */
-    public void wantToLoad(Scanner scanner, Hero myPokemon) {
+    public void wantToLoad(Scanner scanner, Hero myPokemon, GameMap map) {
         int input;
         System.out.println("\n 1. Iniciar novo jogo\n 2. Carregar o último salvamento");
         input = scanner.nextInt();
@@ -207,10 +210,13 @@ public class UIHandler {
             Save data = SaveManager.load();
             if (data != null) {
                 myPokemon.setLife(data.life);
+                map.setPath(data.path);
                 Printer.typingEffect("Progresso carregado", 50);
+            } else {
+                Printer.typingEffect("Não há arquivo salvo ou ele foi corrompido. Iniciando novo jogo...", 50);
             }
         } else {
-            Printer.typingEffect("Não há arquivo salvo ou ele foi corrompido. Iniciando novo jogo...", 50);
+            Printer.typingEffect("Iniciando novo jogo...", 50);
         }
         Printer.clearTerminal();
     }

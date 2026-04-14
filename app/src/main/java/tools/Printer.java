@@ -38,7 +38,7 @@ public class Printer {
     public static void typingEffect(String string, int time) {
             for (int i = 0; i < string.length(); i++) {
                 System.out.print(string.charAt(i));
-                sleep(time);
+                sleep(time/10);
             }
     }
 
