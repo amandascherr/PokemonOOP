@@ -17,7 +17,7 @@ import tools.Printer;
  * @author Amanda Scherr
  * @version 1.0
  */
-public class GameHandler {
+public class Battle {
 
     /** Passível de escanear uma entrada do usuário */
     Scanner scanner = new Scanner(System.in);
@@ -27,7 +27,7 @@ public class GameHandler {
     /**
      * Construtor padrão da classe GameHandler
      */
-    public GameHandler() {
+    public Battle() {
     }
 
     /**
@@ -51,37 +51,40 @@ public class GameHandler {
      */     
     public void battleFight(Hero myPokemon, ArrayList<Enemy> enemiesList, Publisher publisher){
         int shiftCount = 0;
+         // Introdução
+
+        uiHandler.announceBattle(myPokemon, enemiesList);
         while (myPokemon.isAlive() && !isEveryEnemyDead(enemiesList)) {
-        shiftCount ++;
-        Printer.clearTerminal();
-        Printer.typingEffect("\n============ Turno #" + shiftCount + " ============", 30);
-      
-        // Turno do jogador
-        Printer.typingEffect("\n========= Vez de " + myPokemon.getName() + " =========\n", 30);
-        myPokemon.resetShift();
-        getNextHand(myPokemon);
-        Printer.typingEffect("\n========= A pilha de compra foi embaralhada! Pegando as 4 primeiras cartas... =========\n", 30);
-        playerShift(myPokemon, enemiesList);
-        // Fim do turno do jogador
-        publisher.sendNotification("EndPlayer");
-
-        isSomeoneDead(enemiesList);
-
-        if (isEveryEnemyDead(enemiesList)) {
-                    uiHandler.victory(myPokemon, enemiesList);
-                }
+            shiftCount ++;
+            Printer.clearTerminal();
+            Printer.typingEffect("\n============ Turno #" + shiftCount + " ============", 30);
         
-        // Turno dos inimigos
-        for (int i = 0; i < enemiesList.size(); i++) {
-            Printer.typingEffect("\n======= Vez de " + enemiesList.get(i).getName() + " =======\n", 30);
-            enemiesList.get(i).resetShift();
-            enemyShift(myPokemon, enemiesList.get(i), publisher, enemiesList);
-        }
+            // Turno do jogador
+            Printer.typingEffect("\n========= Vez de " + myPokemon.getName() + " =========\n", 30);
+            myPokemon.resetShift();
+            getNextHand(myPokemon);
+            Printer.typingEffect("\n========= A pilha de compra foi embaralhada! Pegando as 4 primeiras cartas... =========\n", 30);
+            playerShift(myPokemon, enemiesList);
+            // Fim do turno do jogador
+            publisher.sendNotification("EndPlayer");
 
-        publisher.sendNotification("EndEnemy");
-        if (!myPokemon.isAlive()) {
-            uiHandler.defeat(myPokemon, enemiesList.get(0));
-        }
+            isSomeoneDead(enemiesList);
+
+            if (isEveryEnemyDead(enemiesList)) {
+                uiHandler.victory(myPokemon, enemiesList);
+            }
+            
+            // Turno dos inimigos
+            for (int i = 0; i < enemiesList.size(); i++) {
+                Printer.typingEffect("\n======= Vez de " + enemiesList.get(i).getName() + " =======\n", 30);
+                enemiesList.get(i).resetShift();
+                enemyShift(myPokemon, enemiesList.get(i), publisher, enemiesList);
+            }
+
+            publisher.sendNotification("EndEnemy");
+            if (!myPokemon.isAlive()) {
+                uiHandler.defeat(myPokemon, enemiesList.get(0));
+            }
         }
     }
 

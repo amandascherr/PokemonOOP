@@ -8,8 +8,8 @@ import cards.PoisonCard;
 import cards.ShieldCard;
 import entities.Enemy;
 import entities.Hero;
-import handlers.GameHandler;
 import handlers.UIHandler;
+import map.GameManager;
 import observer.Publisher;
 
 /**
@@ -32,7 +32,6 @@ public class App {
    */
   public static void main(String[] args){
     Scanner scanner = new Scanner(System.in);
-    GameHandler gameHandler = new GameHandler();
     UIHandler uiHandler = new UIHandler();
     ArrayList<Enemy> enemiesList = new ArrayList<>();
     int input;
@@ -72,16 +71,22 @@ public class App {
     myPokemon.getCardHandler().addCard(poison);
     myPokemon.getCardHandler().addCard(confusion);
 
-
+    GameManager manager = new GameManager(myPokemon, publisher);
+    
     // Introdução
     uiHandler.playIntro(scanner);
 
     uiHandler.wantToLoad(scanner, myPokemon);
+
+    manager.Run();
+
+    
         
     // Seleção de modo de jogo
     System.out.println("---> Como gostaria de jogar?\n 1. Partida Clássica (1x1)\n 2. Partida Um Contra Muitos (1x3)");
     input = scanner.nextInt();
     scanner.nextLine();
+
     if (input == 2) {
       Enemy Bulbasaur = new Enemy("Bulbasaur", 20, 3, "Vinhas", red);
       Enemy Squirtle = new Enemy("Squirtle", 20, 3, "Jato d'água", red);
@@ -89,13 +94,13 @@ public class App {
       enemiesList.add(Squirtle);
     }
 
-    // uiHandler.wantToSave(scanner, myPokemon);
+    uiHandler.wantToSave(scanner, myPokemon);
+
+    manager.Run();
 
     // Anúncio de batalha
-    uiHandler.announceBattle(myPokemon, enemiesList);
     
     // Loop de turnos
-    gameHandler.battleFight(myPokemon, enemiesList, publisher);
 
     scanner.close();
   }

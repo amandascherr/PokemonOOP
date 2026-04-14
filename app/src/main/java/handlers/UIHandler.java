@@ -62,7 +62,7 @@ public class UIHandler {
      */     
     public void announceBattle(Entity myPokemon, ArrayList<Enemy> enemiesList) {
         Printer.clearTerminal();
-        SoundEffect.stopSound();
+        //SoundEffect.stopSound();
         SoundEffect.playSound("sounds/battle_trainer.wav");
         System.out.println("\n========= Batalha encontrada! =========");
         Printer.typingEffect("========== " + myPokemon.getName() + " vs " + enemiesList.get(0).getName() + " ==========\n", 30);
@@ -154,7 +154,6 @@ public class UIHandler {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        System.exit(0);
     }
 
     /**
@@ -167,7 +166,6 @@ public class UIHandler {
         SoundEffect.stopSound();
         System.out.println("======= " + myPokemon.getName() + " desmaiou! " + enemy.getName() + " venceu a batalha! =======");
         Printer.typingEffect("======= DERROTA =======\n", 30);
-        System.exit(0);
     }
 
     /**
