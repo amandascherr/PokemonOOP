@@ -2,6 +2,7 @@ package handlers;
 import entities.Enemy;
 import entities.Hero;
 import entities.Entity;
+import map.GameMap;
 
 import java.util.ArrayList;
 import java.util.Random;
@@ -49,11 +50,11 @@ public class Battle {
      * @param enemiesList Lista de todos os inimigos da batalha
      * @param publisher Publica eventos, parte do padrão observer
      */     
-    public void battleFight(Hero myPokemon, ArrayList<Enemy> enemiesList, Publisher publisher){
+    public void battleFight(Hero myPokemon, ArrayList<Enemy> enemiesList, Publisher publisher, GameMap map){
         int shiftCount = 0;
-         // Introdução
-
-        uiHandler.announceBattle(myPokemon, enemiesList);
+        
+        // Introdução
+        uiHandler.announceBattle(myPokemon, enemiesList, map);
         while (myPokemon.isAlive() && !isEveryEnemyDead(enemiesList)) {
             shiftCount ++;
             Printer.clearTerminal();
@@ -216,13 +217,16 @@ public class Battle {
      * @return Retorna um int que representa o alvo selecionado
      */   
     private int chooseTarget(ArrayList<Enemy> enemiesList) {
-        Printer.typingEffect("\n---> Em quem você deseja usar esse movimento?\n", 20);
-        for (int i = 0; i < enemiesList.size(); i++) {
-            System.out.println("[" + i + "] " + enemiesList.get(i).getName());
+        int target = 0;
+        if (enemiesList.size() > 1) {
+            Printer.typingEffect("\n---> Em quem você deseja usar esse movimento?\n", 20);
+            for (int i = 0; i < enemiesList.size(); i++) {
+                System.out.println("[" + i + "] " + enemiesList.get(i).getName());
+            }
+            target = scanner.nextInt();
+            scanner.nextLine();
+            Printer.clearTerminal();
         }
-        int target = scanner.nextInt();
-        scanner.nextLine();
-        Printer.clearTerminal();
         return target;
     }
 

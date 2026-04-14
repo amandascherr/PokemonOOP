@@ -3,6 +3,7 @@ import java.util.Scanner;
 
 import entities.Hero;
 import handlers.Battle;
+import handlers.UIHandler;
 import observer.Publisher;
 
 /**
@@ -16,30 +17,33 @@ public class GameManager {
   // Criar um GameBuilder -> Rodar a lógica do jogo
   // Navegar entre nós -> o Nó retorna apenas a lista de inimigos.
 
-
   Battle battleHandler;
   GameMap map;
   Hero myPokemon;
   Publisher publisher;
+  Scanner scanner;
+  UIHandler uiHandler;
 
-  public GameManager(Hero myPokemon, Publisher publisher){
+  public GameManager(Hero myPokemon, Publisher publisher, GameMap map){
     this.battleHandler = new Battle();
-    this.map = new GameMap();
+    this.map = map;
     this.myPokemon = myPokemon;
     this.publisher = publisher;
+    this.scanner = new Scanner(System.in);
+    this.uiHandler = new UIHandler();
   }
   
   public void Run(){
     while (true) {
-      battleHandler.battleFight(this.myPokemon, map.getEnemList(), this.publisher);
+      battleHandler.battleFight(this.myPokemon, map.getEnemList(), this.publisher, map);
+      if (myPokemon.getLife() <= 0) {
+        System.exit(0);
+      }
       map.printNextNodes();
-      Scanner scanner = new Scanner(System.in);
       int target = scanner.nextInt();
       scanner.nextLine();
       map.moveNode(target);
+      uiHandler.wantToSave(scanner, myPokemon, map);
     }
   }
-
- 
-
 }

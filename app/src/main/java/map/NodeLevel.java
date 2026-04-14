@@ -14,11 +14,9 @@ public class NodeLevel {
     ArrayList<Enemy> enemiesList = new ArrayList<>();
     private String name;
 
-
     public NodeLevel(String name){
       this.name = name;
     }
-
 
     public void addEnemy(Enemy enemy){
       enemiesList.add(enemy);
@@ -36,5 +34,4 @@ public class NodeLevel {
     public String getName(){
       return this.name;
     }
-
 }
