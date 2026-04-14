@@ -60,9 +60,9 @@ public class GameMap {
 
   private void initNodes(){
     NodeLevel node1 = new NodeLevel("Jardim Hostil");
-    NodeLevel node2 = new NodeLevel("Praia Perigosa");
+    NodeLevel node2 = new NodeLevel("Vulcão Flamejante");
     NodeLevel node3 = new NodeLevel("Bosque Assustador");
-    NodeLevel node4 = new NodeLevel("Vulcão Flamejante");
+    NodeLevel node4 = new NodeLevel("Praia Perigosa");
     NodeLevel node5 = new NodeLevel("Magma Traiçoeiro");
     NodeLevel node6 = new NodeLevel("Lava Impiedosa");
     NodeLevel node7 = new NodeLevel("Floresta Sombria");
@@ -95,17 +95,17 @@ public class GameMap {
     node5.addEnemy(new Enemy("Charmander", 1, 3, "Lança-Chamas", red));
     node5.addEnemy(new Enemy("Snorlax", 1, 3, "Ronco", red));
     // node6
-    node6.addEnemy(new Enemy("Charizard", 1, 3, "Vinhas", red));
+    node6.addEnemy(new Enemy("Charizard", 1, 3, "Explosão", red));
     // node7
     node7.addEnemy(new Enemy("Bulbasaur", 1, 3, "Vinhas", red));
-    node7.addEnemy(new Enemy("Mimikyu", 1, 3, "Vinhas", red));
+    node7.addEnemy(new Enemy("Mimikyu", 1, 3, "Sombras", red));
     // node8
     node8.addEnemy(new Enemy("Gengar", 1, 3, "Garra Sombria", red));
     // node9
     node9.addEnemy(new Enemy("Squirtle", 1, 3, "Jato d'água", red));
     node9.addEnemy(new Enemy("Mew", 1, 3, "Psíquico", red));
     // node10
-    node10.addEnemy(new Enemy("Blastoise", 1, 3, "Vinhas", red));
+    node10.addEnemy(new Enemy("Blastoise", 1, 3, "Canhão d'água", red));
     // node11
     node11.addEnemy(new Enemy("Charmander", 1, 3, "Lança-Chamas", red));
     node11.addEnemy(new Enemy("Bulbasaur", 1, 3, "Vinhas", red));
