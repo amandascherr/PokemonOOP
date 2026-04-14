@@ -72,6 +72,7 @@ public class Battle {
 
             if (isEveryEnemyDead(enemiesList)) {
                 uiHandler.victory(myPokemon, enemiesList);
+                return;
             }
             
             // Turno dos inimigos
@@ -84,6 +85,7 @@ public class Battle {
             publisher.sendNotification("EndEnemy");
             if (!myPokemon.isAlive()) {
                 uiHandler.defeat(myPokemon, enemiesList.get(0));
+                return;
             }
         }
     }
@@ -238,7 +240,8 @@ public class Battle {
             isSomeoneDead(enemiesList);
 
             if (isEveryEnemyDead(enemiesList)) {
-                uiHandler.victory(myPokemon, enemiesList);
+                //uiHandler.victory(myPokemon, enemiesList);
+                return;
             }
 
             if (input == '0') {

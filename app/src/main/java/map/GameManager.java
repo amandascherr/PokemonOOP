@@ -23,15 +23,15 @@ public class GameManager {
   Publisher publisher;
 
   public GameManager(Hero myPokemon, Publisher publisher){
-    battleHandler = new Battle();
-    map = new GameMap();
+    this.battleHandler = new Battle();
+    this.map = new GameMap();
     this.myPokemon = myPokemon;
     this.publisher = publisher;
   }
   
   public void Run(){
     while (true) {
-      battleHandler.battleFight(myPokemon, map.getEnemList(), publisher);
+      battleHandler.battleFight(this.myPokemon, map.getEnemList(), this.publisher);
       map.printNextNodes();
       Scanner scanner = new Scanner(System.in);
       int target = scanner.nextInt();
