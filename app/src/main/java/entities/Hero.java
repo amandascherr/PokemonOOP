@@ -37,8 +37,6 @@ public class Hero extends Entity {
         cardHandler.useCard(this, indexCardPosition, enemy);
     }
 
-
-
     /**
      * Reinicia os status do herói antes de um turno
      */   

@@ -4,6 +4,8 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 
+import javax.swing.tree.DefaultMutableTreeNode;
+
 import cards.Card;
 import entities.Entity;
 import entities.Hero;
@@ -27,6 +29,8 @@ public class CardHandler {
     ArrayList<Card> curCards = new ArrayList<Card>();
     /** Tamanho máximo, em cartas, do deck */
     private final int DECKMAXSIZE = 11;
+    /** Deck do jogador, em identificadores */
+    ArrayList<Integer> deckIDs = new ArrayList<Integer>();
 
     /**
      * Construtor padrão da classe CardHandler
@@ -76,7 +80,7 @@ public class CardHandler {
     /**
      * Embaralha e adiciona a pilha de descarte ao deck
      */       
-    private void discardToDeck(){
+    public void discardToDeck(){
         Collections.shuffle(discard);
         for(int i = discard.size() - 1; playerDeck.size() < DECKMAXSIZE && i >=0 ; i--){
             addCard(discard.get(i));
@@ -136,5 +140,47 @@ public class CardHandler {
      */   
     public void addCard(Card card){
         playerDeck.add(card);
+    }
+
+    /**
+     * Retorna o id de todas as cartas do deck (getter)
+     * 
+     * @return deckIDs, lista com o id de todas as cartas do deck
+     */   
+    public ArrayList<Integer> getDeck() {
+        for (Card card : playerDeck) {
+            deckIDs.add(card.getID());
+        }
+        return deckIDs;
+    }
+
+    /**
+     * Encontra uma carta dentre todas as existentes a partir de seu id
+     * 
+     * @param id Identificador da carta buscada
+     * @param everyCard Todas as cartas existentes
+     */   
+    private Card findCardByID(int id, ArrayList<Card> everyCard) {
+        for (Card card : everyCard) {
+            if (card.getID() == id) {
+                return card;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Atribui cartas ao deck (setter)
+     * 
+     * @param deckIDs Identificadores de todas as cartas do deck
+     * @param everyCard Todas as cartas existentes
+     */   
+    public void setDeck(ArrayList<Integer> deckIDs, ArrayList<Card> everyCard) {
+        for (int id : deckIDs) {
+            Card card = findCardByID(id, everyCard);
+            if (card != null) {
+                this.playerDeck.add(card);
+            }
+        }
     }
 }

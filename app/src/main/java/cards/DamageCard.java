@@ -24,10 +24,11 @@ public class DamageCard extends Card {
      * 
      * @param name Nome da carta
      * @param cost Custo da carta
+     * @param id Identificador da carta
      * @param baseDamage Dano base da carta
      */   
-    public DamageCard(String name, int cost, int baseDamage){
-        super(name, cost);
+    public DamageCard(String name, int cost, int id, int baseDamage){
+        super(name, cost, id);
         this.baseDamage = baseDamage;
         this.description = "Inflige Dano";
         random = new Random();

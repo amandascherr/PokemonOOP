@@ -18,6 +18,12 @@ public class SaveManager {
     private static Gson gson = new GsonBuilder().setPrettyPrinting().create();
 
     /**
+     * Construtor padrão da Classe SaveManager
+     */
+    public SaveManager() {
+    }
+
+    /**
      * Salva o estado atual em um arquivo json
      * 
      * @param data Dados a serem salvos

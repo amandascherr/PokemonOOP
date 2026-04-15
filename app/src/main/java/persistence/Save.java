@@ -10,9 +10,17 @@ import java.util.ArrayList;
  * @version 1.0
  */
 public class Save {
-    public int life;
-    public ArrayList<Integer> path;
 
+    /** Pontos de vida atuais do herói */
+    public int life;
+    /** Nós percorridos pelo herói */
+    public ArrayList<Integer> path;
+    /** Deck de cartas do herói */
+    public ArrayList<Integer> deck;
+
+    /**
+     * Construtor padrão da Classe Save
+     */
     public Save() {
     }
 }

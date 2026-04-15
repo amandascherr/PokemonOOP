@@ -17,10 +17,11 @@ public class ShieldCard extends Card {
      * 
      * @param name Nome da carta
      * @param cost Custo da carta
+     * @param id Identificador da carta
      * @param shieldBonus Bônus de escudo fornecido
      */   
-    public ShieldCard(String name, int cost, int shieldBonus) {
-        super(name, cost);
+    public ShieldCard(String name, int cost, int id, int shieldBonus) {
+        super(name, cost, id);
         this.shieldBonus = shieldBonus;
         this.description = "Cria um Escudo";
     }

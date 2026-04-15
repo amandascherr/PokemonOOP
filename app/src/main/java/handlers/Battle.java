@@ -49,6 +49,7 @@ public class Battle {
      * @param myPokemon Pokémon do jogador
      * @param enemiesList Lista de todos os inimigos da batalha
      * @param publisher Publica eventos, parte do padrão observer
+     * @param map Mapa do jogo
      */     
     public void battleFight(Hero myPokemon, ArrayList<Enemy> enemiesList, Publisher publisher, GameMap map){
         int shiftCount = 0;
@@ -73,6 +74,8 @@ public class Battle {
 
             if (isEveryEnemyDead(enemiesList)) {
                 uiHandler.victory(myPokemon, enemiesList);
+                myPokemon.getCardHandler().discardCurCards();
+                myPokemon.getCardHandler().discardToDeck();
                 return;
             }
             
@@ -86,6 +89,7 @@ public class Battle {
             publisher.sendNotification("EndEnemy");
             if (!myPokemon.isAlive()) {
                 uiHandler.defeat(myPokemon, enemiesList.get(0));
+                System.exit(0);
                 return;
             }
         }
@@ -146,11 +150,7 @@ public class Battle {
             System.out.println(curLine);
             j += 1;
             curLine = "";
-        }
-
-
-        
-
+        }       
     }
 
     /**
