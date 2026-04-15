@@ -64,7 +64,11 @@ As ações de inimigos são decididas aleatoriamente, sendo que cada um decide s
 
 - Inimigos anunciam a sua intenção de movimento antes do turno do jogador
 
-- Pode-se escolher batalhar contra 1 ou 3 adversários
+- O jogo inclui diversos níveis, em que cada nível apresenta diferentes adversários, podendo lutar contra 1, 2 ou 3 inimigos de uma vez!
+
+### Mapa de Níveis
+
+<img width="811" height="484" alt="image" src="https://github.com/user-attachments/assets/71071039-7e5c-4d9c-84ad-da20e8d63754" />
 
 ### Instruções para a Compilação
 
