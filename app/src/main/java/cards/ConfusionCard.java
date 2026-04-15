@@ -22,10 +22,11 @@ public class ConfusionCard extends Card {
    * 
    * @param name Nome da carta de confusão
    * @param cost Custo da carta de confusão
+   * @param id Identificador da carta
    * @param publisher Publicador de mensagens
    */   
-  public ConfusionCard(String name, int cost, Publisher publisher) {
-      super(name, cost);
+  public ConfusionCard(String name, int cost, int id, Publisher publisher) {
+      super(name, cost, id);
       description = "Confunde tudo!";
       this.publisher = publisher;
     }
