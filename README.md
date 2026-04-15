@@ -66,6 +66,8 @@ As ações de inimigos são decididas aleatoriamente, sendo que cada um decide s
 
 - O jogo inclui diversos níveis, em que cada nível apresenta diferentes adversários, podendo lutar contra 1, 2 ou 3 inimigos de uma vez!
 
+- É possível salvar o estado do jogo após vencer uma batalha e avançar para o nível seguinte. Atualmente, os seguintes atributos são salvos: Vida do jogador, deque de cartas, nível atual
+
 ### Mapa de Níveis
 
 <img width="811" height="484" alt="image" src="https://github.com/user-attachments/assets/71071039-7e5c-4d9c-84ad-da20e8d63754" />
