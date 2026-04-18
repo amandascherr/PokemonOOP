@@ -73,6 +73,9 @@ public class CardHandler {
         }
     }
 
+
+    
+
     /**
      * Embaralha e adiciona a pilha de descarte ao deck
      */       
@@ -136,5 +139,21 @@ public class CardHandler {
      */   
     public void addCard(Card card){
         playerDeck.add(card);
+    }
+
+    /**
+    *   Retorna o tamanho da lista de descarte.
+    *   @return tamanho da lista.
+    */
+    public int getDiscardSize(){
+        return discard.size();
+    }
+
+    /**
+    *   Retorna o tamanho da lista de descarte.
+    *   @return tamanho da lista.
+    */
+    public int getDeckSize(){
+        return playerDeck.size();
     }
 }

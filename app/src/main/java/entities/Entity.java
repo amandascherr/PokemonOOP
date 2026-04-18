@@ -44,6 +44,7 @@ public abstract class Entity {
         this.life = life;
         this.maxLife = life;
         this.maxEnergy = maxEnergy;
+        this.energy = maxEnergy;
         this.alive = true;
         this.color = color;
         effects = new ArrayList<Effect>();

@@ -19,6 +19,9 @@ public class GameMap {
     this.currentNode = root;
   }
 
+  /**
+   * Mostra no terminal quais são os possíveis nós a serem visitados.
+   */
   public void printNextNodes(){
     if (currentNode.getChildCount() == 0) {
       Printer.typingEffect("Parabéns! Você concluiu todas as fases! \n", 50);
@@ -32,6 +35,9 @@ public class GameMap {
     }
   }
 
+  /**
+   * Move para o próximo Nó
+   */
   public void moveNode(int index){
     path.add(index);
     this.currentNode = (DefaultMutableTreeNode)currentNode.getChildAt(index);
