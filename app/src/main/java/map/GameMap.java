@@ -97,6 +97,13 @@ public class GameMap {
     }
   }
 
+  public int getTreeSize(){
+
+    // Simpler way:
+    int totalNodes = Collections.list(root.depthFirstEnumeration()).size();
+    return totalNodes;
+  }
+
   /**
    * Inicializa todos os nós
    */   
