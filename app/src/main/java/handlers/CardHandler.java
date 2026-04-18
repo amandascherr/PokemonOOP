@@ -77,6 +77,9 @@ public class CardHandler {
         }
     }
 
+
+    
+
     /**
      * Embaralha e adiciona a pilha de descarte ao deck
      */       

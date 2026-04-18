@@ -60,9 +60,7 @@ public class Enemy extends Entity{
      */   
     public void decideNextMove() {
         decision = random.nextInt(5);
-        if (decision == 4) {
-            Printer.typingEffect(name + " pretende usar Veneno e dar 3 de dano por partida pelas próximas 3 partidas\n", 30);
-        } else if (decision == 3) {
+        if (decision == 3) {
             Printer.typingEffect(name + " pretende usar Proteger e ganhar 6 de escudo + Usar Ataque Rápido e causar 3 de dano + multiplicador de até 1.5x\n", 30);
         } else if (decision == 2){
             Printer.typingEffect(name + " pretende usar Poison e envenenar o Adversário!\n", 30);
