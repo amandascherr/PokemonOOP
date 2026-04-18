@@ -13,10 +13,6 @@ import observer.Publisher;
  */
 public class GameManager {
 
-  // Transformar em GameManger
-  // Criar um GameBuilder -> Rodar a lógica do jogo
-  // Navegar entre nós -> o Nó retorna apenas a lista de inimigos.
-
   Battle battleHandler;
   GameMap map;
   Hero myPokemon;
@@ -24,6 +20,13 @@ public class GameManager {
   Scanner scanner;
   UIHandler uiHandler;
 
+  /**
+   * Construtor da Classe GameManager
+   * 
+   * @param myPokemon Pokémon do jogador
+   * @param publisher Responsável por publicar eventos
+   * @param map Mapa do jogo
+   */
   public GameManager(Hero myPokemon, Publisher publisher, GameMap map){
     this.battleHandler = new Battle();
     this.map = map;
@@ -33,12 +36,12 @@ public class GameManager {
     this.uiHandler = new UIHandler();
   }
   
+  /**
+   * Roda o jogo indeterminadamente. Caso o jogador perca uma batalha ou acabe todos os níveis, o sistema será encerrado.
+   */
   public void Run(){
     while (true) {
       battleHandler.battleFight(this.myPokemon, map.getEnemList(), this.publisher, map);
-      if (myPokemon.getLife() <= 0) {
-        System.exit(0);
-      }
       map.printNextNodes();
       int target = scanner.nextInt();
       scanner.nextLine();

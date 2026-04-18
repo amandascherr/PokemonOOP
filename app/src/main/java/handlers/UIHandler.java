@@ -7,6 +7,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
+import cards.Card;
 import entities.Enemy;
 import entities.Entity;
 import entities.Hero;
@@ -61,6 +62,7 @@ public class UIHandler {
      * 
      * @param myPokemon Pokémon do jogador
      * @param enemiesList Lista de todos os inimigos da batalha
+     * @param map Mapa atual
      */     
     public void announceBattle(Entity myPokemon, ArrayList<Enemy> enemiesList, GameMap map) {
         Printer.clearTerminal();
@@ -177,6 +179,7 @@ public class UIHandler {
      * 
      * @param scanner Capaz de ler a entrada
      * @param myPokemon Pokémon do jogador
+     * @param map Mapa atual
      */
     public void wantToSave(Scanner scanner, Hero myPokemon, GameMap map) {
         int input;
@@ -187,6 +190,7 @@ public class UIHandler {
             Printer.typingEffect("Salvando...", 50);
             Save state = new Save();
             state.life = myPokemon.getLife();
+            state.deck = myPokemon.getCardHandler().getDeck();
             state.path = map.getPath();
             SaveManager.save(state);
         } else {
@@ -200,8 +204,10 @@ public class UIHandler {
      * 
      * @param scanner Capaz de ler a entrada
      * @param myPokemon Pokémon do jogador
+     * @param map Mapa atual
+     * @param everyCard Todas as cartas existentes
      */
-    public void wantToLoad(Scanner scanner, Hero myPokemon, GameMap map) {
+    public void wantToLoad(Scanner scanner, Hero myPokemon, GameMap map, ArrayList<Card> everyCard) {
         int input;
         System.out.println("\n 1. Iniciar novo jogo\n 2. Carregar o último salvamento");
         input = scanner.nextInt();
@@ -210,6 +216,7 @@ public class UIHandler {
             Save data = SaveManager.load();
             if (data != null) {
                 myPokemon.setLife(data.life);
+                myPokemon.getCardHandler().setDeck(data.deck, everyCard);
                 map.setPath(data.path);
                 Printer.typingEffect("Progresso carregado", 50);
             } else {

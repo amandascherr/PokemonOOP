@@ -8,6 +8,12 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import entities.Enemy;
 import tools.Printer;
 
+/**
+ * Classe responsável por representar o mapa do jogo
+ * 
+ * @author Matheus Oliveira
+ * @version 1.0
+ */   
 public class GameMap {
   
   private DefaultMutableTreeNode root;
@@ -15,14 +21,17 @@ public class GameMap {
   private ArrayList<Integer> path = new ArrayList<>();
   private String red = "\u001B[31m";  
 
+  /**
+   * Construtor da Classe GameMap
+   */   
   public GameMap(){
     initNodes();
     this.currentNode = root;
   }
 
   /**
-   * Mostra no terminal quais são os possíveis nós a serem visitados.
-   */
+   * Imprime os nós para os quais é possível seguir
+   */   
   public void printNextNodes(){
     if (currentNode.getChildCount() == 0) {
       Printer.typingEffect("Parabéns! Você concluiu todas as fases! \n", 50);
@@ -37,26 +46,49 @@ public class GameMap {
   }
 
   /**
-   * Move para o próximo Nó
-   */
+   * Move o herói para um nó adjacente
+   * 
+   * @param index Índice do nó alvo
+   */   
   public void moveNode(int index){
     path.add(index);
     this.currentNode = (DefaultMutableTreeNode)currentNode.getChildAt(index);
   }
 
+
+  /**
+   * Retorna a lista de inimigos do nó
+   * 
+   * @return node.getEnemies Inimigos do nó alvo
+   */   
   public ArrayList<Enemy> getEnemList(){
     NodeLevel node = (NodeLevel) currentNode.getUserObject();
     return node.getEnemies();
   }
 
+  /**
+   * Retorna o nó atual
+   * 
+   * @return currentNode Nó atual
+   */   
   public DefaultMutableTreeNode getCurrentNode() {
     return currentNode;
   }
 
+  /**
+   * Retorna o caminho percorrido
+   * 
+   * @return path Lista de identificadores do caminho
+   */   
   public ArrayList<Integer> getPath() {
     return path;
   }
 
+  /**
+   * Define o caminho percorrido pelo herói
+   * 
+   * @param path Lista de identificadores do caminho
+   */   
   public void setPath(ArrayList<Integer> path) {
     this.path = path;
     this.currentNode = root;
@@ -65,13 +97,9 @@ public class GameMap {
     }
   }
 
-  public int getTreeSize(){
-
-    // Simpler way:
-    int totalNodes = Collections.list(root.depthFirstEnumeration()).size();
-    return totalNodes;
-  }
-
+  /**
+   * Inicializa todos os nós
+   */   
   private void initNodes(){
     NodeLevel node1 = new NodeLevel("Jardim Hostil");
     NodeLevel node2 = new NodeLevel("Vulcão Flamejante");
