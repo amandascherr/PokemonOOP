@@ -1,6 +1,7 @@
 package map;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 import javax.swing.tree.DefaultMutableTreeNode;
 
@@ -62,6 +63,13 @@ public class GameMap {
     for (int index : path) {
         this.currentNode = (DefaultMutableTreeNode) currentNode.getChildAt(index);
     }
+  }
+
+  public int getTreeSize(){
+
+    // Simpler way:
+    int totalNodes = Collections.list(root.depthFirstEnumeration()).size();
+    return totalNodes;
   }
 
   private void initNodes(){
