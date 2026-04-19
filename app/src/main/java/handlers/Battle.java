@@ -268,7 +268,7 @@ public class Battle {
                 enemy.addShield(6);
                 Printer.typingEffect("---> " + enemy.getName() + " usou Proteger e ganhou 6 de escudo!", 30); 
                 enemy.attack(myPokemon, "Ataque Rápido", 3);
-            } else if (enemy.decision == 2 || enemy.decision == 1){
+            } else if (enemy.decision == 2){
                 Printer.typingEffect("---> " + enemy.getName() + " usou Poison e Envenenou o adversário!\n", 30); 
                 enemy.enemyPoisonPlayer(myPokemon, publisher);
             }  

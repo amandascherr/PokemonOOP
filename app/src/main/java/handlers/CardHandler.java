@@ -4,8 +4,6 @@ import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 
-import javax.swing.tree.DefaultMutableTreeNode;
-
 import cards.Card;
 import entities.Entity;
 import entities.Hero;
@@ -78,7 +76,13 @@ public class CardHandler {
     }
 
 
+    public int getDeckSize(){
+        return playerDeck.size();
+    }
     
+    public int getDiscardSize(){
+        return discard.size();
+    }
 
     /**
      * Embaralha e adiciona a pilha de descarte ao deck

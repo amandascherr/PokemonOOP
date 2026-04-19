@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Test;
 import cards.ConfusionCard;
 import cards.DamageCard;
 import cards.PoisonCard;
+import cards.ShieldCard;
 import entities.Enemy;
 import entities.Hero;
 import map.GameMap;
@@ -25,9 +26,10 @@ public class Tests {
     Hero myPokemon = new Hero("Pikachu", 80, 30, red);
     CardHandler handler = myPokemon.getCardHandler();
 
-    handler.addCard(new DamageCard("Choque do Trovão", 4, 12));
-    handler.addCard(new DamageCard("Trovoada", 3, 10));
-    handler.addCard(new DamageCard("Trovoada", 3, 10));
+    handler.addCard(new DamageCard("Choque do Trovão", 0, 4, 12));
+    handler.addCard(new DamageCard("Trovoada", 1, 3, 10));
+    handler.addCard(new ShieldCard("Para-raio", 3, 6, 10));
+    handler.addCard(new DamageCard("Trovoada", 1, 3, 10));
 
 
     Enemy enemy = new Enemy("Blastoise", 100, 3, "Canhão d'água", red);
@@ -36,16 +38,19 @@ public class Tests {
     handler.buyCurCard();
     myPokemon.use(0, enemy);
 
-    assertTrue(
-      enemy.getLife() <= bef_int - 12 && enemy.getLife() >= bef_int - 19
-  );
-      bef_int = enemy.getLife(); 
+    assertTrue(enemy.getLife() <= bef_int - 12 && enemy.getLife() >= bef_int - 19);
+    bef_int = enemy.getLife(); 
     handler.buyCurCard();
     handler.useCard(myPokemon, 0, enemy);
     assertEquals(enemy.getLife() <= bef_int - 10 && enemy.getLife() >= bef_int - (10 * 1.6), true);
 
+    handler.buyCurCard();
+    handler.useCard(myPokemon, 0, enemy);
+
+    assertTrue(myPokemon.getShield() > 0);
+
     assertEquals(handler.getDeckSize(), 1);
-    assertEquals(handler.getDiscardSize(), 2);
+    assertEquals(handler.getDiscardSize(), 3);
   }
 
   @Test
@@ -54,8 +59,8 @@ public class Tests {
     Hero myPokemon = new Hero("Pikachu", 80, 30, red);
     CardHandler handler = myPokemon.getCardHandler();
     Publisher publisher = new Publisher();
-    handler.addCard(new PoisonCard("Picada Venenosa", 2, publisher));
-    handler.addCard(new DamageCard("Trovoada", 3, 10));
+    handler.addCard(new PoisonCard("Picada Venenosa",0, 2, publisher));
+    handler.addCard(new DamageCard("Trovoada", 1, 3, 10));
 
     Enemy enemy = new Enemy("Blastoise", 100, 3, "Canhão d'água", red);
 
@@ -129,8 +134,8 @@ public class Tests {
     Hero myPokemon = new Hero("Pikachu", 80, 30, red);
     CardHandler handler = myPokemon.getCardHandler();
     Publisher publisher = new Publisher();
-    handler.addCard(new ConfusionCard("Raio Confuso", 2, publisher));
-    handler.addCard(new DamageCard("Trovoada", 3, 10));
+    handler.addCard(new ConfusionCard("Raio Confuso",0, 2, publisher));
+    handler.addCard(new DamageCard("Trovoada",1, 3, 10));
     Battle battle = new Battle();
 
 
@@ -146,7 +151,9 @@ public class Tests {
     int bef_life = enemy.getLife();
     battle.enemyShift(myPokemon, enemy, publisher, enemiesList);
     assertTrue(enemy.getLife() <= 95 && enemy.getLife() >= 92);
+    assertTrue(enemy.getState().equals("confused"));
     publisher.sendNotification("EndEnemy");
+    assertTrue(enemy.getState().equals("normal"));
     assertTrue(enemy.getEffectsName().isEmpty());
   }
 
