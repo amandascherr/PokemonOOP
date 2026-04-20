@@ -1,9 +1,8 @@
 package handlers;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.util.ArrayList;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 import entities.Enemy;
@@ -12,6 +11,9 @@ import observer.Publisher;
 
 public class BattleTest {
 
+  /**
+   * Testa o funcionamento do turno do inimigo.
+   */
   @Test
   void testEnemyShift(){
     Battle battle = new Battle();
@@ -25,7 +27,6 @@ public class BattleTest {
     enemy.decideNextMove();
 
     battle.enemyShift(myPokemon, enemy, publisher, enemiesList);
-    int bef_life = myPokemon.getLife();
     int decision = enemy.decision;
         if (decision == 3) {
             assertTrue(enemy.getShield() == 6);

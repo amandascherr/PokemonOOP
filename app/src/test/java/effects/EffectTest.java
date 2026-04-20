@@ -1,9 +1,8 @@
 package effects;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.util.ArrayList;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 import cards.ConfusionCard;
@@ -66,7 +65,6 @@ public class EffectTest {
     assertTrue(enemy.getEffectsName().get(0).equals("Confuso"));
 
     publisher.sendNotification("EndPlayer");
-    int bef_life = enemy.getLife();
     battle.enemyShift(myPokemon, enemy, publisher, enemiesList);
     assertTrue(enemy.getLife() <= 95 && enemy.getLife() >= 92);
     assertTrue(enemy.getState().equals("confused"));

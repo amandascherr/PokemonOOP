@@ -97,6 +97,10 @@ public class GameMap {
     }
   }
 
+  /**
+   * Devolve a quantidade total de nós na árvore
+   * @return Quantidade total de nós.
+   */
   public int getTreeSize(){
 
     // Simpler way:

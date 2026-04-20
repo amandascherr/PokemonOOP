@@ -8,6 +8,10 @@ import org.junit.jupiter.api.Test;
 
 public class GameMapTest {
 
+
+  /**
+   * Testa se o mapa foi construído corretamente.
+   */
    @Test
   void tesBuildtMap()
   {
@@ -16,6 +20,9 @@ public class GameMapTest {
     assertTrue(map.getTreeSize() == 11);
   }
 
+  /**
+   * Testa o caminho no mapa.
+   */
   @Test
   void testPathMap(){
     GameMap map = new GameMap();

@@ -76,10 +76,18 @@ public class CardHandler {
     }
 
 
+    /**
+     * Devolve o tamanho do deck do jogador.
+     * @return Tamanho do deck.
+     */
     public int getDeckSize(){
         return playerDeck.size();
     }
-    
+
+    /**
+     * Devolve o tamanho da lista de descarte.
+     * @return Tamanho do descarte
+     */
     public int getDiscardSize(){
         return discard.size();
     }

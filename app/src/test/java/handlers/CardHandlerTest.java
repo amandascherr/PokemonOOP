@@ -12,6 +12,9 @@ import entities.Hero;
 public class CardHandlerTest {
   
  
+  /**
+   * Testa a função UseCard do CardHandler.
+   */
   @Test
   void testUseCard(){
     String red = "\u001B[31m";  
