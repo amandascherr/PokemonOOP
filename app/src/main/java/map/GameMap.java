@@ -137,32 +137,32 @@ public class GameMap {
     DefaultMutableTreeNode nodeTree10 = new DefaultMutableTreeNode(node11);
 
     // node1
-    node1.addEnemy(new Enemy("Jigglypuff", 1, 3, "Cantar", red));
+    node1.addEnemy(new Enemy("Jigglypuff", 10, 3, "Cantar", red));
     // node2
-    node2.addEnemy(new Enemy("Charmander", 1, 3, "Lança-Chamas", red));
+    node2.addEnemy(new Enemy("Charmander", 20, 3, "Lança-Chamas", red));
     // node3
-    node3.addEnemy(new Enemy("Bulbasaur", 1, 3, "Vinhas", red));
+    node3.addEnemy(new Enemy("Bulbasaur", 20, 3, "Vinhas", red));
     // node4
-    node4.addEnemy(new Enemy("Squirtle", 1, 3, "Jato d'água", red));
+    node4.addEnemy(new Enemy("Squirtle", 20, 3, "Jato d'água", red));
     // node5
-    node5.addEnemy(new Enemy("Charmander", 1, 3, "Lança-Chamas", red));
-    node5.addEnemy(new Enemy("Snorlax", 1, 3, "Ronco", red));
+    node5.addEnemy(new Enemy("Charmander", 20, 3, "Lança-Chamas", red));
+    node5.addEnemy(new Enemy("Snorlax", 30, 3, "Ronco", red));
     // node6
-    node6.addEnemy(new Enemy("Charizard", 1, 3, "Explosão", red));
+    node6.addEnemy(new Enemy("Charizard", 40, 3, "Explosão", red));
     // node7
-    node7.addEnemy(new Enemy("Bulbasaur", 1, 3, "Vinhas", red));
-    node7.addEnemy(new Enemy("Mimikyu", 1, 3, "Sombras", red));
+    node7.addEnemy(new Enemy("Bulbasaur", 20, 3, "Vinhas", red));
+    node7.addEnemy(new Enemy("Mimikyu", 30, 3, "Sombras", red));
     // node8
-    node8.addEnemy(new Enemy("Gengar", 1, 3, "Garra Sombria", red));
+    node8.addEnemy(new Enemy("Gengar", 40, 3, "Garra Sombria", red));
     // node9
-    node9.addEnemy(new Enemy("Squirtle", 1, 3, "Jato d'água", red));
-    node9.addEnemy(new Enemy("Mew", 1, 3, "Psíquico", red));
+    node9.addEnemy(new Enemy("Squirtle", 20, 3, "Jato d'água", red));
+    node9.addEnemy(new Enemy("Mew", 30, 3, "Psíquico", red));
     // node10
-    node10.addEnemy(new Enemy("Blastoise", 1, 3, "Canhão d'água", red));
+    node10.addEnemy(new Enemy("Blastoise", 40, 3, "Canhão d'água", red));
     // node11
-    node11.addEnemy(new Enemy("Charmander", 1, 3, "Lança-Chamas", red));
-    node11.addEnemy(new Enemy("Bulbasaur", 1, 3, "Vinhas", red));
-    node11.addEnemy(new Enemy("Squirtle", 1, 3, "Jato d'água", red));
+    node11.addEnemy(new Enemy("Charmander", 20, 3, "Lança-Chamas", red));
+    node11.addEnemy(new Enemy("Bulbasaur", 20, 3, "Vinhas", red));
+    node11.addEnemy(new Enemy("Squirtle", 20, 3, "Jato d'água", red));
 
 
     // Caminhos entre nós

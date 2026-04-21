@@ -1,6 +1,6 @@
 # Pokémon Showdown!
 
-Sistema de batalha baseado em turnos alternados, com temática inspirada em Pokémon 
+Avance por diferentes níveis através de um sistema de batalha baseado em turnos alternados, com temática inspirada em Pokémon 
     
 ### Interface
 
@@ -68,6 +68,8 @@ As ações de inimigos são decididas aleatoriamente, sendo que cada um decide s
 
 - É possível salvar o estado do jogo após vencer uma batalha e avançar para o nível seguinte. Atualmente, os seguintes atributos são salvos: Vida do jogador, deque de cartas, nível atual
 
+- O projeto contém testes automatizados para a verificação da funcionalidade do código.
+
 ### Mapa de Níveis
 
 <img width="811" height="484" alt="image" src="https://github.com/user-attachments/assets/71071039-7e5c-4d9c-84ad-da20e8d63754" />
@@ -98,11 +100,22 @@ Para obter a documentação completa do código no formato javadoc, basta rodar 
 
 Agora, basta verificar abrindo app/build/docs/javadoc/index.html
 
+### Testes Automatizados
+
+Para executar os testes automatizados e obter um relatório completo a respeito, rode o seguinte comando na pasta root do projeto:
+
+    ./gradlew test jacocoTestReport
+
+Agora, basta verificar os status dos testes abrindo app/build/reports/tests/test/index.html
+
+Já para verificar o relatório de cobertura do código, abra app/build/reports/jacoco/test/html/index.html
+
 ### Requisitos Mínimos
 
     JDK 25
     Gradle 9.4.1
 
 ### Sistema Operacional
+
     Linux
     MacOS
