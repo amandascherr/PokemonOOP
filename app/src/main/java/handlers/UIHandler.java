@@ -206,8 +206,9 @@ public class UIHandler {
      * @param myPokemon Pokémon do jogador
      * @param map Mapa atual
      * @param everyCard Todas as cartas existentes
+     * @return True se o jogo foi carregado, False se não
      */
-    public void wantToLoad(Scanner scanner, Hero myPokemon, GameMap map, ArrayList<Card> everyCard) {
+    public boolean wantToLoad(Scanner scanner, Hero myPokemon, GameMap map, ArrayList<Card> everyCard) {
         int input;
         System.out.println("\n 1. Iniciar novo jogo\n 2. Carregar o último salvamento");
         input = scanner.nextInt();
@@ -219,6 +220,8 @@ public class UIHandler {
                 myPokemon.getCardHandler().setDeck(data.deck, everyCard);
                 map.setPath(data.path);
                 Printer.typingEffect("Progresso carregado", 50);
+                Printer.clearTerminal();
+                return true;
             } else {
                 Printer.typingEffect("Não há arquivo salvo ou ele foi corrompido. Iniciando novo jogo...", 50);
             }
@@ -226,5 +229,6 @@ public class UIHandler {
             Printer.typingEffect("Iniciando novo jogo...", 50);
         }
         Printer.clearTerminal();
+        return false;
     }
 }

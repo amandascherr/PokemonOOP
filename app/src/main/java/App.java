@@ -69,16 +69,16 @@ public class App {
     everyCard.add(poison);
     everyCard.add(confusion);
 
-    for (Card card : everyCard) {
-      myPokemon.getCardHandler().addCard(card);
-    }
-
     GameManager manager = new GameManager(myPokemon, publisher, map);
     
     // Introdução
     uiHandler.playIntro(scanner);
     
-    uiHandler.wantToLoad(scanner, myPokemon, map, everyCard);
+    if (!uiHandler.wantToLoad(scanner, myPokemon, map, everyCard)) {
+      for (Card card : everyCard) {
+        myPokemon.getCardHandler().addCard(card);
+      }
+    }
 
     manager.Run();
 
