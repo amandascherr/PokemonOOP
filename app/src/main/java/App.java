@@ -54,7 +54,7 @@ public class App {
     ConfusionCard confusion = new ConfusionCard("Raio Confuso", 2, 11, publisher);
 
     // Instancia as entidades principais
-    Hero myPokemon = new Hero("Pikachu", 90, 4, blue);
+    Hero myPokemon = new Hero("Pikachu", 80, 4, blue);
     
     // Adiciona a quantidade adequada de cada carta ao deque
     everyCard.add(thunderbolt);

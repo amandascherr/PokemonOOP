@@ -40,12 +40,12 @@ public class Paralyze extends Effect {
     if(owner instanceof Hero && state.equals("EndPlayer")){
       boolean zeroStacks = super.beNotified(state);
       if(zeroStacks)
-        owner.setEntityState("Normal");
+        owner.setEntityState("normal");
       return zeroStacks;
     } else if (owner instanceof Enemy && state.equals("EndEnemy")){
       boolean zeroStacks = super.beNotified(state);
       if(zeroStacks)
-        owner.setEntityState("Normal");
+        owner.setEntityState("normal");
         return zeroStacks;    
     }
       return false;

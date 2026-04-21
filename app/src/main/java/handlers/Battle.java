@@ -86,6 +86,13 @@ public class Battle {
                 enemyShift(myPokemon, enemiesList.get(i), publisher, enemiesList);
             }
 
+            if (isEveryEnemyDead(enemiesList)) {
+                uiHandler.victory(myPokemon, enemiesList);
+                myPokemon.getCardHandler().discardCurCards();
+                myPokemon.getCardHandler().discardToDeck();
+                return;
+            }
+
             publisher.sendNotification("EndEnemy");
             if (!myPokemon.isAlive()) {
                 uiHandler.defeat(myPokemon, enemiesList.get(0));
@@ -278,6 +285,8 @@ public class Battle {
         } else if (enemy.getState().equals("confused")){
             Random rand = new Random();
             enemy.attack(enemiesList.get(rand.nextInt(enemiesList.size())), enemy.mainAttack, 5);
+        } else if (enemy.getState().equals("Paralyzed")){
+            Printer.typingEffect("---> " + enemy.getName() + " está paralisado e não pôde atacar!", 30); 
         }
 
         try {
