@@ -10,7 +10,7 @@ import cards.DamageCard;
 import cards.PoisonCard;
 import entities.Enemy;
 import entities.Hero;
-import handlers.Battle;
+import events.Battle;
 import handlers.CardHandler;
 import observer.Publisher;
 

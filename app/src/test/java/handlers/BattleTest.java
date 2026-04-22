@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import entities.Enemy;
 import entities.Hero;
+import events.Battle;
 import observer.Publisher;
 
 public class BattleTest {

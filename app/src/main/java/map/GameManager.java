@@ -2,7 +2,7 @@ package map;
 import java.util.Scanner;
 
 import entities.Hero;
-import handlers.Battle;
+import events.Battle;
 import handlers.UIHandler;
 import observer.Publisher;
 
