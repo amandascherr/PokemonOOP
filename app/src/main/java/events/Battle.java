@@ -32,10 +32,10 @@ public class Battle extends Event{
     /**
      * Construtor padrão da classe GameHandler
      */
-    public Battle(Hero myPokemon, ArrayList<Enemy> enemiesList, Publisher publisher, GameMap map) {
+    public Battle(Hero myPokemon, ArrayList<Enemy> enemiesList, GameMap map) {
         this.myPokemon = myPokemon;
         this.enemiesList = enemiesList;
-        this.publisher = publisher;
+        this.publisher = new Publisher();
         this.map = map;
     }
 
@@ -88,6 +88,7 @@ public class Battle extends Event{
                 uiHandler.victory(myPokemon, enemiesList);
                 myPokemon.getCardHandler().discardCurCards();
                 myPokemon.getCardHandler().discardToDeck();
+                onVictory();
                 return;
             }
             
@@ -102,6 +103,7 @@ public class Battle extends Event{
                 uiHandler.victory(myPokemon, enemiesList);
                 myPokemon.getCardHandler().discardCurCards();
                 myPokemon.getCardHandler().discardToDeck();
+                onVictory();
                 return;
             }
 
@@ -112,6 +114,10 @@ public class Battle extends Event{
                 return;
             }
         }
+    }
+
+    private void onVictory(){
+        myPokemon.addGold(5);
     }
 
     /**

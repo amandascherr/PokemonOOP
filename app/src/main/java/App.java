@@ -35,7 +35,6 @@ public class App {
     Scanner scanner = new Scanner(System.in);
     UIHandler uiHandler = new UIHandler();
     ArrayList<Card> everyCard = new ArrayList<Card>();
-    GameMap map = new GameMap();
     String blue = "\u001B[34m";
     
     Publisher publisher = new Publisher();
@@ -55,7 +54,8 @@ public class App {
 
     // Instancia as entidades principais
     Hero myPokemon = new Hero("Pikachu", 80, 4, blue);
-    
+    GameMap map = new GameMap(myPokemon);
+
     // Adiciona a quantidade adequada de cada carta ao deque
     everyCard.add(thunderbolt);
     everyCard.add(thunder);

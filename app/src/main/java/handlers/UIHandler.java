@@ -66,7 +66,7 @@ public class UIHandler {
      */     
     public void announceBattle(Entity myPokemon, ArrayList<Enemy> enemiesList, GameMap map) {
         Printer.clearTerminal();
-        NodeLevel thisNode = (NodeLevel) map.getCurrentNode().getUserObject();
+        NodeLevel thisNode = map.getCurrentNode();
         SoundEffect.stopSound();
         SoundEffect.playSound("sounds/battle_trainer.wav");
         System.out.println("\n========= Batalha encontrada! =========");

@@ -1,8 +1,7 @@
 package map;
 
-import java.util.ArrayList;
-
-import entities.Enemy;
+import events.Battle;
+import events.Event;
 
 /**
  * Classe para controlar as informações de um nó no mapa.
@@ -12,40 +11,25 @@ import entities.Enemy;
 public class NodeLevel {
   
     /** Lista de inimigos do nível */
-    ArrayList<Enemy> enemiesList = new ArrayList<>();
     /** Nome do nível */
     private String name;
+
+    /** Evento do nível */
+    private Event event;
 
     /**
      * Construtor da Classe NodeLevel
      * 
      * @param name Nome do nível
+     * @param event evento do nível
      */
-    public NodeLevel(String name){
+    public NodeLevel(String name, Battle event){
       this.name = name;
+      this.event = event;
     }
-
-    /**
-     * Adiciona um inimigo ao nível
-     * 
-     * @param enemy Inimigo a ser adicionado
-     */
-    public void addEnemy(Enemy enemy){
-      enemiesList.add(enemy);
-    }
-
-    /**
-     * Retorna a lista de inimigos do nível
-     * 
-     * @return enemiesCopy Lista de inimigos do nível
-     */
-    public ArrayList<Enemy> getEnemies(){
-      ArrayList<Enemy> enemiesCopy = new ArrayList<>();
-      for (int i =0; i < enemiesList.size(); i++){
-        enemiesCopy.add(enemiesList.get(i));
-      }
-
-      return enemiesCopy;
+    
+    public void start(){
+      event.start();
     }
 
     /**

@@ -53,12 +53,14 @@ public class EffectTest {
     Publisher publisher = new Publisher();
     handler.addCard(new ConfusionCard("Raio Confuso",0, 2, publisher));
     handler.addCard(new DamageCard("Trovoada",1, 3, 10));
-    Battle battle = new Battle();
 
 
     Enemy enemy = new Enemy("Blastoise", 100, 3, "Canhão d'água", red);
     ArrayList<Enemy> enemiesList = new ArrayList<Enemy>();
+    
     enemiesList.add(enemy);
+    Battle battle = new Battle(myPokemon, enemiesList, null);
+
     handler.buyCurCard();
     myPokemon.use(0, enemy);
     assertTrue(enemy.getEffectsName().size() == 1);

@@ -23,7 +23,7 @@ public class Printer {
      */
     public static void sleep(int time){
         try {
-            Thread.sleep(time); 
+            Thread.sleep(time/100); 
             
         } catch (InterruptedException e) {
         }

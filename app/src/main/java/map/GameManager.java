@@ -2,9 +2,9 @@ package map;
 import java.util.Scanner;
 
 import entities.Hero;
-import events.Battle;
 import handlers.UIHandler;
 import observer.Publisher;
+import tools.Printer;
 
 /**
  * Classe para controlar o estado do jogo enquanto no mapa.
@@ -13,7 +13,6 @@ import observer.Publisher;
  */
 public class GameManager {
 
-  Battle battleHandler;
   GameMap map;
   Hero myPokemon;
   Publisher publisher;
@@ -28,7 +27,6 @@ public class GameManager {
    * @param map Mapa do jogo
    */
   public GameManager(Hero myPokemon, Publisher publisher, GameMap map){
-    this.battleHandler = new Battle();
     this.map = map;
     this.myPokemon = myPokemon;
     this.publisher = publisher;
@@ -41,7 +39,8 @@ public class GameManager {
    */
   public void Run(){
     while (true) {
-      battleHandler.battleFight(this.myPokemon, map.getEnemList(), this.publisher, map);
+      map.getCurrentNode().start();
+      Printer.typingEffect("Seu Ouro: " + myPokemon.getGold() + "\n", 30);
       map.printNextNodes();
       int target = scanner.nextInt();
       scanner.nextLine();
