@@ -116,6 +116,10 @@ public class Battle extends Event{
         }
     }
 
+
+    /**
+     * Concede 5 de ouro para o jogador ao vencer uma batalha.
+     */
     private void onVictory(){
         myPokemon.addGold(5);
     }
