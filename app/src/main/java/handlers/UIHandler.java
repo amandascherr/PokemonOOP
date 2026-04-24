@@ -163,7 +163,7 @@ public class UIHandler {
     }
 
     /**
-     * Roda a cena de derrota do jogo
+     * Roda a cena de derrota do jogo em caso de batalha
      * 
      * @param myPokemon Pokémon do jogador
      * @param enemy Inimigo principal da batalha
@@ -171,6 +171,18 @@ public class UIHandler {
     public void defeat(Entity myPokemon, Entity enemy) {
         SoundEffect.stopSound();
         System.out.println("======= " + myPokemon.getName() + " desmaiou! " + enemy.getName() + " venceu a batalha! =======");
+        Printer.typingEffect("======= DERROTA =======\n", 30);
+    }
+
+     /**
+     * Roda a cena de derrota do jogo em caso de não estar em batalha
+     * 
+     * @param myPokemon Pokémon do jogador
+     * 
+     */
+    public void defeat(Entity myPokemon) {
+        SoundEffect.stopSound();
+        System.out.println("======= " + myPokemon.getName() + " desmaiou! ");
         Printer.typingEffect("======= DERROTA =======\n", 30);
     }
 

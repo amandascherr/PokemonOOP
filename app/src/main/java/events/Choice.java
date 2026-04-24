@@ -1,8 +1,10 @@
 package events;
 
+import java.util.Random;
 import java.util.Scanner;
 
 import entities.Hero;
+import events.strategy.ConcreteStrategyCard;
 import events.strategy.Context;
 import tools.Printer;
 
@@ -14,6 +16,9 @@ public class Choice extends Event{
   Scanner scanner = new Scanner(System.in);
   /** Variável do Jogador */
   Hero myPokemon;
+  /** Estratégia da carta */
+  ConcreteStrategyCard strategyCard;
+
 
   /**
    * Construtor da classe
@@ -22,6 +27,7 @@ public class Choice extends Event{
   public Choice(Hero myPokemon){
     context = new Context();
     this.myPokemon = myPokemon;
+    strategyCard = new ConcreteStrategyCard();
   }
 
   /**
@@ -32,6 +38,7 @@ public class Choice extends Event{
     int choice = input();
     if(choice == 1){
       // ConcreteStrategyCard
+      context.setStrategy(strategyCard);
     } else if (choice == 2){
       // ConcreteStrategyLife
     } else if (choice == 3){
@@ -42,7 +49,10 @@ public class Choice extends Event{
       return;
     }
 
-    context.executeStrategy(myPokemon);
+    Random random = new Random();
+    
+
+    context.executeStrategy(myPokemon, (random.nextInt(100) >= 60));
 
   }
 

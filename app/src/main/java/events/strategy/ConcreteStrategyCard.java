@@ -13,10 +13,9 @@ public class ConcreteStrategyCard implements Strategy {
    * @param myPokemon É o jogador. 
    */
   @Override
-  public void execute(Hero myPokemon) {
+  public void execute(Hero myPokemon, boolean luck) {
     Random random = new Random();
-    int randomNumber = random.nextInt(100);
-    if (randomNumber >= 60){
+    if (luck){
       // Ganha carta
       myPokemon.getCardHandler().addCard(CardHandler.everyCard.get(random.nextInt(CardHandler.everyCard.size())));
     } else {

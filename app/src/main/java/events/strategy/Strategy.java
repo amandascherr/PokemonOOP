@@ -4,6 +4,6 @@ import entities.Hero;
 
 public interface Strategy {
 
-  public void execute(Hero myPokemon);
+  public void execute(Hero myPokemon, boolean luck);
 
 }

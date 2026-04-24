@@ -231,6 +231,7 @@ public abstract class Entity {
      */   
     public void setLife(int life){
         this.life = life;
+        isAlive();
     }
 
     /**
