@@ -70,6 +70,9 @@ public class Hero extends Entity {
      */
     public void addGold(int gold){
         this.gold += gold;
+        if (this.gold <= 0){
+            this.gold = 0;
+        }
     }
 
 }

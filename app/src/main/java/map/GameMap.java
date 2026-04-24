@@ -8,6 +8,7 @@ import javax.swing.tree.DefaultMutableTreeNode;
 import entities.Enemy;
 import entities.Hero;
 import events.Battle;
+import events.Campfire;
 import tools.Printer;
 
 /**
@@ -147,7 +148,7 @@ public class GameMap {
     enemiesList11.add(new Enemy("Squirtle", 20, 3, "Jato d'água", red));
 
 
-    NodeLevel node1 = new NodeLevel("Jardim Hostil", new Battle(myPokemon, enemiesList1, this));
+    NodeLevel node1 = new NodeLevel("Jardim Hostil", new Campfire(myPokemon));//new Battle(myPokemon, enemiesList1, this)
     NodeLevel node2 = new NodeLevel("Vulcão Flamejante", new Battle(myPokemon, enemiesList2, this));
     NodeLevel node3 = new NodeLevel("Bosque Assustador", new Battle(myPokemon, enemiesList3, this));
     NodeLevel node4 = new NodeLevel("Praia Perigosa", new Battle(myPokemon, enemiesList4, this));

@@ -40,6 +40,7 @@ public class GameManager {
   public void Run(){
     while (true) {
       map.getCurrentNode().start();
+      Printer.clearTerminal();
       if(!myPokemon.alive){
         uiHandler.defeat(myPokemon);
       }

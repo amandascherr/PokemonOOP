@@ -2,8 +2,10 @@ package events.strategy;
 
 import java.util.Random;
 
+import cards.Card;
 import entities.Hero;
 import handlers.CardHandler;
+import tools.Printer;
 
 public class ConcreteStrategyCard implements Strategy {
 
@@ -17,10 +19,14 @@ public class ConcreteStrategyCard implements Strategy {
     Random random = new Random();
     if (luck){
       // Ganha carta
-      myPokemon.getCardHandler().addCard(CardHandler.everyCard.get(random.nextInt(CardHandler.everyCard.size())));
+      Card card = CardHandler.everyCard.get(random.nextInt(CardHandler.everyCard.size()));
+      myPokemon.getCardHandler().addCard(card);
+      Printer.typingEffect("Voce recebeu a carta " + card.getName() + "!\n", 30);
     } else {
       // Perde Carta
-      myPokemon.getCardHandler().removeCard();
+      
+      Card card = myPokemon.getCardHandler().removeCard();
+      Printer.typingEffect("A carta: " + card.getName() + " foi removida do seu deck!\n", 30);
     }
   }
   

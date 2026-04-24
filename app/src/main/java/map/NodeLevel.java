@@ -1,6 +1,5 @@
 package map;
 
-import events.Battle;
 import events.Event;
 
 /**
@@ -23,7 +22,7 @@ public class NodeLevel {
      * @param name Nome do nível
      * @param event evento do nível
      */
-    public NodeLevel(String name, Battle event){
+    public NodeLevel(String name, Event event){
       this.name = name;
       this.event = event;
     }

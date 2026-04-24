@@ -54,9 +54,11 @@ public class CardHandler {
     /**
      * Remove carta do Deck Aleatoriamente
      */
-    public void removeCard(){
+    public Card removeCard(){
         Random random = new Random();
-        playerDeck.remove(playerDeck.get(random.nextInt(playerDeck.size())));
+        Card card = playerDeck.get(random.nextInt(playerDeck.size()));
+        playerDeck.remove(card);
+        return card;
     }
 
 
