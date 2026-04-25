@@ -213,4 +213,14 @@ public class CardHandler {
             }
         }
     }
+
+    /**
+     * Getter para ter um deck do jogador
+     * @return O deck do Jogador
+     */
+    public ArrayList<Card> getPlayerDeck(){
+        return playerDeck;
+    }
+
 }
+
