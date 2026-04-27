@@ -3,6 +3,7 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Random;
 
 import cards.Card;
 import entities.Entity;
@@ -18,6 +19,9 @@ import tools.Printer;
  * @version 1.0
  */
 public class CardHandler {
+
+
+    public static ArrayList<Card> everyCard = new ArrayList<Card>();
 
     /** Deck do jogador */
     ArrayList<Card> playerDeck = new ArrayList<Card>();
@@ -46,6 +50,17 @@ public class CardHandler {
         if(playerDeck.isEmpty())
             discardToDeck();
     }
+
+    /**
+     * Remove carta do Deck Aleatoriamente
+     */
+    public Card removeCard(){
+        Random random = new Random();
+        Card card = playerDeck.get(random.nextInt(playerDeck.size()));
+        playerDeck.remove(card);
+        return card;
+    }
+
 
     /**
      * Descarta a mão atual do jogador para a pilha de descarte
@@ -198,4 +213,14 @@ public class CardHandler {
             }
         }
     }
+
+    /**
+     * Getter para ter um deck do jogador
+     * @return O deck do Jogador
+     */
+    public ArrayList<Card> getPlayerDeck(){
+        return playerDeck;
+    }
+
 }
+

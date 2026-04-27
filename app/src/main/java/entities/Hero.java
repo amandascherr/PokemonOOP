@@ -13,6 +13,8 @@ public class Hero extends Entity {
     
     /** Gerenciador de deck */
     private CardHandler cardHandler;
+    /** Dinheiro do jogador */
+    private int gold;
 
     /**
      * Construtor do herói
@@ -53,6 +55,24 @@ public class Hero extends Entity {
     public CardHandler getCardHandler()
     {
         return cardHandler;
+    }
+
+    /**
+     * Devolve a quantidade de ouro
+     * @return Ouro do jogador
+     */
+    public int getGold(){
+        return gold;
+    }
+    /**
+     * ADiciona ouro ao jogador.
+     * @param gold
+     */
+    public void addGold(int gold){
+        this.gold += gold;
+        if (this.gold <= 0){
+            this.gold = 0;
+        }
     }
 
 }

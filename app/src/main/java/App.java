@@ -1,4 +1,3 @@
-import java.util.ArrayList;
 import java.util.Scanner;
 
 import cards.Card;
@@ -8,6 +7,7 @@ import cards.ParalyzeCard;
 import cards.PoisonCard;
 import cards.ShieldCard;
 import entities.Hero;
+import handlers.CardHandler;
 import handlers.UIHandler;
 import map.GameManager;
 import map.GameMap;
@@ -26,6 +26,8 @@ public class App {
   public App() {
   }
 
+
+
     /**
    * Executa o projeto
    *
@@ -34,8 +36,6 @@ public class App {
   public static void main(String[] args){
     Scanner scanner = new Scanner(System.in);
     UIHandler uiHandler = new UIHandler();
-    ArrayList<Card> everyCard = new ArrayList<Card>();
-    GameMap map = new GameMap();
     String blue = "\u001B[34m";
     
     Publisher publisher = new Publisher();
@@ -55,27 +55,28 @@ public class App {
 
     // Instancia as entidades principais
     Hero myPokemon = new Hero("Pikachu", 80, 4, blue);
-    
+    GameMap map = new GameMap(myPokemon);
+
     // Adiciona a quantidade adequada de cada carta ao deque
-    everyCard.add(thunderbolt);
-    everyCard.add(thunder);
-    everyCard.add(electroBall);
-    everyCard.add(tackle);
-    everyCard.add(quickAttack);
-    everyCard.add(lightningRod);
-    everyCard.add(protect);
-    everyCard.add(lastTry);
-    everyCard.add(paralyze);
-    everyCard.add(poison);
-    everyCard.add(confusion);
+    CardHandler.everyCard.add(thunderbolt);
+    CardHandler.everyCard.add(thunder);
+    CardHandler.everyCard.add(electroBall);
+    CardHandler.everyCard.add(tackle);
+    CardHandler.everyCard.add(quickAttack);
+    CardHandler.everyCard.add(lightningRod);
+    CardHandler.everyCard.add(protect);
+    CardHandler.everyCard.add(lastTry);
+    CardHandler.everyCard.add(paralyze);
+    CardHandler.everyCard.add(poison);
+    CardHandler.everyCard.add(confusion);
 
     GameManager manager = new GameManager(myPokemon, publisher, map);
     
     // Introdução
     uiHandler.playIntro(scanner);
     
-    if (!uiHandler.wantToLoad(scanner, myPokemon, map, everyCard)) {
-      for (Card card : everyCard) {
+    if (!uiHandler.wantToLoad(scanner, myPokemon, map, CardHandler.everyCard)) {
+      for (Card card : CardHandler.everyCard) {
         myPokemon.getCardHandler().addCard(card);
       }
     }

@@ -15,7 +15,7 @@ public class GameMapTest {
    @Test
   void tesBuildtMap()
   {
-    GameMap map = new GameMap();
+    GameMap map = new GameMap(null);
 
     assertTrue(map.getTreeSize() == 11);
   }
@@ -25,13 +25,13 @@ public class GameMapTest {
    */
   @Test
   void testPathMap(){
-    GameMap map = new GameMap();
+    GameMap map = new GameMap(null);
     ArrayList<Integer> path = new ArrayList<Integer>();
     path.add(0);
     path.add(1);
 
     map.setPath(path);
-    NodeLevel node = (NodeLevel)(map.getCurrentNode().getUserObject());
+    NodeLevel node = (map.getCurrentNode());
     System.out.println(node.getName());
     assertTrue(node.getName().equals("Lava Impiedosa"));
   }

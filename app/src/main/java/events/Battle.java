@@ -1,4 +1,4 @@
-package handlers;
+package events;
 import entities.Enemy;
 import entities.Hero;
 import entities.Entity;
@@ -9,7 +9,7 @@ import java.util.Random;
 import java.util.Scanner;
 import observer.Publisher;
 import tools.Printer;
-
+import handlers.UIHandler;
 /**
  * Classe responsável por gerenciar ações recorrentes na batalha
  * 
@@ -18,17 +18,29 @@ import tools.Printer;
  * @author Amanda Scherr
  * @version 1.0
  */
-public class Battle {
+public class Battle extends Event{
 
     /** Passível de escanear uma entrada do usuário */
     Scanner scanner = new Scanner(System.in);
     /** Objeto capaz de gerenciar saídas no terminal */
     UIHandler uiHandler = new UIHandler();
+    Hero myPokemon;
+    ArrayList<Enemy> enemiesList;
+    Publisher publisher;
+    GameMap map;
 
     /**
      * Construtor padrão da classe GameHandler
      */
-    public Battle() {
+    public Battle(Hero myPokemon, ArrayList<Enemy> enemiesList, GameMap map) {
+        this.myPokemon = myPokemon;
+        this.enemiesList = enemiesList;
+        this.publisher = new Publisher();
+        this.map = map;
+    }
+
+    public void start(){
+        battleFight(myPokemon, enemiesList, publisher, map);
     }
 
     /**
@@ -76,6 +88,7 @@ public class Battle {
                 uiHandler.victory(myPokemon, enemiesList);
                 myPokemon.getCardHandler().discardCurCards();
                 myPokemon.getCardHandler().discardToDeck();
+                onVictory();
                 return;
             }
             
@@ -90,6 +103,7 @@ public class Battle {
                 uiHandler.victory(myPokemon, enemiesList);
                 myPokemon.getCardHandler().discardCurCards();
                 myPokemon.getCardHandler().discardToDeck();
+                onVictory();
                 return;
             }
 
@@ -100,6 +114,14 @@ public class Battle {
                 return;
             }
         }
+    }
+
+
+    /**
+     * Concede 5 de ouro para o jogador ao vencer uma batalha.
+     */
+    private void onVictory(){
+        myPokemon.addGold(5);
     }
 
     /**
