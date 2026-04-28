@@ -234,7 +234,7 @@ public class Battle extends Event{
         int choice = input - '0';
         if (choice != 0){
           int target = chooseTarget(enemiesList);
-          myPokemon.use(choice - 1, enemiesList.get(target));
+          myPokemon.use(choice - 1, enemiesList.get(target), publisher);
         }
         return input;
     }

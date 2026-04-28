@@ -8,6 +8,7 @@ import java.util.Random;
 import cards.Card;
 import entities.Entity;
 import entities.Hero;
+import observer.Publisher;
 import tools.Printer;
 
 /**
@@ -79,9 +80,9 @@ public class CardHandler {
      * @param indexCardPosition Índice da carta no baralho
      * @param enemy Alvo da carta
      */   
-    public void useCard(Hero hero, int indexCardPosition, Entity enemy){
+    public void useCard(Hero hero, int indexCardPosition, Entity enemy, Publisher publisher){
         if (hero.getEnergy() >= curCards.get(indexCardPosition).getCost()){
-        curCards.get(indexCardPosition).use(hero, enemy);
+        curCards.get(indexCardPosition).use(hero, enemy, publisher);
         discard.add(curCards.get(indexCardPosition));
         curCards.remove(indexCardPosition);
         } else {

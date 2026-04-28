@@ -3,7 +3,6 @@ import java.util.Scanner;
 
 import entities.Hero;
 import handlers.UIHandler;
-import observer.Publisher;
 import tools.Printer;
 
 /**
@@ -15,7 +14,6 @@ public class GameManager {
 
   GameMap map;
   Hero myPokemon;
-  Publisher publisher;
   Scanner scanner;
   UIHandler uiHandler;
 
@@ -26,10 +24,9 @@ public class GameManager {
    * @param publisher Responsável por publicar eventos
    * @param map Mapa do jogo
    */
-  public GameManager(Hero myPokemon, Publisher publisher, GameMap map){
+  public GameManager(Hero myPokemon, GameMap map){
     this.map = map;
     this.myPokemon = myPokemon;
-    this.publisher = publisher;
     this.scanner = new Scanner(System.in);
     this.uiHandler = new UIHandler();
   }

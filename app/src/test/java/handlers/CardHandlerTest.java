@@ -31,16 +31,16 @@ public class CardHandlerTest {
 
     int bef_int = enemy.getLife();
     handler.buyCurCard();
-    myPokemon.use(0, enemy);
+    myPokemon.use(0, enemy, null);
 
     assertTrue(enemy.getLife() <= bef_int - 12 && enemy.getLife() >= bef_int - 19);
     bef_int = enemy.getLife(); 
     handler.buyCurCard();
-    handler.useCard(myPokemon, 0, enemy);
+    handler.useCard(myPokemon, 0, enemy, null);
     assertEquals(enemy.getLife() <= bef_int - 10 && enemy.getLife() >= bef_int - (10 * 1.6), true);
 
     handler.buyCurCard();
-    handler.useCard(myPokemon, 0, enemy);
+    handler.useCard(myPokemon, 0, enemy, null);
 
     assertTrue(myPokemon.getShield() > 0);
 
