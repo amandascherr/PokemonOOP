@@ -2,6 +2,7 @@ package cards;
 import java.util.Random;
 
 import entities.Entity;
+import observer.Publisher;
 import tools.Printer;
 
 /**
@@ -42,11 +43,11 @@ public class DamageCard extends Card {
      * @param enemy Inimigo alvo
      */   
     @Override
-    public void use(Entity myPokemon, Entity enemy) {
+    public void use(Entity myPokemon, Entity enemy, Publisher publisher) {
         double multiplier = 1 + random.nextDouble(0.6);
         finalDamage = (int) Math.round(baseDamage * multiplier);
         enemy.takeDamage(finalDamage);
-        super.use(myPokemon, enemy);
+        super.use(myPokemon, enemy, publisher);
 
         if (multiplier == 1.5) {
             Printer.typingEffect("---> Dano crítico!\n", 30);

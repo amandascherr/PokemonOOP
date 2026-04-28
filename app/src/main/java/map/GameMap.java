@@ -10,6 +10,7 @@ import entities.Hero;
 import events.Battle;
 import events.Campfire;
 import events.Store;
+import observer.Publisher;
 import tools.Printer;
 
 /**

@@ -14,8 +14,6 @@ public class ParalyzeCard extends Card {
 
   /** Efeito de paralisia */
   Paralyze paralyzeEffect;
-  /** Publicador de mensagens */
-  private Publisher publisher;
 
   /**
    * Construtor da carta de paralisia
@@ -23,12 +21,10 @@ public class ParalyzeCard extends Card {
    * @param name Nome da carta de paralisia
    * @param cost Custo da carta de paralisia
    * @param id Identificador da carta
-   * @param publisher Publicador de mensagens
    */   
-  public ParalyzeCard(String name, int cost, int id, Publisher publisher) {
+  public ParalyzeCard(String name, int cost, int id) {
       super(name, cost, id);
       description = "Causa paralisia";
-      this.publisher = publisher;
     }
 
   /**
@@ -38,13 +34,13 @@ public class ParalyzeCard extends Card {
    * @param enemy Inimigo alvo
    */   
   @Override
-  public void use(Entity myPokemon, Entity enemy){
+  public void use(Entity myPokemon, Entity enemy, Publisher publisher){
     paralyzeEffect = new Paralyze("Paralisado", "Foi paralizado e não poderá atacar.", enemy, 1);
     boolean stacked = enemy.applyEffect(paralyzeEffect);
     if(stacked == false){
       publisher.subscribe(paralyzeEffect);
     }
-    super.use(myPokemon, enemy);
+    super.use(myPokemon, enemy, publisher);
   }  
   
   /**

@@ -14,8 +14,7 @@ public class PoisonCard extends Card {
 
   /** Efeito de veneno */
   Poison poisonEffect;
-  /** Publicador de mensagens */
-  private Publisher publisher;
+
 
   /**
    * Construtor da carta de veneno
@@ -25,10 +24,9 @@ public class PoisonCard extends Card {
    * @param id Identificador da carta
    * @param publisher Publicador de mensagens
    */   
-  public PoisonCard(String name, int cost, int id, Publisher publisher) {
+  public PoisonCard(String name, int cost, int id) {
       super(name, cost, id);
       description = "Envenena o oponente";
-      this.publisher = publisher;
     }
 
   /**
@@ -38,14 +36,14 @@ public class PoisonCard extends Card {
    * @param enemy Inimigo alvo
    */   
   @Override
-  public void use(Entity myPokemon, Entity enemy){
+  public void use(Entity myPokemon, Entity enemy, Publisher publisher){
     
     poisonEffect = new Poison("Envenenado", "Veneno causou 4 de dano", enemy, 3, 4);
     boolean stacked = enemy.applyEffect(poisonEffect);
     if(stacked == false){
       publisher.subscribe(poisonEffect);
     }
-    super.use(myPokemon, enemy);
+    super.use(myPokemon, enemy, publisher);
   }  
 
   /**

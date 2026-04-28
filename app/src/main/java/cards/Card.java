@@ -1,5 +1,6 @@
 package cards;
 import entities.Entity;
+import observer.Publisher;
 
 /**
  * Classe abstrata que concentra elementos comuns entre todas as cartas
@@ -36,7 +37,7 @@ public abstract class Card {
      * @param myPokemon Pokémon do jogador
      * @param enemy Inimigo alvo da carta
      */
-    public void use(Entity myPokemon, Entity enemy){
+    public void use(Entity myPokemon, Entity enemy, Publisher publisher){
         myPokemon.setEnergy(myPokemon.getEnergy() - cost);
         printCardEffect(myPokemon, enemy);
     }

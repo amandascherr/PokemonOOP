@@ -1,5 +1,6 @@
 package entities;
 import handlers.CardHandler;
+import observer.Publisher;
 
 /**
  * Classe responsável por representar um herói, filha de Entidade
@@ -35,8 +36,8 @@ public class Hero extends Entity {
      * @param indexCardPosition Índice da carta selecionada
      * @param enemy Inimigo alvo
      */   
-    public void use(int indexCardPosition, Entity enemy){
-        cardHandler.useCard(this, indexCardPosition, enemy);
+    public void use(int indexCardPosition, Entity enemy, Publisher publisher){
+        cardHandler.useCard(this, indexCardPosition, enemy, publisher);
     }
 
     /**

@@ -1,5 +1,6 @@
 package cards;
 import entities.Entity;
+import observer.Publisher;
 import tools.Printer;
 
 /**
@@ -33,11 +34,11 @@ public class ShieldCard extends Card {
      * @param enemy Inimigo alvo
      */   
     @Override
-    public void use(Entity myPokemon, Entity enemy) {
+    public void use(Entity myPokemon, Entity enemy, Publisher publisher) {
         if (myPokemon.getEnergy() >= cost) {
             myPokemon.addShield(shieldBonus);
             // Mantém o texto escrito para cada carta.
-            super.use(myPokemon, enemy);
+            super.use(myPokemon, enemy, publisher);
         } else {
             Printer.typingEffect("\n---> Não há energia o suficiente para utilizar o escudo! Perdeu a vez", 30);
             myPokemon.setEnergy(0);

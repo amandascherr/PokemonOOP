@@ -14,8 +14,6 @@ public class ConfusionCard extends Card {
 
   /** Efeito de confusão */
   Confusion confusionEffect;
-  /** Publicador de mensagens */
-  private Publisher publisher;
 
   /**
    * Construtor da carta de confusão
@@ -25,10 +23,9 @@ public class ConfusionCard extends Card {
    * @param id Identificador da carta
    * @param publisher Publicador de mensagens
    */   
-  public ConfusionCard(String name, int cost, int id, Publisher publisher) {
+  public ConfusionCard(String name, int cost, int id) {
       super(name, cost, id);
       description = "Confunde tudo!";
-      this.publisher = publisher;
     }
 
   /**
@@ -38,14 +35,14 @@ public class ConfusionCard extends Card {
    * @param enemy Inimigo alvo
    */   
   @Override
-  public void use(Entity myPokemon, Entity enemy){
+  public void use(Entity myPokemon, Entity enemy, Publisher publisher){
   
     confusionEffect = new Confusion("Confuso", "Está confuso!", enemy, 1);
     boolean stacked = enemy.applyEffect(confusionEffect);
     if(stacked == false){
       publisher.subscribe(confusionEffect);
     }
-    super.use(myPokemon, enemy);
+    super.use(myPokemon, enemy, publisher);
   }  
   
   /**

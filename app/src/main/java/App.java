@@ -38,8 +38,6 @@ public class App {
     UIHandler uiHandler = new UIHandler();
     String blue = "\u001B[34m";
     
-    Publisher publisher = new Publisher();
-
     // Instancia as cartas
     DamageCard thunderbolt = new DamageCard("Choque do Trovão", 4, 1, 12);
     DamageCard thunder = new DamageCard("Trovoada", 3, 2, 10);
@@ -49,9 +47,9 @@ public class App {
     ShieldCard lightningRod = new ShieldCard("Para-raio", 3, 6, 10);
     ShieldCard protect = new ShieldCard("Proteger", 2, 7, 6);
     ShieldCard lastTry = new ShieldCard("Última chance", 1, 8, 3);
-    PoisonCard poison = new PoisonCard("Picada Venenosa", 2, 9, publisher);
-    ParalyzeCard paralyze = new ParalyzeCard("Raio Paralisante", 2, 10, publisher);
-    ConfusionCard confusion = new ConfusionCard("Raio Confuso", 2, 11, publisher);
+    PoisonCard poison = new PoisonCard("Picada Venenosa", 2, 9);
+    ParalyzeCard paralyze = new ParalyzeCard("Raio Paralisante", 2, 10);
+    ConfusionCard confusion = new ConfusionCard("Raio Confuso", 2, 11);
 
     // Instancia as entidades principais
     Hero myPokemon = new Hero("Pikachu", 80, 4, blue);
@@ -70,7 +68,7 @@ public class App {
     CardHandler.everyCard.add(poison);
     CardHandler.everyCard.add(confusion);
 
-    GameManager manager = new GameManager(myPokemon, publisher, map);
+    GameManager manager = new GameManager(myPokemon, map);
     
     // Introdução
     uiHandler.playIntro(scanner);

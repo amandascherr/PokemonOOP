@@ -22,13 +22,13 @@ public class EffectTest {
     Hero myPokemon = new Hero("Pikachu", 80, 30, red);
     CardHandler handler = myPokemon.getCardHandler();
     Publisher publisher = new Publisher();
-    handler.addCard(new PoisonCard("Picada Venenosa",0, 2, publisher));
+    handler.addCard(new PoisonCard("Picada Venenosa",0, 2));
     handler.addCard(new DamageCard("Trovoada", 1, 3, 10));
 
     Enemy enemy = new Enemy("Blastoise", 100, 3, "Canhão d'água", red);
 
     handler.buyCurCard();
-    myPokemon.use(0, enemy);
+    myPokemon.use(0, enemy, publisher);
 
     
     assertTrue(enemy.getEffectsName().size() == 1);
@@ -51,7 +51,7 @@ public class EffectTest {
     Hero myPokemon = new Hero("Pikachu", 80, 30, red);
     CardHandler handler = myPokemon.getCardHandler();
     Publisher publisher = new Publisher();
-    handler.addCard(new ConfusionCard("Raio Confuso",0, 2, publisher));
+    handler.addCard(new ConfusionCard("Raio Confuso",0, 2));
     handler.addCard(new DamageCard("Trovoada",1, 3, 10));
 
 
@@ -62,7 +62,7 @@ public class EffectTest {
     Battle battle = new Battle(myPokemon, enemiesList, null);
 
     handler.buyCurCard();
-    myPokemon.use(0, enemy);
+    myPokemon.use(0, enemy, publisher);
     assertTrue(enemy.getEffectsName().size() == 1);
     assertTrue(enemy.getEffectsName().get(0).equals("Confuso"));
 
