@@ -65,6 +65,14 @@ public class Hero extends Entity {
     public int getGold(){
         return gold;
     }
+
+    /**
+     * Define a quantidade de ouro
+     * @param Ouro do jogador
+     */
+    public void setGold(int gold){
+        this.gold = gold;
+    }
     /**
      * ADiciona ouro ao jogador.
      * @param gold

@@ -41,7 +41,7 @@ public class GameManager {
       if(!myPokemon.alive){
         uiHandler.defeat(myPokemon);
       }
-      Printer.typingEffect("Seu Ouro: " + myPokemon.getGold() + "\n", 30);
+      Printer.typingEffect("Seu ouro: " + myPokemon.getGold() + "\n", 30);
       map.printNextNodes();
       int target = scanner.nextInt();
       scanner.nextLine();

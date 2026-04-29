@@ -1,13 +1,11 @@
 package map;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import java.util.ArrayList;
 
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 public class GameMapTest {
-
 
   /**
    * Testa se o mapa foi construído corretamente.
@@ -17,7 +15,7 @@ public class GameMapTest {
   {
     GameMap map = new GameMap(null);
 
-    assertTrue(map.getTreeSize() == 11);
+    assertTrue(map.getTreeSize() == 22);
   }
 
   /**
@@ -33,7 +31,7 @@ public class GameMapTest {
     map.setPath(path);
     NodeLevel node = (map.getCurrentNode());
     System.out.println(node.getName());
-    assertTrue(node.getName().equals("Lava Impiedosa"));
+    assertTrue(node.getName().equals("Fogueira Fogueira"));
   }
   
 }

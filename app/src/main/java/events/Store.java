@@ -26,6 +26,7 @@ public class Store extends Event {
     getStoreCards(cardHandler);
     Printer.clearTerminal();
     Printer.typingEffect("Voce está na loja agora...\n", 30);
+    Printer.typingEffect("Seu ouro: " + myPokemon.getGold() + "\n", 30);
     Printer.typingEffect("Escolha uma das cartas para comprar por 10 de ouro.\n", 30);
     for (int i = 0; i < 3; i++){
       System.out.println("[" + i + "] " + storeCards.get(i).getName());
@@ -49,10 +50,5 @@ public class Store extends Event {
     for(int i = 0 ; i <  3; i++){
       storeCards.add(deckCopy.get(i));
     }
-
-
   }
-
-
-  
 }

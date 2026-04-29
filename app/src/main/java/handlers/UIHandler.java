@@ -202,6 +202,7 @@ public class UIHandler {
             Printer.typingEffect("Salvando...", 50);
             Save state = new Save();
             state.life = myPokemon.getLife();
+            state.gold = myPokemon.getGold();
             state.deck = myPokemon.getCardHandler().getDeck();
             state.path = map.getPath();
             SaveManager.save(state);
@@ -229,6 +230,7 @@ public class UIHandler {
             Save data = SaveManager.load();
             if (data != null) {
                 myPokemon.setLife(data.life);
+                myPokemon.setGold(data.gold);
                 myPokemon.getCardHandler().setDeck(data.deck, everyCard);
                 map.setPath(data.path);
                 Printer.typingEffect("Progresso carregado", 50);

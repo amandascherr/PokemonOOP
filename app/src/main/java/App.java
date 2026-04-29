@@ -11,7 +11,6 @@ import handlers.CardHandler;
 import handlers.UIHandler;
 import map.GameManager;
 import map.GameMap;
-import observer.Publisher;
 
 /**
  * Classe principal para a execução do projeto
@@ -25,8 +24,6 @@ public class App {
    */
   public App() {
   }
-
-
 
     /**
    * Executa o projeto

@@ -8,6 +8,12 @@ O programa interage com o usuário via Terminal, contando com efeitos sonoros e 
 
     ATENÇÃO: Para uma melhor experiência, recomenda-se jogar em tela cheia e com o som ligado.
 
+### Mapa de Níveis
+
+![alt text](image.png)
+
+<img width="811" height="484" alt="image" src="https://github.com/user-attachments/assets/71071039-7e5c-4d9c-84ad-da20e8d63754" />
+
 ### Sistema de Combate
 
 O combate é baseado em turnos. No seu turno, o jogador pode utilizar cartas de sua mão até que a sua energia acabe. 
@@ -17,6 +23,15 @@ O deck de batalha contém 9 cartas, das quais o jogador deverá, no início de c
 Cartas que passaram pela mão do jogador irão para a pilha de descarte. Quando a pilha de compra esgotar, todas as cartas do descarte retornarão à pilha de compra, e esta será embaralhada.
 
 O combate se estenderá até que o herói ou todos os inimigos sejam derrotados.
+
+### Sistema de Loja
+
+Strategy refactoring.guru
+descrição do sistema
+tem que ter um desse pra cada sistema
+diagrama uml
+
+### Sistema de Fogueira
 
 ##### Cartas
 
@@ -69,10 +84,6 @@ As ações de inimigos são decididas aleatoriamente, sendo que cada um decide s
 - É possível salvar o estado do jogo após vencer uma batalha e avançar para o nível seguinte. Atualmente, os seguintes atributos são salvos: Vida do jogador, deque de cartas, nível atual
 
 - O projeto contém testes automatizados para a verificação da funcionalidade do código.
-
-### Mapa de Níveis
-
-<img width="811" height="484" alt="image" src="https://github.com/user-attachments/assets/71071039-7e5c-4d9c-84ad-da20e8d63754" />
 
 ### Instruções para a Compilação
 

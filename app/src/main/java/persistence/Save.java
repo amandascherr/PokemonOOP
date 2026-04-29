@@ -13,11 +13,13 @@ public class Save {
 
     /** Pontos de vida atuais do herói */
     public int life;
+    /** Quantidade de ouro atual do herói */
+    public int gold;
     /** Nós percorridos pelo herói */
     public ArrayList<Integer> path;
     /** Deck de cartas do herói */
     public ArrayList<Integer> deck;
-
+    
     /**
      * Construtor padrão da Classe Save
      */

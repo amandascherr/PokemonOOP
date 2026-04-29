@@ -30,7 +30,6 @@ public class EffectTest {
     handler.buyCurCard();
     myPokemon.use(0, enemy, publisher);
 
-    
     assertTrue(enemy.getEffectsName().size() == 1);
     assertTrue(enemy.getEffectsName().get(0).equals("Envenenado"));
     int bef_life = enemy.getLife();
