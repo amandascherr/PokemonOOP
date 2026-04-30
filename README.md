@@ -10,7 +10,7 @@ O programa interage com o usuário via Terminal, contando com efeitos sonoros e 
 
 ### Mapa de Níveis
 
-![alt text](image.png)
+![alt text](<Screenshot from 2026-04-29 19-38-40.png>)
 
 ### Sistema de Combate
 

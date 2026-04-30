@@ -15,7 +15,7 @@ public class GameMapTest {
   {
     GameMap map = new GameMap(null);
 
-    assertTrue(map.getTreeSize() == 23);
+    assertTrue(map.getTreeSize() == 22);
   }
 
   /**
@@ -25,7 +25,6 @@ public class GameMapTest {
   void testPathMap(){
     GameMap map = new GameMap(null);
     ArrayList<Integer> path = new ArrayList<Integer>();
-    path.add(0);
     path.add(0);
     path.add(1);
 

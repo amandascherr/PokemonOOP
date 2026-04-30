@@ -3,14 +3,12 @@ package map;
 import java.util.ArrayList;
 import java.util.Collections;
 
-import javax.swing.DefaultBoundedRangeModel;
 import javax.swing.tree.DefaultMutableTreeNode;
 
 import entities.Enemy;
 import entities.Hero;
 import events.Battle;
 import events.Campfire;
-import events.Choice;
 import events.Store;
 import tools.Printer;
 
@@ -176,9 +174,6 @@ public class GameMap {
     NodeLevel fire2 = new NodeLevel("Descanso da Selva", new Campfire(myPokemon));
     NodeLevel fire3 = new NodeLevel("Fogueira Molhada", new Campfire(myPokemon));
 
-    // Escolhas
-    NodeLevel choice = new NodeLevel("Teste a Sorte", new Choice(myPokemon));
-
     // Nós da árvore
     root = new DefaultMutableTreeNode(battle1);
     DefaultMutableTreeNode nodeTree1 = new DefaultMutableTreeNode(battle2);
@@ -205,14 +200,11 @@ public class GameMap {
     DefaultMutableTreeNode nodeTree20 = new DefaultMutableTreeNode(battle9);
     DefaultMutableTreeNode nodeTree21 = new DefaultMutableTreeNode(battle11);
 
-    DefaultMutableTreeNode nodeTree22 = new DefaultMutableTreeNode(choice);
-
     // Início
-    root.add(nodeTree22);
-    nodeTree22.add(nodeTree1);
-    nodeTree22.add(nodeTree2);
-    nodeTree22.add(nodeTree3);
-    
+    root.add(nodeTree1);
+    root.add(nodeTree2);
+    root.add(nodeTree3);
+
     // Rota do fogo
     nodeTree1.add(nodeTree4);
     nodeTree1.add(nodeTree5);
