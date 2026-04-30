@@ -19,6 +19,7 @@ public class ConcreteBuyStoreStrategy implements Strategy {
         Card card = CardHandler.everyCard.get(random.nextInt(10));
         cardHandler.addCard(card);
         Printer.typingEffect("Voce Ganhou a carta: " + card.getName() + "\n", 30);
+        myPokemon.addGold(-5);
       } else {
         Printer.typingEffect("Ouro insuficiente! \n", 30);
       }

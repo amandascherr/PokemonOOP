@@ -48,7 +48,7 @@ public class Store extends Choice {
     Printer.typingEffect("Seu ouro: " + myPokemon.getGold() + "\n", 30);
 
     Printer.typingEffect("[0] - Comprar carta aleatória. 5 de ouro \n", 30);
-    Printer.typingEffect("[1] - Remover carta aleatóriamente. 3 de ouro \n", 30);
+    Printer.typingEffect("[1] - Remover carta aleatória. 3 de ouro \n", 30);
 
     int choice = scanner.nextInt();
     scanner.nextLine();

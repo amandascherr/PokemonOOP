@@ -33,8 +33,6 @@ public class Campfire extends Choice {
     }
 
     context.executeStrategy(myPokemon);
-
-
   }
 
   @Override
@@ -42,7 +40,10 @@ public class Campfire extends Choice {
     Printer.clearTerminal();
     Printer.typingEffect("Voce está na fogueira...\n", 30);
     Printer.typingEffect("Escolha o que prefere: \n", 30);
-    Printer.typingEffect("[0] - Recuperar até 11 de vida", 30);
-    Printer.typingEffect("[1] - Aumentar vida máxima", 30);
+    Printer.typingEffect("[0] - Recuperar até 11 de vida\n", 30);
+    Printer.typingEffect("[1] - Aumentar a vida máxima em 5\n", 30);
+    int choice = scanner.nextInt();
+    scanner.nextLine();
+    return choice;
   }
 }
