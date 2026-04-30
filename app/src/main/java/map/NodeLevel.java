@@ -27,6 +27,9 @@ public class NodeLevel {
       this.event = event;
     }
     
+    /**
+     * Inicia o evento
+     */
     public void start(){
       event.start();
     }

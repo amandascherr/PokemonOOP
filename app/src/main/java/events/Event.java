@@ -8,6 +8,12 @@ package events;
 public abstract class Event {
 
   /**
+   * Construtor padrão da classe
+   */
+  public Event() {
+  }
+
+  /**
    * Executa um evento
    */
   public abstract void start();

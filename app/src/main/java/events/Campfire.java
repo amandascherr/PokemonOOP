@@ -7,6 +7,11 @@ import events.strategy.campfire.ConcreteLifeCampStrategy;
 import events.strategy.campfire.ConcreteMaxLifeCampStrategy;
 import tools.Printer;
 
+/**
+ * Classe para representar a fogueira
+ * 
+ * @version 1.0
+ */
 public class Campfire extends Choice {
 
   Hero myPokemon;
@@ -14,14 +19,21 @@ public class Campfire extends Choice {
   private ConcreteLifeCampStrategy lifeStrategy;
   private ConcreteMaxLifeCampStrategy maxLifeStrategy;
 
+  /**
+   * Construtor da classe
+   * 
+   * @param myPokemon Pokémon do jogador
+   */
   public Campfire(Hero myPokemon){
     super();
     this.myPokemon = myPokemon;
     lifeStrategy = new ConcreteLifeCampStrategy();
     maxLifeStrategy = new ConcreteMaxLifeCampStrategy();
-    
   }
 
+  /**
+   * Inicia o evento
+   */
   @Override
   public void start() {
     int choice = input();
@@ -31,10 +43,14 @@ public class Campfire extends Choice {
     } else {
         context.setStrategy(maxLifeStrategy);     
     }
-
     context.executeStrategy(myPokemon);
   }
 
+  /**
+   * Lê a escolha do usuário
+   * 
+   * @return escolha
+   */
   @Override
   protected int input() {
     Printer.clearTerminal();

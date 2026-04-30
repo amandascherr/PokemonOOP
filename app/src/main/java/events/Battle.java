@@ -24,6 +24,7 @@ public class Battle extends Event{
     Scanner scanner = new Scanner(System.in);
     /** Objeto capaz de gerenciar saídas no terminal */
     UIHandler uiHandler = new UIHandler();
+    /** Pokémon do jogador */
     Hero myPokemon;
     ArrayList<Enemy> enemiesList;
     Publisher publisher;
@@ -31,6 +32,10 @@ public class Battle extends Event{
 
     /**
      * Construtor padrão da classe GameHandler
+     * 
+     * @param myPokemon Pokémon do herói
+     * @param enemiesList Lista de inimigos
+     * @param map Mapa do jogo
      */
     public Battle(Hero myPokemon, ArrayList<Enemy> enemiesList, GameMap map) {
         this.myPokemon = myPokemon;
@@ -39,6 +44,9 @@ public class Battle extends Event{
         this.map = map;
     }
 
+    /**
+     * Construtor da classe
+     */
     public void start(){
         battleFight(myPokemon, enemiesList, publisher, map);
     }

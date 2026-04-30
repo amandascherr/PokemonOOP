@@ -8,8 +8,24 @@ import events.strategy.Strategy;
 import handlers.CardHandler;
 import tools.Printer;
 
+/**
+ * Classe para representar a estratégia de compra de cartas
+ * 
+ * @version 1.0
+ */
 public class ConcreteBuyStoreStrategy implements Strategy {
 
+  /**
+   * Construtor padrão da classe
+   */
+  public ConcreteBuyStoreStrategy() {
+  }
+
+  /**
+   * Executa a estratégia de compra de carta
+   * 
+   * @param myPokemon Pokémon do jogador
+   */
   @Override
   public void execute(Hero myPokemon) {
       CardHandler cardHandler = new CardHandler();

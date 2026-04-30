@@ -4,8 +4,18 @@ import entities.Hero;
 import events.strategy.Strategy;
 import tools.Printer;
 
-public class ConcreteMaxLifeCampStrategy  implements Strategy {
+/**
+ * Classe para representar a estratégia de aumento de vida máxima
+ * 
+ * @version 1.0
+ */
+public class ConcreteMaxLifeCampStrategy implements Strategy {
 
+  /**
+   * Construtor padrão da classe
+   */
+  public ConcreteMaxLifeCampStrategy() {
+  }
 
   /**
    * Aumenta a vida máxima do jogador na escolha da fogueira

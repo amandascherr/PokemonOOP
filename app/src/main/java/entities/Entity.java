@@ -261,6 +261,10 @@ public abstract class Entity {
         this.entityState = entityState;
     }
 
+    /**
+     * Aumenta o máximo de vida da entidade
+     * @param addFactor Vida a ser adicionada
+     */   
     public void addMaxLife(int addFactor){
         this.maxLife += addFactor;
     }

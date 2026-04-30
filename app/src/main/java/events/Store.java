@@ -11,6 +11,11 @@ import events.strategy.store.ConcreteLoseStoreStrategy;
 import handlers.CardHandler;
 import tools.Printer;
 
+/**
+ * Classe para representar a loja
+ * 
+ * @version 1.0
+ */
 public class Store extends Choice {
 
   ArrayList<Card> storeCards = new ArrayList<Card>();
@@ -19,6 +24,11 @@ public class Store extends Choice {
   private ConcreteBuyStoreStrategy buyStrategy;
   private ConcreteLoseStoreStrategy loseStrategy;
   
+  /**
+   * Construtor da classe
+   * 
+   * @param myPokemon Pokémon do jogador
+   */
   public Store(Hero myPokemon){
     super();
     this.myPokemon = myPokemon;
@@ -26,6 +36,9 @@ public class Store extends Choice {
     loseStrategy = new ConcreteLoseStoreStrategy();
   }
 
+  /**
+   * Inicia o evento
+   */
   @Override
   public void start() {
 
@@ -38,9 +51,13 @@ public class Store extends Choice {
     }
 
     context.executeStrategy(myPokemon);
-    
   }
 
+  /**
+   * Lê a escolha do usuário
+   * 
+   * @return escolha
+   */
   @Override
   protected int input() {
     Printer.clearTerminal();
@@ -54,6 +71,5 @@ public class Store extends Choice {
     scanner.nextLine();
 
     return choice;
-
   }
 }

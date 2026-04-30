@@ -4,7 +4,18 @@ import entities.Hero;
 import events.strategy.Strategy;
 import tools.Printer;
 
+/**
+ * Classe para representar a estratégia recuperação de vida
+ * 
+ * @version 1.0
+ */
 public class ConcreteLifeCampStrategy implements Strategy {
+
+  /**
+   * Construtor padrão da classe
+   */
+  public ConcreteLifeCampStrategy() {
+  }
 
   /**
    * Execute o recuperar vida da Fogueira.
