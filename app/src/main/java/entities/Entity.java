@@ -261,6 +261,10 @@ public abstract class Entity {
         this.entityState = entityState;
     }
 
+    public void addMaxLife(int addFactor){
+        this.maxLife += addFactor;
+    }
+
     /**
      * Retorna uma ArrayList com o nome dos efeitos na entidade.
      * @return o  Nome dos Efeitos.
