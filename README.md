@@ -12,26 +12,35 @@ O programa interage com o usuário via Terminal, contando com efeitos sonoros e 
 
 ![alt text](image.png)
 
-<img width="811" height="484" alt="image" src="https://github.com/user-attachments/assets/71071039-7e5c-4d9c-84ad-da20e8d63754" />
-
 ### Sistema de Combate
 
-O combate é baseado em turnos. No seu turno, o jogador pode utilizar cartas de sua mão até que a sua energia acabe. 
+O combate é baseado em turnos. No seu turno, o jogador pode utilizar cartas de sua mão até que a sua energia acabe ou até que decida encerrar seu turno. 
 
-O deck de batalha contém 9 cartas, das quais o jogador deverá, no início de cada turno, comprar 4 para a sua mão.
+O deck de batalha contém diversas cartas, das quais as 4 primeiras são adicionadas à mão do jogador no início de cada turno.
 
 Cartas que passaram pela mão do jogador irão para a pilha de descarte. Quando a pilha de compra esgotar, todas as cartas do descarte retornarão à pilha de compra, e esta será embaralhada.
 
 O combate se estenderá até que o herói ou todos os inimigos sejam derrotados.
 
+Caso o jogador vença uma batalha, ele ganhará 5 de ouro como recompensa.
+
 ### Sistema de Loja
 
 Strategy refactoring.guru
-descrição do sistema
-tem que ter um desse pra cada sistema
+
+Permite que o jogador escolha entre 3 cartas selecionadas aleatoriamente em troca de 10 de ouro.
+
+A carta escolhida é adicionada ao deck do jogador, de modo que tenha mais chance dela aparecer durante o combate
+
 diagrama uml
 
 ### Sistema de Fogueira
+
+Strategy refactoring.guru
+
+Permite que o jogador descanse à fogueira por alguns instantes e recupere até 11 pontos de vida, nunca ultrapassando a sua quantidade máxima de vida.
+
+diagrama uml
 
 ##### Cartas
 
@@ -81,7 +90,7 @@ As ações de inimigos são decididas aleatoriamente, sendo que cada um decide s
 
 - O jogo inclui diversos níveis, em que cada nível apresenta diferentes adversários, podendo lutar contra 1, 2 ou 3 inimigos de uma vez!
 
-- É possível salvar o estado do jogo após vencer uma batalha e avançar para o nível seguinte. Atualmente, os seguintes atributos são salvos: Vida do jogador, deque de cartas, nível atual
+- É possível salvar o estado do jogo após vencer uma batalha e avançar para o nível seguinte. Atualmente, os seguintes atributos são salvos: Vida do jogador, deque de cartas, nível atualm quantidade de ouro.
 
 - O projeto contém testes automatizados para a verificação da funcionalidade do código.
 
