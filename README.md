@@ -26,21 +26,25 @@ Caso o jogador vença uma batalha, ele ganhará 5 de ouro como recompensa.
 
 ### Sistema de Loja
 
-Strategy refactoring.guru
-
 Permite que o jogador escolha entre 3 cartas selecionadas aleatoriamente em troca de 10 de ouro.
 
 A carta escolhida é adicionada ao deck do jogador, de modo que tenha mais chance dela aparecer durante o combate
 
-diagrama uml
-
 ### Sistema de Fogueira
-
-Strategy refactoring.guru
 
 Permite que o jogador descanse à fogueira por alguns instantes e recupere até 11 pontos de vida, nunca ultrapassando a sua quantidade máxima de vida.
 
-diagrama uml
+### Sistema de Escolha
+
+Permite que o jogador faça uma escolha que trará prejuízos ou benefícios, de acordo com a sua sorte
+
+### Design Pattern Strategy
+
+Todos os sistemas desenvolvidos utilizam o padrão de projeto Strategy.
+
+Fonte: refactoring.guru
+
+Diagrama UML:
 
 ##### Cartas
 
