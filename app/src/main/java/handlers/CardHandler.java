@@ -21,9 +21,8 @@ import tools.Printer;
  */
 public class CardHandler {
 
-
+    /** Todas as cartas do jogo */
     public static ArrayList<Card> everyCard = new ArrayList<Card>();
-
     /** Deck do jogador */
     ArrayList<Card> playerDeck = new ArrayList<Card>();
     /** Pilha de descarte */
@@ -53,7 +52,9 @@ public class CardHandler {
     }
 
     /**
-     * Remove carta do Deck Aleatoriamente
+     * Remove uma carta do Deck aleatoriamente
+     * 
+     * @return A carta removida
      */
     public Card removeCard(){
         Random random = new Random();
@@ -61,7 +62,6 @@ public class CardHandler {
         playerDeck.remove(card);
         return card;
     }
-
 
     /**
      * Descarta a mão atual do jogador para a pilha de descarte
@@ -79,6 +79,7 @@ public class CardHandler {
      * @param hero Pokémon do jogador
      * @param indexCardPosition Índice da carta no baralho
      * @param enemy Alvo da carta
+     * @param publisher Responsável por publicar mensagens
      */   
     public void useCard(Hero hero, int indexCardPosition, Entity enemy, Publisher publisher){
         if (hero.getEnergy() >= curCards.get(indexCardPosition).getCost()){
@@ -90,7 +91,6 @@ public class CardHandler {
             hero.setEnergy(0);
         }
     }
-
 
     /**
      * Devolve o tamanho do deck do jogador.

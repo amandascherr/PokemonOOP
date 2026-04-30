@@ -34,8 +34,10 @@ public abstract class Card {
 
     /**
      * Aplica a carta.
+     * 
      * @param myPokemon Pokémon do jogador
      * @param enemy Inimigo alvo da carta
+     * @param publisher Responsável por publicar mensagens
      */
     public void use(Entity myPokemon, Entity enemy, Publisher publisher){
         myPokemon.setEnergy(myPokemon.getEnergy() - cost);

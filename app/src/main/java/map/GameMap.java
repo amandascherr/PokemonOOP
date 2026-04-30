@@ -9,6 +9,7 @@ import entities.Enemy;
 import entities.Hero;
 import events.Battle;
 import events.Campfire;
+import events.Choice;
 import events.Store;
 import tools.Printer;
 
@@ -28,6 +29,8 @@ public class GameMap {
 
   /**
    * Construtor da Classe GameMap
+   * 
+   * @param myPokemon Pokémon do jogador
    */   
   public GameMap(Hero myPokemon){
     this.myPokemon = myPokemon;
@@ -165,12 +168,14 @@ public class GameMap {
     // Lojas
     NodeLevel store1 = new NodeLevel("Loja Flamejante", new Store(myPokemon));
     NodeLevel store2 = new NodeLevel("Loja da Selva", new Store(myPokemon));
-    NodeLevel store3 = new NodeLevel("Loja Submersa", new Store(myPokemon));
 
     // Fogueiras
     NodeLevel fire1 = new NodeLevel("Fogueira Fogueira", new Campfire(myPokemon));
-    NodeLevel fire2 = new NodeLevel("Descanso da Selva", new Campfire(myPokemon));
     NodeLevel fire3 = new NodeLevel("Fogueira Molhada", new Campfire(myPokemon));
+
+    // Escolhas
+    NodeLevel choice1 = new NodeLevel("Sorte da Floresta", new Choice(myPokemon));
+    NodeLevel choice2 = new NodeLevel("Sorte Aquática", new Choice(myPokemon));
 
     // Nós da árvore
     root = new DefaultMutableTreeNode(battle1);
@@ -181,8 +186,8 @@ public class GameMap {
     DefaultMutableTreeNode nodeTree4 = new DefaultMutableTreeNode(store1);
     DefaultMutableTreeNode nodeTree5 = new DefaultMutableTreeNode(fire1);
     DefaultMutableTreeNode nodeTree6 = new DefaultMutableTreeNode(store2);
-    DefaultMutableTreeNode nodeTree7 = new DefaultMutableTreeNode(fire2);
-    DefaultMutableTreeNode nodeTree8 = new DefaultMutableTreeNode(store3);
+    DefaultMutableTreeNode nodeTree7 = new DefaultMutableTreeNode(choice1);
+    DefaultMutableTreeNode nodeTree8 = new DefaultMutableTreeNode(choice2);
     DefaultMutableTreeNode nodeTree9 = new DefaultMutableTreeNode(fire3);
 
     DefaultMutableTreeNode nodeTree10 = new DefaultMutableTreeNode(battle5);

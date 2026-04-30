@@ -26,7 +26,8 @@ public class Choice extends Event{
 
   /**
    * Construtor da classe
-   * @param myPokemon
+   * 
+   * @param myPokemon Pokémon do jogador
    */
   public Choice(Hero myPokemon){
     context = new Context();
@@ -38,6 +39,8 @@ public class Choice extends Event{
 
   /**
    * A depender da escolha do jogador, instancia as Strategies e roda a consequencia.
+   * 
+   * @return vazio
    */
   @Override
   public void start(){
@@ -59,14 +62,10 @@ public class Choice extends Event{
       start();
       return;
     }
-
     Random random = new Random();
     
-
     context.executeStrategy(myPokemon, (random.nextInt(100) >= 40));
-
   }
-
 
   private int input(){
     Printer.typingEffect("Digite a sua Escolha: \n", 30);
@@ -80,6 +79,4 @@ public class Choice extends Event{
     return inputAnswer;
 
   }
-
-
 }

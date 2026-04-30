@@ -16,16 +16,13 @@ public class Campfire extends Event {
     Printer.clearTerminal();
     Printer.typingEffect("Voce está na fogueira...\n", 30);
     Printer.typingEffect("Descansando enquanto recupera vida...\n", 30);
-    System.out.println("1 de vida...");
+    System.out.println("+1 de vida...");
     Printer.sleep(400);
-    System.out.println("3 de vida...");
+    System.out.println("+4 de vida...");
     Printer.sleep(400);
-    System.out.println("7 de vida...");
+    System.out.println("+9 de vida...");
 
-    Printer.typingEffect("Voce recuperou 11 de vida!! \n", 30);
+    Printer.typingEffect("Voce recuperou 14 de vida!! \n", 30);
     myPokemon.setLife(myPokemon.getLife() + 11);
-
-
   }
-  
 }

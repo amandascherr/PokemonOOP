@@ -35,6 +35,7 @@ public class Hero extends Entity {
      * 
      * @param indexCardPosition Índice da carta selecionada
      * @param enemy Inimigo alvo
+     * @param publisher Responsável por publicar mensagens
      */   
     public void use(int indexCardPosition, Entity enemy, Publisher publisher){
         cardHandler.useCard(this, indexCardPosition, enemy, publisher);
@@ -68,14 +69,14 @@ public class Hero extends Entity {
 
     /**
      * Define a quantidade de ouro
-     * @param Ouro do jogador
+     * @param gold ouro do jogador
      */
     public void setGold(int gold){
         this.gold = gold;
     }
     /**
-     * ADiciona ouro ao jogador.
-     * @param gold
+     * Adiciona ouro ao jogador.
+     * @param gold Ouro a ser adicionado
      */
     public void addGold(int gold){
         this.gold += gold;

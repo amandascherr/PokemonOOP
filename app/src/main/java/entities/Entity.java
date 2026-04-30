@@ -231,6 +231,9 @@ public abstract class Entity {
      */   
     public void setLife(int life){
         this.life = life;
+        if (life > maxLife) {
+            this.life = maxLife;
+        }
         isAlive();
     }
 

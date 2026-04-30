@@ -22,7 +22,6 @@ public class PoisonCard extends Card {
    * @param name Nome da carta de veneno
    * @param cost Custo da carta de veneno
    * @param id Identificador da carta
-   * @param publisher Publicador de mensagens
    */   
   public PoisonCard(String name, int cost, int id) {
       super(name, cost, id);

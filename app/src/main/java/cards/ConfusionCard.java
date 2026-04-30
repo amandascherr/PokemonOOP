@@ -21,7 +21,6 @@ public class ConfusionCard extends Card {
    * @param name Nome da carta de confusão
    * @param cost Custo da carta de confusão
    * @param id Identificador da carta
-   * @param publisher Publicador de mensagens
    */   
   public ConfusionCard(String name, int cost, int id) {
       super(name, cost, id);
@@ -33,6 +32,7 @@ public class ConfusionCard extends Card {
    * 
    * @param myPokemon Pokémon do herói
    * @param enemy Inimigo alvo
+   * @param publisher Responsável por publicar mensagens
    */   
   @Override
   public void use(Entity myPokemon, Entity enemy, Publisher publisher){

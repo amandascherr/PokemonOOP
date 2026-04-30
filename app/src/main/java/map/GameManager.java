@@ -21,7 +21,6 @@ public class GameManager {
    * Construtor da Classe GameManager
    * 
    * @param myPokemon Pokémon do jogador
-   * @param publisher Responsável por publicar eventos
    * @param map Mapa do jogo
    */
   public GameManager(Hero myPokemon, GameMap map){

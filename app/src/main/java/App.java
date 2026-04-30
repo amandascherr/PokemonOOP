@@ -49,7 +49,7 @@ public class App {
     ConfusionCard confusion = new ConfusionCard("Raio Confuso", 2, 11);
 
     // Instancia as entidades principais
-    Hero myPokemon = new Hero("Pikachu", 80, 4, blue);
+    Hero myPokemon = new Hero("Pikachu", 50, 4, blue);
     GameMap map = new GameMap(myPokemon);
 
     // Adiciona a quantidade adequada de cada carta ao deque
