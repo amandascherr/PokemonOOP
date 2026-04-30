@@ -6,49 +6,54 @@ import java.util.Scanner;
 
 import cards.Card;
 import entities.Hero;
+import events.strategy.store.ConcreteBuyStoreStrategy;
+import events.strategy.store.ConcreteLoseStoreStrategy;
 import handlers.CardHandler;
 import tools.Printer;
 
-public class Store extends Event {
+public class Store extends Choice {
 
   ArrayList<Card> storeCards = new ArrayList<Card>();
   Hero myPokemon;
   Scanner scanner = new Scanner(System.in);
+  private ConcreteBuyStoreStrategy buyStrategy;
+  private ConcreteLoseStoreStrategy loseStrategy;
   
   public Store(Hero myPokemon){
+    super();
     this.myPokemon = myPokemon;
+    buyStrategy = new ConcreteBuyStoreStrategy();
+    loseStrategy = new ConcreteLoseStoreStrategy();
   }
 
   @Override
   public void start() {
-    // Roda a loja de forma aleatória!
-    CardHandler cardHandler = myPokemon.getCardHandler();
-    getStoreCards(cardHandler);
+
+    int choice = input();
+
+    if(choice == 0){
+      context.setStrategy(buyStrategy);
+    } else {
+      context.setStrategy(loseStrategy);
+    }
+
+    context.executeStrategy(myPokemon);
+    
+  }
+
+  @Override
+  protected int input() {
     Printer.clearTerminal();
     Printer.typingEffect("Voce está na loja agora...\n", 30);
     Printer.typingEffect("Seu ouro: " + myPokemon.getGold() + "\n", 30);
-    Printer.typingEffect("Escolha uma das cartas para comprar por 10 de ouro.\n", 30);
-    for (int i = 0; i < 3; i++){
-      System.out.println("[" + i + "] " + storeCards.get(i).getName());
-    }
+
+    Printer.typingEffect("[0] - Comprar carta aleatória. 5 de ouro \n", 30);
+    Printer.typingEffect("[1] - Remover carta aleatóriamente. 3 de ouro \n", 30);
+
     int choice = scanner.nextInt();
     scanner.nextLine();
 
-    if(myPokemon.getGold() >= 10){
-      Printer.typingEffect("Voce comprou a carta: " + storeCards.get(choice).getName() + "\n", 100);
-      cardHandler.addCard(storeCards.get(choice));
-      myPokemon.addGold(-10);
-    } else {
-      Printer.typingEffect("Ouro insuficiente!\n", 30);
-      Printer.sleep(1000);
-    }
-  }
+    return choice;
 
-  private void getStoreCards(CardHandler cardHandler){
-    ArrayList<Card> deckCopy = new ArrayList<>( CardHandler.everyCard); 
-    Collections.shuffle(deckCopy);
-    for(int i = 0 ; i <  3; i++){
-      storeCards.add(deckCopy.get(i));
-    }
   }
 }

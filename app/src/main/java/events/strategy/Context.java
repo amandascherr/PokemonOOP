@@ -8,8 +8,8 @@ public class Context {
 
 
 
-  public void executeStrategy(Hero myPokemon, boolean luck){
-    strategy.execute(myPokemon,  luck);
+  public void executeStrategy(Hero myPokemon){
+    strategy.execute(myPokemon);
   }
 
   public void setStrategy(Strategy strategy){
